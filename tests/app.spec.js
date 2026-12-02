@@ -1799,4 +1799,27 @@ test.describe('Wird App E2E Tests', () => {
         expect(benefit.ar).toBe('كَفَاهُ اللَّهُ مَا أَهَمَّهُ');
         expect(benefit.en).not.toMatch(/Hereafter/);
     });
+
+    test('94. Texts follow their cited hadith word for word, and "in a day" counts are not doubled', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const byId = Object.fromEntries(data.map((x) => [x.id, x]));
+        // Bukhari 6320
+        expect(byId['sleep-0'].arabic).toContain('فَارْحَمْهَا');
+        // Muslim 2262, one narration only
+        expect(byId['sleep-bad-dream'].arabic).toContain('وَلْيَتَحَوَّلْ عَنْ جَنْبِهِ');
+        expect(byId['sleep-bad-dream'].source).toEqual([{book: 'muslim', number: '2262'}]);
+        // Tirmidhi 3404, the hadith's own words
+        expect(byId['sleep-rec'].arabic).toContain('لَا يَنَامُ حَتَّى يَقْرَأَ');
+        // Bukhari 1154 order and ending
+        expect(byId['waking-3'].arabic).toContain('الْحَمْدُ لِلَّهِ، وَسُبْحَانَ اللهِ');
+        expect(byId['waking-3'].arabic).toContain('اللَّهُمَّ اغْفِرْ لِي');
+        // Bukhari 6403 / 6307, Muslim 2691 / 2702: "in a day"
+        expect(byId['count-la-ilaha'].category).toEqual(['morning']);
+        expect(byId['count-istighfar'].category).toEqual(['morning']);
+        // No stray characters
+        for (const item of data) {
+            expect(item.arabic, item.id).not.toMatch(/:ِ/);
+            for (const text of Object.values(item.translation || {})) expect(text, item.id).not.toMatch(/[؀-ۿ]/);
+        }
+    });
 });

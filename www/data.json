@@ -72,13 +72,13 @@
       "waking"
     ],
     "is_kids": false,
-    "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. سُبْحَانَ اللهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ. رَبِّ اغْفِرْ لِي.",
-    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu’l-mulku wa lahu’l-ḥamd, wa huwa `alā kulli shay’in qadīr. Subḥānallāh, wal-ḥamdu lillāh, wa lā ilāha illallāh, wallāhu akbar, wa lā ḥawla wa lā quwwata illā billāh. Rabbi’ghfir lī.",
+    "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. الْحَمْدُ لِلَّهِ، وَسُبْحَانَ اللهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ. اللَّهُمَّ اغْفِرْ لِي.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu’l-mulku wa lahu’l-ḥamd, wa huwa `alā kulli shay’in qadīr. Al-ḥamdu lillāh, wa subḥānallāh, wa lā ilāha illallāh, wallāhu akbar, wa lā ḥawla wa lā quwwata illā billāh. Allāhumma’ghfir lī.",
     "translation": {
-      "en": "None has the right to be worshipped except Allah alone, without partner. To Him belongs sovereignty and praise, and He is able over all things. Glory be to Allah; all praise is to Allah; none has the right to be worshipped except Allah; Allah is the Greatest; and there is no power nor strength except with Allah. My Lord, forgive me.",
-      "fr": "Nul n’a le droit d’être adoré qu’Allah Seul, sans associé. À Lui la royauté et la louange, et Il est capable de toute chose. Gloire à Allah ; louange à Allah ; nul n’a le droit d’être adoré qu’Allah ; Allah est le Plus Grand ; et il n’y a de force ni de puissance qu’en Allah. Seigneur, pardonne-moi.",
-      "it": "Non c'è divinità all'infuori di Allah, l'Unico senza associati. A Lui appartiene la sovranità e la lode, ed Egli è onnipotente su ogni cosa. Gloria ad Allah, lode ad Allah, non c'è dio all'infuori di Allah, Allah è il più Grande, e non c'è forza né potenza se non in Allah. O mio Signore, perdonami.",
-      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el Reino y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Glorificado sea Allah, alabado sea Allah, no hay más dios que Allah, Allah es el Más Grande, y no hay fuerza ni poder sino en Allah. ¡Señor mío, perdóname!"
+      "en": "None has the right to be worshipped except Allah alone, without partner. To Him belongs sovereignty and praise, and He is able over all things. All praise is to Allah; glory be to Allah; none has the right to be worshipped except Allah; Allah is the Greatest; and there is no power nor strength except with Allah. O Allah, forgive me.",
+      "fr": "Nul n’a le droit d’être adoré qu’Allah Seul, sans associé. À Lui la royauté et la louange, et Il est capable de toute chose. Louange à Allah ; gloire à Allah ; nul n’a le droit d’être adoré qu’Allah ; Allah est le Plus Grand ; et il n’y a de force ni de puissance qu’en Allah. Ô Allah, pardonne-moi.",
+      "it": "Non c'è divinità all'infuori di Allah, l'Unico senza associati. A Lui appartiene la sovranità e la lode, ed Egli è onnipotente su ogni cosa. Lode ad Allah, gloria ad Allah, non c'è dio all'infuori di Allah, Allah è il più Grande, e non c'è forza né potenza se non in Allah. O Allah, perdonami.",
+      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el Reino y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Alabado sea Allah, glorificado sea Allah, no hay más dios que Allah, Allah es el Más Grande, y no hay fuerza ni poder sino en Allah. ¡Oh Allah, perdóname!"
     },
     "repeat": 1,
     "reference": "Sahih al-Bukhari 1154",
@@ -185,7 +185,7 @@
     ],
     "is_kids": true,
     "pre_text": "سُورَةُ الْإِخْلَاصِ",
-    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيم:ِ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
     "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul huwa Allāhu aḥad. Allāhus-ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.",
     "translation": {
       "en": "In the Name of Allah, the Most Merciful, the Most Compassionate. Say: He is Allah, One. Allah, the Eternal Refuge. He neither begets nor is born. And there is none comparable to Him.",
@@ -261,7 +261,7 @@
     ],
     "is_kids": true,
     "pre_text": "سُورَةُ النَّاسِ",
-    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيم:ِ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
     "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul a`ūdhu bi-rabbin-nās. Malikin-nās. Ilāhin-nās. Min sharril-waswāsil-khannās. Alladhī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wan-nās.",
     "translation": {
       "en": "In the Name of Allah, the Most Merciful, the Most Compassionate. Say: I seek refuge in the Lord of mankind. The Sovereign of mankind. The God of mankind. From the evil of the retreating whisperer. Who whispers into the breasts of mankind. From among the jinn and mankind.",
@@ -297,13 +297,13 @@
       "sleep"
     ],
     "is_kids": false,
-    "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَاغْفِرْ لَهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.",
-    "transliteration": "Bismika Rabbī waḍa`tu janbī, wa bika arfa`uh. Fa’in amsakta nafsī faghfir lahā, wa in arsaltahā faḥfaẓhā bimā taḥfaẓu bihi `ibādakaṣ-ṣāliḥīn.",
+    "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.",
+    "transliteration": "Bismika Rabbī waḍa`tu janbī, wa bika arfa`uh. Fa’in amsakta nafsī farḥamhā, wa in arsaltahā faḥfaẓhā bimā taḥfaẓu bihi `ibādakaṣ-ṣāliḥīn.",
     "translation": {
-      "en": "In Your Name, my Lord, I lie down and in Your Name I rise. If You take my soul, forgive it; and if You release it, protect it as You protect Your righteous servants.",
-      "fr": "C’est en Ton Nom, Seigneur, que je me couche et c’est en Ton Nom que je me relève. Si Tu retiens mon âme, pardonne-lui ; et si Tu la relâches, protège-la comme Tu protèges Tes serviteurs vertueux.",
-      "it": "Nel Tuo Nome, Signore, mi corico e nel Tuo Nome mi rialzo. Se trattieni la mia anima, perdonala; e se la rilasci, proteggila come proteggi i Tuoi servi devoti.",
-      "es": "En Tu Nombre, Señor mío, me acuesto y en Tu Nombre me levanto. Si tomas mi alma, perdónala; y si la devuelves, protégela como proteges a Tus siervos justos."
+      "en": "In Your Name, my Lord, I lie down and in Your Name I rise. If You take my soul, have mercy on it; and if You release it, protect it as You protect Your righteous servants.",
+      "fr": "C’est en Ton Nom, Seigneur, que je me couche et c’est en Ton Nom que je me relève. Si Tu retiens mon âme, fais-lui miséricorde ; et si Tu la relâches, protège-la comme Tu protèges Tes serviteurs vertueux.",
+      "it": "Nel Tuo Nome, Signore, mi corico e nel Tuo Nome mi rialzo. Se trattieni la mia anima, abbi misericordia di lei; e se la rilasci, proteggila come proteggi i Tuoi servi devoti.",
+      "es": "En Tu Nombre, Señor mío, me acuesto y en Tu Nombre me levanto. Si tomas mi alma, ten misericordia de ella; y si la devuelves, protégela como proteges a Tus siervos justos."
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim (Before sleeping)",
@@ -618,8 +618,8 @@
     "arabic": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
     "transliteration": "Ḥasbiyallāhu lā ilāha illā huwa, `alayhi tawakkaltu, wa huwa Rabbul-`Arshil-`Aẓīm.",
     "translation": {
-      "en": "Allah is sufficient for me; there is no deity except Him. Upon Him I have placed my trust, and He is the Lord of the عظیم (Mighty) Throne.",
-      "fr": "Allah me suffit ; il n’y a de divinité qu’en dehors de Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône عظیم (immense/magnifique).",
+      "en": "Allah is sufficient for me; there is no deity except Him. Upon Him I have placed my trust, and He is the Lord of the Mighty Throne.",
+      "fr": "Allah me suffit ; il n’y a de divinité que Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.",
       "it": "Allah mi basta, non c'è dio all'infuori di Lui. A Lui mi affido ed Egli è il Signore del Trono Immenso.",
       "es": "Allah me basta, no hay más dios que Él. En Él deposito mi confianza y Él es el Señor del Trono Inmenso."
     },
@@ -1083,13 +1083,13 @@
       "sleep"
     ],
     "is_kids": false,
-    "arabic": "يُسْتَحَبُّ قِرَاءَةُ سُورَةِ السَّجْدَةِ (32) وَسُورَةِ الْمُلْكِ (67).",
+    "arabic": "كَانَ النَّبِيُّ ﷺ لَا يَنَامُ حَتَّى يَقْرَأَ بِتَنْزِيلَ السَّجْدَةِ وَبِتَبَارَكَ.",
     "transliteration": "",
     "translation": {
-      "en": "Recommended: Recite Surah As-Sajdah (32) and Surah Al-Mulk (67).",
-      "fr": "Recommandé : Réciter la sourate As-Sajdah (32) et la sourate Al-Mulk (67).",
-      "it": "Raccomandato: Recitare la Sura As-Sajdah (32) e la Sura Al-Mulk (67).",
-      "es": "Recomendado: Recitar la Sura As-Sajdah (32) y la Sura Al-Mulk (67)."
+      "en": "The Prophet ﷺ would not sleep until he had recited Surah As-Sajdah (32) and Surah Tabarak, Al-Mulk (67).",
+      "fr": "Le Prophète ﷺ ne dormait pas avant d’avoir récité la sourate As-Sajdah (32) et la sourate Tabarak, Al-Mulk (67).",
+      "it": "Il Profeta ﷺ non dormiva prima di aver recitato la Sura As-Sajdah (32) e la Sura Tabarak, Al-Mulk (67).",
+      "es": "El Profeta ﷺ no dormía hasta haber recitado la Sura As-Sajdah (32) y la Sura Tabarak, Al-Mulk (67)."
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3404",
@@ -1244,8 +1244,7 @@
   {
     "id": "count-istighfar",
     "category": [
-      "morning",
-      "evening"
+      "morning"
     ],
     "is_kids": true,
     "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
@@ -1280,8 +1279,7 @@
   {
     "id": "count-la-ilaha",
     "category": [
-      "morning",
-      "evening"
+      "morning"
     ],
     "is_kids": false,
     "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -1428,24 +1426,20 @@
       "sleep"
     ],
     "is_kids": false,
-    "arabic": "إِذَا رَأَى أَحَدُكُمْ مَا يَكْرَهُ فَلْيَتْفُلْ عَنْ يَسَارِهِ ثَلَاثًا، وَلْيَتَعَوَّذْ بِاللَّهِ مِنَ الشَّيْطَانِ، وَلَا يُحَدِّثْ بِهَا أَحَدًا.",
+    "arabic": "إِذَا رَأَى أَحَدُكُمُ الرُّؤْيَا يَكْرَهُهَا فَلْيَبْصُقْ عَنْ يَسَارِهِ ثَلَاثًا، وَلْيَسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ ثَلَاثًا، وَلْيَتَحَوَّلْ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ.",
     "transliteration": "",
     "translation": {
-      "en": "If one of you sees a dream he dislikes, let him spit lightly to his left three times, seek refuge in Allah from Satan, and not tell it to anyone.",
-      "fr": "Si l’un de vous voit un rêve qu’il déteste, qu’il crache légèrement à sa gauche trois fois, qu’il cherche refuge auprès d’Allah contre Satan et qu’il n’en parle à personne.",
-      "it": "Se uno di voi fa un brutto sogno, sputi leggermente alla sua sinistra tre volte, cerchi rifugio in Allah da Satana e non lo racconti a nessuno.",
-      "es": "Si uno de vosotros tiene un sueño que le desagrada, que escupa ligeramente a su izquierda tres veces, busque refugio en Allah de Satanás y no se lo cuente a nadie."
+      "en": "If one of you sees a dream he dislikes, let him spit lightly to his left three times, seek refuge in Allah from Satan three times, and turn over from the side he was lying on.",
+      "fr": "Si l’un de vous voit un rêve qu’il déteste, qu’il crache légèrement à sa gauche trois fois, qu’il cherche refuge auprès d’Allah contre Satan trois fois, et qu’il se retourne du côté sur lequel il était couché.",
+      "it": "Se uno di voi fa un sogno che detesta, sputi leggermente alla sua sinistra tre volte, cerchi rifugio in Allah da Satana tre volte e si giri dal lato su cui era disteso.",
+      "es": "Si uno de vosotros tiene un sueño que le desagrada, que escupa ligeramente a su izquierda tres veces, busque refugio en Allah de Satanás tres veces y se gire del lado sobre el que estaba acostado."
     },
     "repeat": 1,
-    "reference": "Al-Bukhari; Muslim",
+    "reference": "Muslim 2262",
     "source": [
       {
         "book": "muslim",
         "number": "2262"
-      },
-      {
-        "book": "bukhari",
-        "number": "6985"
       }
     ],
     "verify_url": "https://sunnah.com/muslim:2262",
