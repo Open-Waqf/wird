@@ -148,7 +148,16 @@
     "tts_unavailable": "Text-to-speech unavailable on this device.",
     "aria_play": "Play",
     "aria_pause": "Pause",
-    "aria_stop": "Stop"
+    "aria_stop": "Stop",
+    "src_bukhari": "Al-Bukhari",
+    "src_muslim": "Muslim",
+    "src_abudawud": "Abu Dawud",
+    "src_tirmidhi": "At-Tirmidhi",
+    "src_ibnmajah": "Ibn Majah",
+    "src_hakim": "Al-Hakim",
+    "src_hisn": "Hisn al-Muslim",
+    "src_separator": "; ",
+    "src_quran": "Qur'an"
   },
   "fr": {
     "day_sun": "Dim",
@@ -291,7 +300,16 @@
     "tts_unavailable": "La synthèse vocale n'est pas disponible sur cet appareil.",
     "aria_play": "Lecture",
     "aria_pause": "Pause",
-    "aria_stop": "Arrêter"
+    "aria_stop": "Arrêter",
+    "src_bukhari": "Al-Bukhari",
+    "src_muslim": "Muslim",
+    "src_abudawud": "Abou Dawoud",
+    "src_tirmidhi": "At-Tirmidhi",
+    "src_ibnmajah": "Ibn Maja",
+    "src_hakim": "Al-Hakim",
+    "src_hisn": "La Citadelle du musulman",
+    "src_separator": "; ",
+    "src_quran": "Coran"
   },
   "ar": {
     "day_sun": "ح",
@@ -434,7 +452,21 @@
     "tts_unavailable": "ميزة تحويل النص إلى كلام غير متاحة على هذا الجهاز.",
     "aria_play": "تشغيل",
     "aria_pause": "إيقاف مؤقت",
-    "aria_stop": "إيقاف"
+    "aria_stop": "إيقاف",
+    "src_bukhari": "صحيح البخاري",
+    "src_muslim": "صحيح مسلم",
+    "src_abudawud": "سنن أبي داود",
+    "src_tirmidhi": "جامع الترمذي",
+    "src_ibnmajah": "سنن ابن ماجه",
+    "src_hakim": "مستدرك الحاكم",
+    "src_hisn": "حصن المسلم",
+    "src_separator": "؛ ",
+    "src_quran": "سورة",
+    "surah_2": "البقرة",
+    "surah_109": "الكافرون",
+    "surah_112": "الإخلاص",
+    "surah_113": "الفلق",
+    "surah_114": "الناس"
   },
   "it": {
     "day_sun": "Dom",
@@ -577,7 +609,16 @@
     "tts_unavailable": "La sintesi vocale non è disponibile su questo dispositivo.",
     "aria_play": "Play",
     "aria_pause": "Pausa",
-    "aria_stop": "Stop"
+    "aria_stop": "Stop",
+    "src_bukhari": "Al-Bukhari",
+    "src_muslim": "Muslim",
+    "src_abudawud": "Abu Dawud",
+    "src_tirmidhi": "At-Tirmidhi",
+    "src_ibnmajah": "Ibn Majah",
+    "src_hakim": "Al-Hakim",
+    "src_hisn": "Hisn al-Muslim",
+    "src_separator": "; ",
+    "src_quran": "Corano"
   },
   "es": {
     "day_sun": "Dom",
@@ -720,6 +761,15 @@
     "tts_unavailable": "La síntesis de voz no está disponible en este dispositivo.",
     "aria_play": "Reproducir",
     "aria_pause": "Pausa",
-    "aria_stop": "Detener"
+    "aria_stop": "Detener",
+    "src_bukhari": "Al-Bujari",
+    "src_muslim": "Muslim",
+    "src_abudawud": "Abu Dawud",
+    "src_tirmidhi": "At-Tirmidhi",
+    "src_ibnmajah": "Ibn Majah",
+    "src_hakim": "Al-Hakim",
+    "src_hisn": "Hisn al-Muslim",
+    "src_separator": "; ",
+    "src_quran": "Corán"
   }
 }

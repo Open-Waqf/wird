@@ -207,6 +207,24 @@ website is not updated.
 This is an **Open Waqf** project. Contributions, translations, corrections to the Adhkar, and feature suggestions are
 highly welcome. Please ensure that all Playwright tests pass (`npm run test`) before submitting a Pull Request!
 
+### Data format: sources
+
+Each Dhikr in `www/data.json` has a `source` list. The app shows it in the user's language:
+
+```json
+"source": [
+  {"book": "quran", "surah": 2, "ayah": "255"},
+  {"book": "bukhari", "number": "2311"}
+],
+"verify_url": "https://sunnah.com/bukhari:2311"
+```
+
+* `book` is one of `quran`, `bukhari`, `muslim`, `abudawud`, `tirmidhi`, `ibnmajah`, `hakim`, `hisn`. Each has a
+  `src_<book>` name in `www/strings.json`, in every language.
+* Numbers are the sunnah.com numbers, always written with Western digits.
+* `verify_url` opens the exact page of the first hadith source.
+* The old `reference` text is kept for older app versions; the app shows `source` when it is there.
+
 ---
 
 ## ⚖️ License & Legal

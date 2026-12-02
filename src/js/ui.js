@@ -746,7 +746,7 @@ export function createUI(getDeps) {
         },
 
         getFilteredData() {
-            const { App, normalizeText } = getDeps();
+            const { App, normalizeText, formatSource } = getDeps();
             const isAr = App.currentLang === "ar";
 
             let baseFiltered = [];
@@ -768,7 +768,8 @@ export function createUI(getDeps) {
                     const ar = normalizeText(item.arabic);
                     const trans = normalizeText(item.transliteration);
                     const t = normalizeText(item.translation?.[App.currentLang] || item.translation?.en);
-                    const ref = normalizeText(item.reference);
+                    // Source in the app's language and in English ("bukhari" works everywhere)
+                    const ref = normalizeText(`${formatSource(item)} ${formatSource(item, "en")}`);
                     return ar.includes(q) || trans.includes(q) || t.includes(q) || ref.includes(q);
                 });
             }
@@ -826,7 +827,7 @@ export function createUI(getDeps) {
         },
 
         buildCard(item, savedState, isAr, countersCtx) {
-            const { App, Prefs, Storage, Favorites, Focus, AudioController, highlightText, escapeHTML, isNativeCapacitor, openExternal, syncNavEffects } = getDeps();
+            const { App, Prefs, Storage, Favorites, Focus, AudioController, highlightText, escapeHTML, formatSource, isNativeCapacitor, openExternal, syncNavEffects } = getDeps();
             const card = document.createElement("div");
             const progressCategory = Storage.getProgressCategoryForItem(item);
             const storageKey = Storage.getStorageKeyForCategory(progressCategory, item.id);
@@ -933,7 +934,7 @@ export function createUI(getDeps) {
                 ${preTextHtml}
                 <p class="arabic-text" dir="rtl" lang="ar">${escapeHTML(item.arabic)}</p>
                 <div class="mb-2 flex items-center gap-1 ${isAr ? "justify-end" : "justify-start"}">
-                  <span class="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-medium select-none">${escapeHTML(item.reference)}</span>
+                  <span class="source-text text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-medium select-none" dir="${isAr ? "rtl" : "ltr"}">${escapeHTML(formatSource(item))}</span>
                   <a href="${verifyHref}" target="_blank" rel="noopener"
                      class="verify-link inline-flex items-center text-emerald-500 hover:text-emerald-600 dark:text-emerald-600 dark:hover:text-emerald-400 z-10 p-2 rounded transition-colors"
                      aria-label="Verify source"

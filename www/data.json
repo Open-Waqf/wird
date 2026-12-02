@@ -16,7 +16,17 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6312; Muslim",
-    "verify_url": "https://sunnah.com/hisn/1",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6312"
+      },
+      {
+        "book": "muslim",
+        "number": "2711"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6312",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -41,7 +51,13 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3401",
-    "verify_url": "https://sunnah.com/hisn/3",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3401"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3401",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -66,6 +82,12 @@
     },
     "repeat": 1,
     "reference": "Sahih al-Bukhari 1154",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "1154"
+      }
+    ],
     "verify_url": "https://sunnah.com/bukhari:1154",
     "audio_url": "",
     "benefit": {
@@ -95,7 +117,18 @@
     },
     "repeat": 1,
     "reference": "Qur'an 2:255; Hisn al-Muslim 75",
-    "verify_url": "https://sunnah.com/hisn:75",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 2,
+        "ayah": "255"
+      },
+      {
+        "book": "bukhari",
+        "number": "2311"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:2311",
     "audio_url": "",
     "benefit": {
       "en": "When recited at bedtime, no Shayṭān will come near you until morning. When recited in the morning or evening, you are protected until evening/morning.",
@@ -123,7 +156,18 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 5009; Qur'an 2:285-286",
-    "verify_url": "https://sunnah.com/hisn/102",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 2,
+        "ayah": "285-286"
+      },
+      {
+        "book": "bukhari",
+        "number": "5009"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:5009",
     "audio_url": "",
     "benefit": {
       "ar": "مَنْ قَرَأَ بِالْآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ",
@@ -151,6 +195,16 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5082",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 112
+      },
+      {
+        "book": "abudawud",
+        "number": "5082"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5082",
     "audio_url": "",
     "benefit": {
@@ -179,6 +233,16 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5082",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 113
+      },
+      {
+        "book": "abudawud",
+        "number": "5082"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5082",
     "audio_url": "",
     "benefit": {
@@ -207,6 +271,16 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5082",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 114
+      },
+      {
+        "book": "abudawud",
+        "number": "5082"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5082",
     "audio_url": "",
     "benefit": {
@@ -233,7 +307,17 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim (Before sleeping)",
-    "verify_url": "https://sunnah.com/hisn/103",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6320"
+      },
+      {
+        "book": "muslim",
+        "number": "2714"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6320",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -259,6 +343,12 @@
     },
     "repeat": 3,
     "reference": "Al-Bukhari 5017; Muslim",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "5017"
+      }
+    ],
     "verify_url": "https://sunnah.com/bukhari:5017",
     "audio_url": "",
     "benefit": {
@@ -286,6 +376,20 @@
     },
     "repeat": 1,
     "reference": "Abu Dawud 5055; At-Tirmidhi",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 109
+      },
+      {
+        "book": "abudawud",
+        "number": "5055"
+      },
+      {
+        "book": "tirmidhi",
+        "number": "3403"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5055",
     "audio_url": "",
     "benefit": {
@@ -314,6 +418,12 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6306",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6306"
+      }
+    ],
     "verify_url": "https://sunnah.com/bukhari:6306",
     "audio_url": "",
     "benefit": {
@@ -341,7 +451,13 @@
     },
     "repeat": 3,
     "reference": "At-Tirmidhi 3389",
-    "verify_url": "https://sunnah.com/hisn/88",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3389"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3389",
     "audio_url": "",
     "benefit": {
       "ar": "كَانَ حَقًّا عَلَى اللَّهِ أَنْ يُرْضِيَهُ يَوْمَ الْقِيَامَةِ",
@@ -367,6 +483,16 @@
     },
     "repeat": 3,
     "reference": "Ibn Majah 3877",
+    "source": [
+      {
+        "book": "ibnmajah",
+        "number": "3877"
+      },
+      {
+        "book": "abudawud",
+        "number": "5045"
+      }
+    ],
     "verify_url": "https://sunnah.com/ibnmajah:3877",
     "audio_url": "",
     "benefit": {
@@ -393,6 +519,12 @@
     },
     "repeat": 4,
     "reference": "Abu Dawud 5069",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5069"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5069",
     "audio_url": "",
     "benefit": {
@@ -420,7 +552,17 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5088",
-    "verify_url": "https://sunnah.com/hisn/87",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5088"
+      },
+      {
+        "book": "tirmidhi",
+        "number": "3388"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5088",
     "audio_url": "",
     "benefit": {
       "ar": "لَمْ يُصِبْهُ فَجْأَةُ بَلَاءٍ",
@@ -446,7 +588,17 @@
     },
     "repeat": 3,
     "reference": "Muslim 2709; At-Tirmidhi (as in Hisn al-Muslim)",
-    "verify_url": "https://sunnah.com/hisn/98",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2709"
+      },
+      {
+        "book": "tirmidhi",
+        "number": "3604"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3604b",
     "audio_url": "",
     "benefit": {
       "ar": "لَمْ تَضُرَّهُ حُمَةٌ تِلْكَ اللَّيْلَةَ",
@@ -473,7 +625,13 @@
     },
     "repeat": 7,
     "reference": "Hisn al-Muslim 83; Ibn As-Sunni (no. 71); Abu Dawud",
-    "verify_url": "https://sunnah.com/hisn/84",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5081"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5081",
     "audio_url": "",
     "benefit": {
       "ar": "كَفَاهُ اللَّهُ مَا أَهَمَّهُ مِنْ أَمْرِ الدُّنْيَا وَالْآخِرَةِ",
@@ -500,7 +658,17 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 84; Abu Dawud 5074",
-    "verify_url": "https://sunnah.com/hisn/85",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5074"
+      },
+      {
+        "book": "ibnmajah",
+        "number": "3871"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5074",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -526,7 +694,17 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 109; Abu Dawud; At-Tirmidhi",
-    "verify_url": "https://sunnah.com/hisn/110",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3392"
+      },
+      {
+        "book": "abudawud",
+        "number": "5067"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3392",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -551,6 +729,16 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3391",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3391"
+      },
+      {
+        "book": "abudawud",
+        "number": "5068"
+      }
+    ],
     "verify_url": "https://sunnah.com/tirmidhi:3391",
     "audio_url": "",
     "benefit": {
@@ -576,6 +764,12 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3391",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3391"
+      }
+    ],
     "verify_url": "https://sunnah.com/tirmidhi:3391",
     "audio_url": "",
     "benefit": {
@@ -601,7 +795,13 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 89; Abu Dawud",
-    "verify_url": "https://sunnah.com/hisn/90",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5084"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5084",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -626,7 +826,13 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 89; Abu Dawud",
-    "verify_url": "https://sunnah.com/hisn/90",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5084"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5084",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -652,7 +858,13 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6369",
-    "verify_url": "https://sunnah.com/hisn:137",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6369"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6369",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -678,7 +890,17 @@
     },
     "repeat": 1,
     "reference": "As-Silsilah As-Sahihah 227",
-    "verify_url": "https://sunnah.com/hisn:113",
+    "source": [
+      {
+        "book": "hakim",
+        "number": "1/545"
+      },
+      {
+        "book": "hisn",
+        "number": "88"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/89",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -704,7 +926,13 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5090",
-    "verify_url": "https://sunnah.com/hisn/83",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5090"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5090",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -729,7 +957,13 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6324",
-    "verify_url": "https://sunnah.com/hisn/106",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6324"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6324",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -754,7 +988,17 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 247",
-    "verify_url": "https://sunnah.com/hisn/112",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "247"
+      },
+      {
+        "book": "muslim",
+        "number": "2710"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:247",
     "audio_url": "",
     "benefit": {
       "ar": "فَإِنْ مُتَّ مُتَّ عَلَى الْفِطْرَةِ",
@@ -780,6 +1024,12 @@
     },
     "repeat": 1,
     "reference": "Sahih Muslim 2712",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2712"
+      }
+    ],
     "verify_url": "https://sunnah.com/muslim:2712",
     "audio_url": "",
     "benefit": {
@@ -806,6 +1056,12 @@
     },
     "repeat": 1,
     "reference": "Sahih Muslim 2715",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2715"
+      }
+    ],
     "verify_url": "https://sunnah.com/muslim:2715",
     "audio_url": "",
     "benefit": {
@@ -832,6 +1088,12 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3404",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3404"
+      }
+    ],
     "verify_url": "https://sunnah.com/tirmidhi:3404",
     "audio_url": "",
     "benefit": {
@@ -858,6 +1120,12 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 2920",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "2920"
+      }
+    ],
     "verify_url": "https://sunnah.com/tirmidhi:2920",
     "audio_url": "",
     "benefit": {
@@ -884,7 +1152,13 @@
     },
     "repeat": 3,
     "reference": "Muslim 2726",
-    "verify_url": "https://sunnah.com/hisn/95",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2726"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2726",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -910,6 +1184,12 @@
     },
     "repeat": 10,
     "reference": "Hisn al-Muslim (as cited there: At-Tabarani)",
+    "source": [
+      {
+        "book": "hisn",
+        "number": "98"
+      }
+    ],
     "verify_url": "https://sunnah.com/hisn/99",
     "audio_url": "",
     "benefit": {
@@ -936,7 +1216,17 @@
     },
     "repeat": 100,
     "reference": "Hisn al-Muslim 91; Al-Bukhari (as cited there)",
-    "verify_url": "https://sunnah.com/hisn/92",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2692"
+      },
+      {
+        "book": "bukhari",
+        "number": "6405"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2692",
     "audio_url": "",
     "benefit": {
       "ar": "لَنْ يَأْتِيَ أَحَدٌ يَوْمَ الْقِيَامَةِ بِأَفْضَلَ مِمَّا جَاءَ بِهِ إِلَّا أَحَدٌ قَالَ مِثْلَ مَا قَالَ أَوْ زَادَ",
@@ -963,7 +1253,17 @@
     },
     "repeat": 100,
     "reference": "Muslim (as cited in Hisn al-Muslim)",
-    "verify_url": "https://sunnah.com/hisn/97",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6307"
+      },
+      {
+        "book": "muslim",
+        "number": "2702"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6307",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -989,7 +1289,17 @@
     },
     "repeat": 100,
     "reference": "Hisn al-Muslim 93; Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/94",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6403"
+      },
+      {
+        "book": "muslim",
+        "number": "2691"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6403",
     "audio_url": "",
     "benefit": {
       "ar": "كَانَتْ لَهُ حِرْزًا مِنَ الشَّيْطَانِ حَتَّى يُمْسِي",
@@ -1015,7 +1325,17 @@
     },
     "repeat": 33,
     "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/107",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6318"
+      },
+      {
+        "book": "muslim",
+        "number": "2727"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6318",
     "audio_url": "",
     "benefit": {
       "ar": "لَمَّا شَكَتْ فَاطِمَةُ رَضِيَ اللَّهُ عَنْهَا مَا تَلْقَى مِنَ التَّعَبِ، عَلَّمَهَا النَّبِيُّ ﷺ هَذَا الذِّكْرَ وَقَالَ: هُوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ.",
@@ -1041,7 +1361,17 @@
     },
     "repeat": 33,
     "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/107",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6318"
+      },
+      {
+        "book": "muslim",
+        "number": "2727"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6318",
     "audio_url": "",
     "benefit": {
       "ar": "لَمَّا شَكَتْ فَاطِمَةُ رَضِيَ اللَّهُ عَنْهَا مَا تَلْقَى مِنَ التَّعَبِ، عَلَّمَهَا النَّبِيُّ ﷺ هَذَا الذِّكْرَ وَقَالَ: هُوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ.",
@@ -1067,7 +1397,17 @@
     },
     "repeat": 34,
     "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/107",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6318"
+      },
+      {
+        "book": "muslim",
+        "number": "2727"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6318",
     "audio_url": "",
     "benefit": {
       "ar": "لَمَّا شَكَتْ فَاطِمَةُ رَضِيَ اللَّهُ عَنْهَا مَا تَلْقَى مِنَ التَّعَبِ، عَلَّمَهَا النَّبِيُّ ﷺ هَذَا الذِّكْرَ وَقَالَ: هُوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ.",
@@ -1093,7 +1433,17 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/bukhari:6985",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2262"
+      },
+      {
+        "book": "bukhari",
+        "number": "6985"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2262",
     "audio_url": "",
     "benefit": {
       "ar": "",

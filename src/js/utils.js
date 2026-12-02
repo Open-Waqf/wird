@@ -83,3 +83,24 @@ export function syncNavEffects() {
         nav.classList.remove('nav-reward-all-done');
     }
 }
+
+// A dhikr's source in the app's language, e.g. "Al-Bukhari 6312; Muslim 2711" or
+// "صحيح البخاري 6312؛ صحيح مسلم 2711". Book names come from strings.json (src_*);
+// numbers stay in Western digits in every language. Data without a structured
+// source (older data.json) falls back to its English "reference".
+export function formatSource(item, lang = App.currentLang) {
+    const sources = Array.isArray(item?.source) ? item.source : [];
+    if (sources.length === 0) return item?.reference || "";
+    const t = (key) => App.uiStrings?.[lang]?.[key] ?? App.uiStrings?.en?.[key] ?? "";
+    const parts = sources.map((s) => {
+        if (s.book === "quran") {
+            const name = App.uiStrings?.[lang]?.[`surah_${s.surah}`]; // Arabic only
+            const label = `${t("src_quran")} ${name || s.surah}`;
+            if (!s.ayah) return label;
+            return name ? `${label}: ${s.ayah}` : `${label}:${s.ayah}`;
+        }
+        const book = t(`src_${s.book}`) || s.book;
+        return s.number ? `${book} ${s.number}` : book;
+    });
+    return parts.join(t("src_separator") || "; ");
+}

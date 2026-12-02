@@ -9,7 +9,7 @@ import { createUI } from './js/ui.js';
 import { createFocus } from './js/focus.js';
 import { createBackup } from './js/backup.js';
 import { App } from './js/app.js';
-import { MAIN_CATEGORIES, el, connectStorage, syncNavEffects, isCategoryCompleteDynamic, normalizeText, escapeHTML, highlightText, formatShortDate } from './js/utils.js';
+import { MAIN_CATEGORIES, el, connectStorage, syncNavEffects, isCategoryCompleteDynamic, normalizeText, escapeHTML, highlightText, formatShortDate, formatSource } from './js/utils.js';
 import { initServiceWorker } from './js/sw-init.js';
 import { initSettingsUI } from './js/settings.js';
 import { initHomeWidgets } from './js/widgets.js';
@@ -220,7 +220,7 @@ import { wireGlobalListeners } from './js/listeners.js';
     const UI = createUI(() => ({
         App, Prefs, Storage, HapticsEngine, AudioController, Favorites, Focus,
         MAIN_CATEGORIES, isCategoryCompleteDynamic, normalizeText, escapeHTML,
-        highlightText, isNativeCapacitor, openExternal, projectUrl, syncNavEffects
+        highlightText, formatSource, isNativeCapacitor, openExternal, projectUrl, syncNavEffects
     }));
 
     // ==========================================

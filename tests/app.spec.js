@@ -1346,7 +1346,7 @@ test.describe('Wird App E2E Tests', () => {
             const data = await (await route.fetch()).json();
             const first = data.find((x) => [].concat(x.category).includes('morning'));
             first.pre_text = '<img src=x onerror="window.__ran=1">pre';
-            first.reference = '<b>ref</b>';
+            first.source = [{book: '<b>ref</b>', number: '1'}];
             first.arabic = '<i>ar</i>';
             first.benefit = {...first.benefit, en: '<u>benefit</u>'};
             await route.fulfill({json: data});
@@ -1723,5 +1723,63 @@ test.describe('Wird App E2E Tests', () => {
         const lines = copied.split('\n\n');
         expect(lines).toHaveLength(3);
         for (const line of lines) expect(line).toBe(line.trim());
+    });
+    // ==========================================
+    // SOURCES IN THE APP'S LANGUAGE (89–92)
+    // ==========================================
+    const sourceOf = (page, id) => page.locator('.adhkar-card', {has: page.locator(`[data-id="${id}"]`)}).locator('.source-text');
+
+    test('89. In Arabic, a source shows the Arabic book names with Western digits', async ({page}) => {
+        await page.goto('/?lang=ar&category=waking');
+        await page.waitForSelector('.adhkar-card');
+        await expect(sourceOf(page, 'waking-1')).toHaveText('صحيح البخاري 6312؛ صحيح مسلم 2711');
+        await expect(sourceOf(page, 'waking-1')).toHaveAttribute('dir', 'rtl');
+    });
+
+    test('90. Each language shows its own book names, Qur\'an included', async ({page}) => {
+        const expected = {
+            en: ['Al-Bukhari 6312; Muslim 2711', "Qur'an 2:255; Al-Bukhari 2311"],
+            fr: ['Al-Bukhari 6312; Muslim 2711', 'Coran 2:255; Al-Bukhari 2311'],
+            es: ['Al-Bujari 6312; Muslim 2711', 'Corán 2:255; Al-Bujari 2311'],
+            ar: ['صحيح البخاري 6312؛ صحيح مسلم 2711', 'سورة البقرة: 255؛ صحيح البخاري 2311'],
+        };
+        for (const [lang, [waking, kursi]] of Object.entries(expected)) {
+            await page.goto(`/?lang=${lang}&category=waking`);
+            await page.waitForSelector('.adhkar-card');
+            await expect(sourceOf(page, 'waking-1')).toHaveText(waking);
+            await page.goto(`/?lang=${lang}&category=morning`);
+            await page.waitForSelector('.adhkar-card');
+            await expect(sourceOf(page, 'quran-1')).toHaveText(kursi);
+        }
+    });
+
+    test('91. Every dhikr has a numbered source and a link to that exact hadith', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const strings = await page.evaluate(async () => (await fetch('strings.json')).json());
+        for (const item of data) {
+            expect(Array.isArray(item.source) && item.source.length > 0, item.id).toBe(true);
+            for (const s of item.source) {
+                if (s.book === 'quran') {
+                    expect(Number.isInteger(s.surah), item.id).toBe(true);
+                    expect(strings.ar[`surah_${s.surah}`], `${item.id}: Arabic name of surah ${s.surah}`).toBeTruthy();
+                } else {
+                    expect(String(s.number || ''), `${item.id}: number`).toMatch(/^\d+(\/\d+)?$/);
+                    for (const lang of ['en', 'ar', 'fr', 'es', 'it']) {
+                        expect(strings[lang][`src_${s.book}`], `${item.id}: ${lang} name of ${s.book}`).toBeTruthy();
+                    }
+                }
+            }
+            expect(item.verify_url, item.id).toMatch(/^https:\/\/sunnah\.com\/[a-z]+[:\/][0-9a-z]+$/);
+        }
+    });
+
+    test('92. Search finds a dhikr by its source in the app\'s language or in English', async ({page}) => {
+        await page.goto('/?lang=ar&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await page.locator('#searchToggleBtn').click();
+        await page.locator('#searchInput').fill('البخاري 2311');
+        await expect(page.locator('.adhkar-card')).toHaveCount(1);
+        await page.locator('#searchInput').fill('bukhari 2311');
+        await expect(page.locator('.adhkar-card')).toHaveCount(1);
     });
 });
