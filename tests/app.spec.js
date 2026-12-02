@@ -1854,4 +1854,28 @@ test.describe('Wird App E2E Tests', () => {
         await cardOf(page, 'sleep-1').locator('.counter-display').click();
         await expect(page.locator('#btn-sleep')).toContainText('✓');
     });
+
+    // ==========================================
+    // CATEGORY BAR DIRECTION (97–98)
+    // ==========================================
+    test('97. In Arabic the category bar starts from the right', async ({page}) => {
+        await page.goto('/?lang=ar&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        const x = async (id) => (await page.locator(id).boundingBox()).x;
+        expect(await x('#btn-favorites')).toBeGreaterThan(await x('#btn-morning'));
+        expect(await x('#btn-morning')).toBeGreaterThan(await x('#btn-evening'));
+    });
+
+    test('98. On a narrow screen the chosen category is scrolled into view, in Arabic and English', async ({page}) => {
+        await page.setViewportSize({width: 320, height: 700});
+        for (const lang of ['ar', 'en']) {
+            await page.goto(`/?lang=${lang}&category=sleep`);
+            await page.waitForSelector('.adhkar-card');
+            await expect.poll(async () => {
+                const bar = await page.locator('#category-nav-container').boundingBox();
+                const btn = await page.locator('#btn-sleep').boundingBox();
+                return btn.x >= bar.x - 1 && btn.x + btn.width <= bar.x + bar.width + 1;
+            }, {message: lang}).toBe(true);
+        }
+    });
 });

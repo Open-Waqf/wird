@@ -13,7 +13,11 @@ export function createUI(getDeps) {
             const activeBtn = container?.querySelector('.bg-emerald-100, .dark\\:bg-emerald-900');
 
             if (activeBtn && container) {
-                const offset = activeBtn.offsetLeft - (container.clientWidth / 2) + (activeBtn.clientWidth / 2);
+                // Move by the distance between the button's centre and the bar's centre. This
+                // works in both directions (in Arabic, scroll positions count from the right).
+                const btn = activeBtn.getBoundingClientRect();
+                const bar = container.getBoundingClientRect();
+                const offset = container.scrollLeft + (btn.left + btn.width / 2) - (bar.left + bar.width / 2);
                 container.scrollTo({
                     left: offset,
                     behavior: 'smooth'
