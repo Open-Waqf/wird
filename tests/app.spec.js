@@ -1939,4 +1939,50 @@ test.describe('Wird App E2E Tests', () => {
         await expect(other.locator('.btn-speak')).toBeHidden();
         await expect(page.locator('#voiceSpeedRow')).toBeHidden();
     });
+
+    // ==========================================
+    // SEARCH IN EVERY CATEGORY (102–104)
+    // ==========================================
+    const searchFor = async (page, text) => {
+        await page.locator('#searchToggleBtn').click();
+        await page.locator('#searchInput').fill(text);
+    };
+
+    test('102. Search from Morning finds a Sleep dhikr, and shows its category', async ({page}) => {
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await searchFor(page, 'bismika allahumma');
+        const result = cardOf(page, 'sleep-1');
+        await expect(result).toBeVisible();
+        await expect(result.locator('.category-chip')).toHaveText(['Sleep']);
+    });
+
+    test('103. Tapping the category on a result opens that list at the dhikr, search closed', async ({page}) => {
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await searchFor(page, 'bismika allahumma');
+        await cardOf(page, 'sleep-1').locator('.category-chip').click();
+        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
+        await expect(page.locator('#searchInput')).toHaveValue('');
+        await expect(page.locator('.category-chip')).toHaveCount(0);
+        await expect(cardOf(page, 'sleep-0')).toBeVisible(); // the whole Sleep list is back
+        await expect(cardOf(page, 'sleep-1')).toBeInViewport();
+    });
+
+    test('104. Counting a result from another category saves it in that category, not the open one', async ({page}) => {
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await searchFor(page, 'bikalimati');
+        const result = cardOf(page, 'protect-evening');
+        await result.locator('.counter-display').click();
+        await expect(result.locator('.counter')).toHaveText('1');
+        const state = await page.evaluate(() => JSON.parse(sessionStorage.getItem('_cap_wird_data_2026-2-24')));
+        expect(state.cardCounts['evening_protect-evening']).toBe(1);
+        expect(Object.keys(state.cardCounts).some((k) => k.startsWith('morning_protect-evening'))).toBe(false);
+
+        await result.locator('.reset-btn').click();
+        await expect(result.locator('.counter')).toHaveText('0');
+        const after = await page.evaluate(() => JSON.parse(sessionStorage.getItem('_cap_wird_data_2026-2-24')));
+        expect(after.cardCounts['evening_protect-evening']).toBeUndefined();
+    });
 });

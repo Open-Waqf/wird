@@ -18,9 +18,18 @@ export function createStorage(getDeps) {
         // The category a count is saved under: the one on screen. Favorites is its own
         // list: its counts never touch Morning/Evening/Waking/Sleep or the streak.
         // (Older versions saved a count in Favorites under the dhikr's first category.)
+        // Progress is kept per list. A search result from another category counts in
+        // its own category (its first one), never in the list that is open.
         getProgressCategoryForItem(item) {
             const { App } = getDeps();
-            return App.currentCategory;
+            const cats = [].concat(item?.category || []);
+            const inOpenList = App.currentCategory === "favorites"
+                ? (App.favorites || []).includes(item?.id)
+                : cats.includes(App.currentCategory);
+            if (inOpenList || cats.length === 0) {
+                return App.currentCategory;
+            }
+            return cats[0];
         },
 
         getTodayKey() {
@@ -87,12 +96,15 @@ export function createStorage(getDeps) {
             const { App, UI } = getDeps();
             const state = this.getSavedState();
 
-            const key = this.getStorageKey(cardId);
+            // The list the card counts in (a search result may belong to another one)
+            const item = App.adhkarData.find((x) => x.id === cardId);
+            const category = item ? this.getProgressCategoryForItem(item) : App.currentCategory;
+            const key = this.getStorageKeyForCategory(category, cardId);
             state.completedIds = state.completedIds.filter((id) => id !== key);
             if (state.cardCounts[key]) delete state.cardCounts[key];
 
-            if (state.categoriesDone[App.currentCategory]) {
-                delete state.categoriesDone[App.currentCategory];
+            if (state.categoriesDone[category]) {
+                delete state.categoriesDone[category];
                 UI.updateCategoryUI();
             }
 

@@ -22,7 +22,8 @@ features deep accessibility support.
   that on, so it comes back on a new phone.
 * 🧱 **Safer Web Storage:** On supported browsers, Wird requests persistent storage to reduce the chance of browser
   eviction under low-disk conditions.
-* 🔍 **Smart Search:** Instantly find specific Adhkar by searching across Arabic, transliteration, or translation.
+* 🔍 **Smart Search:** Instantly find specific Adhkar by searching across Arabic, transliteration, translation, or
+  source, in every category. Each result shows its category; tap it to open that list.
 * 🔔 **Local Reminders:** Set custom daily push notifications for Morning and Evening Adhkar (fully offline via
   Capacitor).
 * 🎯 **Focus Mode:** A distraction-free, full-screen Tasbih counter featuring smart haptic vibration feedback.

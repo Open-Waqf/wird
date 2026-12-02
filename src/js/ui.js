@@ -766,6 +766,31 @@ export function createUI(getDeps) {
             return `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
         },
 
+        // From a search result: close the search, open the dhikr's category, show the card.
+        openInCategory(id, category) {
+            const btn = el(`btn-${category}`);
+            if (!btn) return;
+            btn.click(); // closes the search and switches list (fade, then the cards are drawn)
+            // Wait until that list's cards are drawn (about half a second), then show the card.
+            const { App } = getDeps();
+            const esc = (window.CSS && CSS.escape) ? CSS.escape(id) : id;
+            const started = Date.now();
+            const show = () => {
+                const card = App.currentCategory === category && !App.searchQuery
+                    ? document.querySelector(`#card-wrapper [data-id="${esc}"]`)?.closest(".adhkar-card")
+                    : null;
+                if (!card) {
+                    if (Date.now() - started < 3000) setTimeout(show, 100);
+                    return;
+                }
+                card.scrollIntoView({behavior: "smooth", block: "start"});
+                const ring = ["ring-2", "ring-emerald-400", "ring-offset-2"];
+                card.classList.add(...ring);
+                setTimeout(() => card.classList.remove(...ring), 2000);
+            };
+            setTimeout(show, 100);
+        },
+
         getFilteredData() {
             const { App, normalizeText, formatSource } = getDeps();
             const isAr = App.currentLang === "ar";
@@ -785,14 +810,20 @@ export function createUI(getDeps) {
             let displayed = baseFiltered;
             if (App.searchQuery) {
                 const q = normalizeText(App.searchQuery);
-                displayed = baseFiltered.filter(item => {
+                const matches = (item) => {
                     const ar = normalizeText(item.arabic);
                     const trans = normalizeText(item.transliteration);
                     const t = normalizeText(item.translation?.[App.currentLang] || item.translation?.en);
                     // Source in the app's language and in English ("bukhari" works everywhere)
                     const ref = normalizeText(`${formatSource(item)} ${formatSource(item, "en")}`);
                     return ar.includes(q) || trans.includes(q) || t.includes(q) || ref.includes(q);
-                });
+                };
+                // Search every category, so a dhikr is found wherever it is (each result
+                // shows its categories). Results from the current list come first.
+                const inList = new Set(baseFiltered.map((item) => item.id));
+                const elsewhere = App.adhkarData.filter((item) =>
+                    !inList.has(item.id) && !(App.isKidsMode && !item.is_kids) && matches(item));
+                displayed = [...baseFiltered.filter(matches), ...elsewhere];
             }
 
             return {filtered: baseFiltered, displayed, isAr};
@@ -862,6 +893,13 @@ export function createUI(getDeps) {
 
             const benefitText = (item.benefit && item.benefit[App.currentLang]) ? item.benefit[App.currentLang] : "";
             const hasBenefit = benefitText && benefitText.trim().length > 0;
+
+            // While searching: the categories this dhikr belongs to. A tap opens that list.
+            const itemCats = [].concat(item.category || []);
+            const chipsHtml = App.searchQuery && itemCats.length ? `
+                <div class="category-chips flex flex-wrap gap-2 mb-3 ${isAr ? "justify-start" : ""}" dir="${isAr ? "rtl" : "ltr"}">
+                  ${itemCats.map((c) => `<button type="button" class="category-chip text-xs font-semibold px-3 py-1 rounded-full ${c === App.currentCategory ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300"}" data-cat="${escapeHTML(c)}">${escapeHTML(App.uiStrings[App.currentLang]?.[c] || c)}</button>`).join("")}
+                </div>` : "";
 
             const guidanceLabelHtml = isGuidance ? `<p class="guidance-label text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400 mb-2 ${isAr ? "text-right" : "text-left"}" dir="${isAr ? "rtl" : "ltr"}">${escapeHTML(App.uiStrings[App.currentLang]?.label_guidance || "Sunnah")}</p>` : "";
 
@@ -973,6 +1011,7 @@ export function createUI(getDeps) {
                   </div>`;
 
             card.innerHTML = `
+                ${chipsHtml}
                 ${guidanceLabelHtml}
                 ${preTextHtml}
                 <p class="arabic-text${isGuidance ? " guidance-text" : ""}" dir="rtl" lang="ar">${escapeHTML(item.arabic)}</p>
@@ -995,6 +1034,13 @@ export function createUI(getDeps) {
                   ${counterHtml}
                 </div>
             `;
+
+            card.querySelectorAll(".category-chip").forEach((chip) => {
+                chip.onclick = (e) => {
+                    e.stopPropagation();
+                    this.openInCategory(item.id, chip.dataset.cat);
+                };
+            });
 
             const verifyLinkEl = card.querySelector(".verify-link");
             if (verifyLinkEl && item.verify_url && isNativeCapacitor()) {
