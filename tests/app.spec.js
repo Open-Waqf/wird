@@ -6,6 +6,10 @@ test.describe('Wird App E2E Tests', () => {
         const now = new Date('2026-02-24T10:00:00.000+01:00').getTime();
 
         await page.addInitScript(({now}) => {
+            // The phone voice for Read aloud is off in the app (no proper recordings yet);
+            // the audio tests below still test it, so switch it on. Test 101 turns it off.
+            window.__wirdDeviceVoice = true;
+
             // Mock Capacitor Preferences globally for tests
             // Use sessionStorage so it survives reloads but is separate from localStorage
             window.Capacitor = {
@@ -1907,5 +1911,32 @@ test.describe('Wird App E2E Tests', () => {
         await page.evaluate(() => document.getElementById('shareAppBtn').click());
         await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
         expect((await page.evaluate(() => window.__shared))[0].url).toMatch(/^https?:\/\//);
+    });
+
+    // ==========================================
+    // READ ALOUD ONLY WITH A REAL RECORDING (101)
+    // ==========================================
+    test('101. Read aloud is hidden even with an Arabic phone voice, unless the dhikr has a recording', async ({page}) => {
+        await page.evaluate(async () => {
+            for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+        });
+        await page.addInitScript(() => {
+            window.__wirdDeviceVoice = false; // as in the app
+            window.speechSynthesis.getVoices = () => [{lang: 'ar-SA', name: 'Arabic'}];
+        });
+        await page.route('**/data.json', async (route) => {
+            const data = await (await route.fetch()).json();
+            data.find((x) => x.id === 'quran-1').audio_url = 'https://example.com/kursi.mp3';
+            await route.fulfill({json: data});
+        });
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await page.waitForTimeout(1100); // past the voice re-check at 1 s
+        await expect(page.locator('body')).not.toHaveClass(/tts-ready/);
+        const kursi = page.locator('.adhkar-card', {has: page.locator('[data-id="quran-1"]')});
+        await expect(kursi.locator('.btn-speak')).toBeVisible();
+        const other = page.locator('.adhkar-card', {has: page.locator('[data-id="protect-1"]')});
+        await expect(other.locator('.btn-speak')).toBeHidden();
+        await expect(page.locator('#voiceSpeedRow')).toBeHidden();
     });
 });

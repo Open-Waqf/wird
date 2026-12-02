@@ -31,7 +31,11 @@ export function createAudioController(getDeps) {
 
         // Show Read aloud only if this device can speak Arabic (body.tts-ready; see style.css).
         // Never waits: voices often load after startup, so re-check when they arrive.
+        // Turned off for now: phone voices often mispronounce the Qur'an and adhkar, so Read
+        // aloud only shows on a dhikr with a real recording (audio_url). Tests switch the
+        // phone voice back on with window.__wirdDeviceVoice = true.
         watchVoices() {
+            if (window.__wirdDeviceVoice !== true) return;
             const synth = window.speechSynthesis;
             if (!synth || typeof synth.getVoices !== "function" || typeof SpeechSynthesisUtterance === "undefined") {
                 return; // no speech engine (e.g. Android WebView): stays hidden
