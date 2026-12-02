@@ -25,3 +25,6 @@ Thumbs.db
 /playwright-report/
 AGENTS.md
 GEMINI.md
+
+# Release build output
+android/app/release/

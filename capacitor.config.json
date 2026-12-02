@@ -15,12 +15,6 @@
     "StatusBar": {
       "overlay": true,
       "style": "LIGHT"
-    },
-    "SplashScreen": {
-      "launchShowDuration": 2000,
-      "backgroundColor": "#00221c",
-      "showSpinner": false,
-      "androidScaleType": "CENTER_INSIDE"
     }
   },
   "cordova": {}

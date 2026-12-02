@@ -79,18 +79,7 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
-      # 7. Minify & Clean (only on a release tag, and only if tests pass)
-      - name: Install Cleaning Tools
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: npm install -g terser clean-css-cli
-
-      - name: Clean Comments (Keep Readable)
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          terser www/script.js --no-compress --no-mangle --format beautify=true,comments=false -o www/script.js
-          terser www/sw.js --no-compress --no-mangle --format beautify=true,comments=false -o www/sw.js
-          cleancss --format beautify www/style.css -o www/style.css
-
+      # 7. The website is published exactly as tested (no rewrite step after the tests)
       - name: Copy CNAME
         if: startsWith(github.ref, 'refs/tags/v')
         run: echo "wird.open-waqf.org" > CNAME

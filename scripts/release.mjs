@@ -12,7 +12,8 @@
  *      "What's new" note, kept in the repo (500 characters max, like Google Play).
  *      Leave it empty to skip it.
  *   3. Sets the version everywhere: package.json, package-lock.json, versionName
- *      and versionCode (+1) in build.gradle, and the service worker cache name.
+ *      and versionCode (+1) in build.gradle, the website's softwareVersion
+ *      (www/index.html), and the service worker cache name.
  *   4. Runs the tests: website (Playwright) and Android widgets (JVM unit tests).
  *   5. Commits "Release X", tags it vX and pushes both. GitHub then tests again
  *      and deploys the website.
@@ -33,6 +34,7 @@ const BRANCH = 'develop';
 const PKG = path.join(ROOT, 'package.json');
 const LOCK = path.join(ROOT, 'package-lock.json');
 const GRADLE = path.join(ROOT, 'android/app/build.gradle');
+const INDEX = path.join(ROOT, 'www/index.html');
 const CHANGELOGS = path.join(ROOT, 'fastlane/metadata/android/en-US/changelogs');
 const PLAY_LIMIT = 500;
 
@@ -160,7 +162,7 @@ if (notes === undefined && !dryRun) {
 }
 
 console.log('\nThis will:');
-console.log(`  • set version ${next} (versionCode ${code}) in package.json, package-lock.json, build.gradle, sw.js`);
+console.log(`  • set version ${next} (versionCode ${code}) in package.json, package-lock.json, build.gradle, index.html, sw.js`);
 if (notes) console.log(`  • save the "What's new" note to changelogs/${code}.txt`);
 if (!flag('--skip-tests')) console.log('  • run the tests (website + Android widgets)');
 console.log(`  • commit "Release ${next}", tag v${next}, push both to GitHub (this deploys the website)`);
@@ -184,6 +186,8 @@ const lock = JSON.parse(fs.readFileSync(LOCK, 'utf8'));
 lock.version = next;
 if (lock.packages?.['']) lock.packages[''].version = next;
 fs.writeFileSync(LOCK, JSON.stringify(lock, null, 2) + '\n');
+fs.writeFileSync(INDEX, fs.readFileSync(INDEX, 'utf8')
+    .replace(/"softwareVersion": "[^"]*"/, `"softwareVersion": "${next}"`));
 if (notes) fs.writeFileSync(changelog, notes + '\n');
 
 // Put everything back if a later step fails before the commit.
