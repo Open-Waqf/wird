@@ -332,7 +332,7 @@
     "category": [
       "sleep"
     ],
-    "is_kids": false,
+    "is_kids": true,
     "arabic": "كَانَ النَّبِيُّ ﷺ إِذَا أَوَى إِلَى فِرَاشِهِ نَفَثَ فِي كَفَّيْهِ، وَقَرَأَ قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ، ثُمَّ مَسَحَ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ.",
     "transliteration": "",
     "translation": {
@@ -440,7 +440,7 @@
       "morning",
       "evening"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "رَضِيتُ بِاللهِ رَبًّا وَبِالإِسْلَامِ دِينًا وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
     "transliteration": "Raḍītu billāhi Rabban, wa bil-Islāmi dīnan, wa bi-Muḥammadin ﷺ nabiyyan.",
     "translation": {
@@ -472,7 +472,7 @@
     "category": [
       "sleep"
     ],
-    "is_kids": false,
+    "is_kids": true,
     "arabic": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
     "transliteration": "Allāhumma qinī `adhābaka yawma tab`athu `ibādak.",
     "translation": {
@@ -1178,7 +1178,7 @@
       "morning",
       "evening"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
     "transliteration": "Allāhumma ṣalli wa sallim `alā nabiyyinā Muḥammad.",
     "translation": {
@@ -1210,7 +1210,7 @@
       "morning",
       "evening"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
     "transliteration": "Subḥānallāhi wa biḥamdih.",
     "translation": {
@@ -1246,7 +1246,7 @@
     "category": [
       "morning"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
     "transliteration": "Astaghfirullāha wa atūbu ilayh.",
     "translation": {
