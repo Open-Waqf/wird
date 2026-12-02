@@ -63,14 +63,27 @@ public class WirdStreakWidgetProviderTest {
         assertEquals(4, WirdStreakWidgetProvider.currentStreak("4", null, at(2026, 10, 26, 10, 0)));
     }
 
-    // --- Next self-refresh: 03:00 day change or a category switch hour (04, 12, 19, 23) ---
+    // --- Next self-refresh: 03:00 day change or a category switch hour (04, 13, 20) ---
 
     @Test
     public void nextRefreshIsTheNextChangeTime() {
-        assertEquals(at(2026, 10, 26, 12, 0).getTimeInMillis() + 5000,
+        assertEquals(at(2026, 10, 26, 13, 0).getTimeInMillis() + 5000,
                 WirdStreakWidgetProvider.nextRefreshAt(at(2026, 10, 26, 9, 15)));
-        assertEquals(at(2026, 10, 26, 19, 0).getTimeInMillis() + 5000,
-                WirdStreakWidgetProvider.nextRefreshAt(at(2026, 10, 26, 12, 1)));
+        assertEquals(at(2026, 10, 26, 20, 0).getTimeInMillis() + 5000,
+                WirdStreakWidgetProvider.nextRefreshAt(at(2026, 10, 26, 13, 1)));
+    }
+
+    // --- Category by hour: the same hours as the app (morning 4-13, evening 13-20, else sleep) ---
+
+    @Test
+    public void categoryFollowsTheAppHours() {
+        assertEquals(3, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 3, 59)));  // sleep
+        assertEquals(0, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 4, 0)));   // morning
+        assertEquals(0, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 12, 30))); // morning
+        assertEquals(1, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 13, 0)));  // evening
+        assertEquals(1, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 19, 59))); // evening
+        assertEquals(3, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 20, 0)));  // sleep
+        assertEquals(3, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 23, 30))); // sleep
     }
 
     @Test

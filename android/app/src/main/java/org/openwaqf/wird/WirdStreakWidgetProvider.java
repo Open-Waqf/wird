@@ -112,7 +112,7 @@ public class WirdStreakWidgetProvider extends AppWidgetProvider {
 
     /** Next moment the widget content can change: 03:00 (day change) or a category switch hour. */
     static long nextRefreshAt(Calendar now) {
-        int[] hours = {3, 4, 12, 19, 23};
+        int[] hours = {3, 4, 13, 20};
         for (int day = 0; day < 2; day++) {
             for (int hour : hours) {
                 Calendar t = (Calendar) now.clone();
@@ -243,12 +243,15 @@ public class WirdStreakWidgetProvider extends AppWidgetProvider {
     }
 
     private static int autoCategoryIndexByTime() {
-        Calendar c = Calendar.getInstance();
+        return categoryIndexAt(Calendar.getInstance());
+    }
+
+    /** Same hours as the app (categoryForNow in src/script.js): morning 4-13, evening 13-20, else sleep. */
+    static int categoryIndexAt(Calendar c) {
         int hour = c.get(Calendar.HOUR_OF_DAY);
-        if (hour >= 4 && hour < 12) return 0;   // morning
-        if (hour >= 12 && hour < 19) return 1;  // evening
-        if (hour >= 19 && hour < 23) return 3;  // sleep
-        return 2;                                // waking/night
+        if (hour >= 4 && hour < 13) return 0;   // morning
+        if (hour >= 13 && hour < 20) return 1;  // evening
+        return 3;                               // sleep
     }
 
     private static String todayDataKeyWithRollover() {
