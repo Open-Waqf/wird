@@ -1704,4 +1704,24 @@ test.describe('Wird App E2E Tests', () => {
         await expect(dua1.locator('.counter')).toHaveText('1');
         await expect(page.locator('#btn-morning')).toContainText('✓');
     });
+
+    // ==========================================
+    // COPY (88)
+    // ==========================================
+    test('88. Copy gives the three parts one blank line apart, with no stray spaces', async ({page}) => {
+        await page.evaluate(() => {
+            window.__copied = null;
+            Object.defineProperty(navigator, 'clipboard', {
+                configurable: true,
+                value: {writeText: async (t) => { window.__copied = t; }},
+            });
+        });
+        await page.locator('.adhkar-card .btn-copy').first().click();
+        await expect.poll(() => page.evaluate(() => window.__copied)).not.toBeNull();
+
+        const copied = await page.evaluate(() => window.__copied);
+        const lines = copied.split('\n\n');
+        expect(lines).toHaveLength(3);
+        for (const line of lines) expect(line).toBe(line.trim());
+    });
 });

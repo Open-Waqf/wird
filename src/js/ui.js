@@ -1065,14 +1065,13 @@ export function createUI(getDeps) {
                 copyBtn.onclick = async (e) => {
                     e.stopPropagation();
 
-                    let textToCopy = item.arabic;
+                    // Arabic, then (outside Arabic) transliteration and translation,
+                    // one blank line apart.
+                    const parts = [item.arabic];
                     if (App.currentLang !== "ar") {
-                        textToCopy += `
-                        ${item.transliteration}`;
-                        const t = item.translation?.[App.currentLang] || item.translation?.en || "";
-                        if (t) textToCopy += `
-                        ${t}`;
+                        parts.push(item.transliteration, item.translation?.[App.currentLang] || item.translation?.en || "");
                     }
+                    const textToCopy = parts.filter((p) => p && p.trim()).join("\n\n");
 
                     const ok = await this.copyToClipboard(textToCopy);
                     if (ok) {
