@@ -1451,4 +1451,30 @@ test.describe('Wird App E2E Tests', () => {
         const exact = await page.evaluate(() => window.__scheduled.map((n) => n.isExactNotification));
         expect(exact.every((v) => v === false)).toBe(true);
     });
+
+    // ==========================================
+    // FIRST-RUN LANGUAGE FROM THE PHONE'S LIST (74–75)
+    // ==========================================
+    // A first run (no saved language) on a phone with these languages, in this order.
+    const firstRunWithPhoneLanguages = async (page, languages) => {
+        await page.addInitScript((languages) => {
+            Object.defineProperty(navigator, 'languages', {get: () => languages});
+            Object.defineProperty(navigator, 'language', {get: () => languages[0]});
+        }, languages);
+        await page.evaluate(() => sessionStorage.removeItem('_cap_userLang'));
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+    };
+
+    test('74. A phone in an unsupported language opens in its next supported one', async ({page}) => {
+        await firstRunWithPhoneLanguages(page, ['de-DE', 'fr-FR', 'en-US']);
+        await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+        expect(await page.evaluate(() => sessionStorage.getItem('_cap_userLang'))).toBe('fr');
+    });
+
+    test('75. A phone with no supported language opens in English', async ({page}) => {
+        await firstRunWithPhoneLanguages(page, ['de-DE', 'nl-NL']);
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+        expect(await page.evaluate(() => sessionStorage.getItem('_cap_userLang'))).toBe('en');
+    });
 });

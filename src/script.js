@@ -65,10 +65,17 @@ import { wireGlobalListeners } from './js/listeners.js';
     // ==========================================
     // 0d. FIRST-RUN LANGUAGE DETECTION (strictly first run)
     // ==========================================
+    // The phone's languages in order of preference: the first one Wird supports wins
+    // (a German phone with French second opens in French). English if none.
     function detectSystemLang() {
-        const raw = (navigator.language || "en").toLowerCase();
-        const primary = raw.split("-")[0]; // "it-IT" -> "it"
-        return SUPPORTED_LANGS.has(primary) ? primary : "en";
+        const list = (navigator.languages && navigator.languages.length)
+            ? navigator.languages
+            : [navigator.language || "en"];
+        for (const raw of list) {
+            const primary = String(raw || "").toLowerCase().split("-")[0]; // "it-IT" -> "it"
+            if (SUPPORTED_LANGS.has(primary)) return primary;
+        }
+        return "en";
     }
 
     async function initFirstRunLanguage() {

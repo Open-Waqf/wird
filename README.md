@@ -15,7 +15,8 @@ features deep accessibility support.
 ## 🌟 Key Features
 
 * 🌍 **Multilingual:** Fully translated UI with Arabic, English, French, Spanish, and Italian support (including
-  transliterations and translations for every Dua).
+  transliterations and translations for every Dua). On first launch it opens in your phone's language, or in the
+  next supported language from your phone's list (English if none).
 * 📵 **100% Offline & Private:** Works in Airplane mode. No analytics, no servers, and your data never leaves your
   device.
 * 🧱 **Safer Web Storage:** On supported browsers, Wird requests persistent storage to reduce the chance of browser
