@@ -559,8 +559,11 @@ test.describe('Wird App E2E Tests', () => {
             },
             addListener: () => ({remove() {}}),
         };
+        // Like Capacitor: every "resume" listener runs (reminders and the new-day check).
+        const resumeListeners = [];
+        window.__resume = async () => { for (const fn of resumeListeners) await fn(); };
         window.Capacitor.Plugins.App = {
-            addListener: (event, fn) => { if (event === 'resume') window.__resume = fn; return {remove() {}}; },
+            addListener: (event, fn) => { if (event === 'resume') resumeListeners.push(fn); return {remove() {}}; },
         };
     }, pending);
 
