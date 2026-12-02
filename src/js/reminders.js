@@ -64,7 +64,7 @@ export function createReminders(getDeps) {
             // slows startup.
             if (LN && isEnabled) this.refresh().catch((e) => console.warn("Reminder refresh failed", e));
             window.Capacitor?.Plugins?.App?.addListener?.("resume", () => {
-                this.refresh().catch((e) => console.warn("Reminder refresh failed", e));
+                this.onResume().catch((e) => console.warn("Reminder refresh failed", e));
             });
 
             // 5. Handle Deep Linking (App opens via Notification Tap)
@@ -88,6 +88,31 @@ export function createReminders(getDeps) {
                     console.error("LocalNotifications listener error", e);
                 }
             }
+        },
+
+        // Back from the background. If the user went to Android settings from our
+        // "Settings" button and allowed notifications there, turn reminders on for them.
+        async onResume() {
+            if (this._enableOnReturn) {
+                this._enableOnReturn = false;
+                const LN = window.Capacitor?.Plugins?.LocalNotifications;
+                let granted = false;
+                try {
+                    granted = (await LN?.checkPermissions())?.display === "granted";
+                } catch {
+                    granted = false;
+                }
+                if (granted) {
+                    const { App, Prefs, UI } = getDeps();
+                    await Prefs.set("wird_reminders_enabled", "true");
+                    if (this.toggleEl) this.toggleEl.checked = true;
+                    this.updateUI();
+                    await this.scheduleAll();
+                    UI.toast(App.uiStrings[App.currentLang]?.toast_reminders_set || "Reminders enabled.", "success");
+                    return;
+                }
+            }
+            await this.refresh();
         },
 
         // Re-books the coming days if reminders are on. If notifications are blocked (a
@@ -141,7 +166,7 @@ export function createReminders(getDeps) {
                     // Revert UI if denied
                     this.toggleEl.checked = false;
                     this.updateUI();
-                    UI.toast(App.uiStrings[App.currentLang]?.notifications_denied || "Permission denied.", "error");
+                    this.explainBlocked();
                     return;
                 }
 
@@ -156,6 +181,30 @@ export function createReminders(getDeps) {
                 await this.cancelAll();
                 UI.toast(App.uiStrings[App.currentLang]?.toast_reminders_off || "Reminders disabled.", "info");
             }
+        },
+
+        // Notifications refused. After two refusals Android stops asking, so say where to
+        // turn them on, with a button to Wird's notification settings (Android app only).
+        explainBlocked() {
+            const { App, UI } = getDeps();
+            const t = (key, fallback) => App.uiStrings[App.currentLang]?.[key] || fallback;
+            const settings = window.Capacitor?.Plugins?.AppSettings;
+            if (typeof settings?.openNotificationSettings !== "function") {
+                UI.toast(t("notifications_denied", "Permission denied."), "error");
+                return;
+            }
+            UI.toastAction(
+                t("notifications_blocked", "Notifications are off for Wird. You can turn them on in Android settings."),
+                t("btn_settings", "Settings"),
+                () => {
+                    this._enableOnReturn = true; // see onResume
+                    settings.openNotificationSettings().catch((e) => {
+                        this._enableOnReturn = false;
+                        console.warn("Could not open settings", e);
+                    });
+                },
+                "error",
+            );
         },
 
         async handleTimeChange(type, timeVal) {

@@ -1547,4 +1547,68 @@ test.describe('Wird App E2E Tests', () => {
         await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(59);
         expect(await page.evaluate(() => sessionStorage.getItem('_cap_wird_reminders_enabled'))).toBe('true');
     });
+
+    // ==========================================
+    // A REFUSAL POINTS TO ANDROID SETTINGS (80–81)
+    // ==========================================
+    // The user turns reminders on and refuses notifications.
+    const refuseNotifications = async (page, withSettingsPlugin) => {
+        await mockNotifications(page);
+        await page.addInitScript((withSettingsPlugin) => {
+            const LN = window.Capacitor.Plugins.LocalNotifications;
+            LN.checkPermissions = async () => ({display: 'prompt'});
+            LN.requestPermissions = async () => ({display: 'denied'});
+            window.__settingsOpened = 0;
+            if (withSettingsPlugin) {
+                window.Capacitor.Plugins.AppSettings = {
+                    openNotificationSettings: async () => { window.__settingsOpened += 1; },
+                };
+            }
+        }, withSettingsPlugin);
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await page.evaluate(() => document.getElementById('remindersToggle').click());
+    };
+
+    test('80. Refused notifications: a message with a Settings button opens Android settings', async ({page}) => {
+        await refuseNotifications(page, true);
+        const toast = page.locator('#toast-container .toast').filter({hasText: 'Android settings'});
+        await expect(toast).toBeVisible();
+        await expect(page.locator('#remindersToggle')).not.toBeChecked();
+        await toast.locator('.toast-action').click();
+        expect(await page.evaluate(() => window.__settingsOpened)).toBe(1);
+    });
+
+    test('81. Without the settings plugin, a refusal shows the plain message, no button', async ({page}) => {
+        await refuseNotifications(page, false);
+        await expect(page.locator('#toast-container .toast.error')).toContainText('Notification permission denied');
+        expect(await page.locator('#toast-container .toast-action').count()).toBe(0);
+    });
+
+    test('82. Back from the Settings button with notifications allowed: reminders turn on', async ({page}) => {
+        await refuseNotifications(page, true);
+        await page.locator('#toast-container .toast-action').click();
+        // The user allows notifications in Android settings, then comes back.
+        await page.evaluate(() => {
+            window.Capacitor.Plugins.LocalNotifications.checkPermissions = async () => ({display: 'granted'});
+            window.__resume();
+        });
+        await expect(page.locator('#remindersToggle')).toBeChecked();
+        await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(59);
+        expect(await page.evaluate(() => sessionStorage.getItem('_cap_wird_reminders_enabled'))).toBe('true');
+    });
+
+    test('83. Back from settings without allowing, or without the button: reminders stay off', async ({page}) => {
+        await refuseNotifications(page, true);
+        await page.locator('#toast-container .toast-action').click();
+        await page.evaluate(() => window.__resume()); // still not allowed
+        await page.evaluate(() => {
+            // Allowed later, but not via the button: no automatic switch-on.
+            window.Capacitor.Plugins.LocalNotifications.checkPermissions = async () => ({display: 'granted'});
+            window.__resume();
+        });
+        await page.waitForTimeout(200);
+        await expect(page.locator('#remindersToggle')).not.toBeChecked();
+        expect(await page.evaluate(() => window.__scheduled.length)).toBe(0);
+    });
 });
