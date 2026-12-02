@@ -1477,4 +1477,36 @@ test.describe('Wird App E2E Tests', () => {
         await expect(page.locator('html')).toHaveAttribute('lang', 'en');
         expect(await page.evaluate(() => sessionStorage.getItem('_cap_userLang'))).toBe('en');
     });
+
+    // ==========================================
+    // SEASONAL DECORATIONS FOLLOW THE UMM AL-QURA CALENDAR (76–77)
+    // ==========================================
+    // Opens the app with the test clock at noon on this day.
+    const openOnDay = async (page, isoDay) => {
+        await page.addInitScript((iso) => {
+            const fixed = new window.Date(`${iso}T12:00:00`).getTime();
+            const Base = window.Date;
+            class DayDate extends Base {
+                constructor(...args) {
+                    if (args.length === 0) super(fixed);
+                    else super(...args);
+                }
+                static now() { return fixed; }
+            }
+            window.Date = DayDate;
+        }, isoDay);
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+    };
+
+    test('76. 29 Ramadan 1447 (18 March 2026) shows Ramadan, not Eid', async ({page}) => {
+        await openOnDay(page, '2026-03-18');
+        await expect(page.locator('body')).toHaveClass(/fest-ramadan/);
+        await expect(page.locator('body')).not.toHaveClass(/fest-eid-fitr/);
+    });
+
+    test('77. 2 Shawwal 1447 (21 March 2026) shows Eid al-Fitr', async ({page}) => {
+        await openOnDay(page, '2026-03-21');
+        await expect(page.locator('body')).toHaveClass(/fest-eid-fitr/);
+    });
 });

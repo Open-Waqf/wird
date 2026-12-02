@@ -503,11 +503,13 @@ import { wireGlobalListeners } from './js/listeners.js';
 
             applyTheme();
             UI.applyUITranslations();
-            App.checkFestivals();
             UI.render(false);
             UI.updateCategoryUI();
             // Reveal content now that translations + render are done (no language flash).
             document.body.classList.add("app-ready");
+            // Seasonal decorations right after the first screen: the Hijri calendar costs
+            // ~60 ms on its first use on a phone, which must not delay startup.
+            setTimeout(() => App.checkFestivals(), 0);
 
             // Scroll to shared adhkar card (if any)
             if (App.pendingScrollToAdhkarId) {

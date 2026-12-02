@@ -1,5 +1,43 @@
 import { Prefs } from './prefs.js';
 
+// Today's Hijri month (1-12) and day, from the Umm al-Qura calendar built into the
+// browser. Where the browser has no Hijri calendar, an arithmetic estimate (can be
+// 1-2 days off). Null if neither works.
+export function hijriToday(date = new Date()) {
+    try {
+        const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {month: "numeric", day: "numeric"})
+            .formatToParts(date);
+        const month = Number(parts.find((p) => p.type === "month")?.value);
+        const day = Number(parts.find((p) => p.type === "day")?.value);
+        if (month >= 1 && month <= 12 && day >= 1 && day <= 30) return {month, day};
+    } catch {
+        // no Hijri calendar here: estimate below
+    }
+    return hijriEstimate(date);
+}
+
+// Arithmetic (tabular) Hijri date. Only a fallback for old browsers.
+function hijriEstimate(date) {
+    const year = date.getFullYear();
+    if (year < 1700) return null;
+    let m = date.getMonth() + 1;
+    let y = year;
+    if (m < 3) {
+        y -= 1;
+        m += 12;
+    }
+    const a = Math.floor(y / 100);
+    const b = 2 - a + Math.floor(a / 4);
+    const jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + date.getDate() + b - 1524;
+    let day = ((jd + 1 - 1948440) % 10631) % 354;
+    for (let i = 0; i < 12; i++) {
+        const length = (i % 2 === 0) ? 30 : 29;
+        if (day <= length) return {month: i + 1, day};
+        day -= length;
+    }
+    return null;
+}
+
 export const App = {
     adhkarData: [],
     uiStrings: {},
@@ -19,42 +57,9 @@ export const App = {
         bBody.classList.remove('fest-ramadan', 'fest-eid-fitr', 'fest-eid-adha', 'fest-hajj');
         if (Prefs.get("wird_show_decorations") === "false") return;
 
-        // --- Math-based Hijri Calculation (Kuwaiti Algorithm) ---
-        const date = new Date();
-        let day = date.getDate();
-        let month = date.getMonth();
-        let year = date.getFullYear();
-
-        if (year < 1700) return; // Guard
-
-        let m = month + 1;
-        let y = year;
-        if (m < 3) {
-            y -= 1;
-            m += 12;
-        }
-
-        let a = Math.floor(y / 100);
-        let b = 2 - a + Math.floor(a / 4);
-        let jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + b - 1524;
-
-        let z = jd + 1;
-        let cyc = Math.floor((z - 1948440) / 10631);
-        let rem = (z - 1948440) % 10631;
-        let yyc = Math.floor((rem) / 354);
-        let rrem = (rem) % 354;
-
-        let hMonth = 1;
-        let hDay = rrem;
-
-        for (let i = 0; i < 12; i++) {
-            let duration = (i % 2 === 0) ? 30 : 29;
-            if (hDay <= duration) {
-                hMonth = i + 1;
-                break;
-            }
-            hDay -= duration;
-        }
+        const hijri = hijriToday();
+        if (!hijri) return;
+        const {month: hMonth, day: hDay} = hijri;
         if (hMonth === 9) bBody.classList.add('fest-ramadan');
         else if (hMonth === 10 && hDay <= 3) bBody.classList.add('fest-eid-fitr');
         else if (hMonth === 12) {
