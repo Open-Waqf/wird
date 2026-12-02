@@ -1611,4 +1611,51 @@ test.describe('Wird App E2E Tests', () => {
         await expect(page.locator('#remindersToggle')).not.toBeChecked();
         expect(await page.evaluate(() => window.__scheduled.length)).toBe(0);
     });
+
+    // ==========================================
+    // THE NEW DAY SHOWS WHEN THE APP COMES BACK (84–85)
+    // ==========================================
+    // A clock the test can move: window.__setNow(iso).
+    const openWithMovableClock = async (page, iso) => {
+        await page.addInitScript((iso) => {
+            const Base = window.Date;
+            window.__now = new Base(iso).getTime();
+            window.__setNow = (next) => { window.__now = new Base(next).getTime(); };
+            class MovableDate extends Base {
+                constructor(...args) {
+                    if (args.length === 0) super(window.__now);
+                    else super(...args);
+                }
+                static now() { return window.__now; }
+            }
+            window.Date = MovableDate;
+        }, iso);
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+    };
+    const comeBack = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+
+    test('84. Back in the morning after a night in the background: today\'s screen, counts at 0', async ({page}) => {
+        await openWithMovableClock(page, '2026-02-24T23:30:00');
+        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
+        const firstCounter = page.locator('.adhkar-card .counter').first();
+        await page.locator('.adhkar-card .counter-display').first().click();
+        await expect(firstCounter).toHaveText('1');
+
+        await page.evaluate(() => window.__setNow('2026-02-25T08:00:00'));
+        await comeBack(page);
+
+        await expect(page.locator('#btn-morning')).toHaveClass(/bg-emerald-100/);
+        await expect(firstCounter).toHaveText('0');
+    });
+
+    test('85. Back on the same day: nothing changes', async ({page}) => {
+        await openWithMovableClock(page, '2026-02-24T23:30:00');
+        await page.locator('.adhkar-card .counter-display').first().click();
+        await page.evaluate(() => window.__setNow('2026-02-25T02:30:00')); // before 3 AM: same day
+        await comeBack(page);
+        await page.waitForTimeout(200);
+        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
+        await expect(page.locator('.adhkar-card .counter').first()).toHaveText('1');
+    });
 });

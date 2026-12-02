@@ -237,6 +237,28 @@ import { wireGlobalListeners } from './js/listeners.js';
         };
     }
 
+    // The category that fits the time of day: 04:00-12:59 morning,
+    // 13:00-19:59 evening, 20:00-03:59 sleep.
+    function categoryForNow() {
+        const hour = new Date().getHours();
+        if (hour >= 4 && hour < 13) return "morning";
+        if (hour >= 13 && hour < 20) return "evening";
+        return "sleep";
+    }
+
+    // Back to the front after the 3 AM day change (the app can stay in memory
+    // overnight): show the new day instead of yesterday's ticks and counts.
+    function showNewDayIfChanged() {
+        if (document.visibilityState === "hidden") return;
+        if (!App.renderedDayKey || Storage.getTodayKey() === App.renderedDayKey) return;
+        if (!App.searchQuery) App.currentCategory = categoryForNow();
+        UI.updateCategoryUI();
+        UI.render(false);
+        Streak.refreshUI();
+        syncNavEffects();
+        setTimeout(() => UI.scrollToActiveCategory(), 300);
+    }
+
     // ==========================================
     // 10. INIT (Updated for SEO & Capacitor Safety)
     // ==========================================
@@ -389,21 +411,7 @@ import { wireGlobalListeners } from './js/listeners.js';
                 App.currentCategory = shortcutCat;
                 window.history.replaceState({}, document.title, window.location.pathname);
             } else {
-                // REFINED Auto-detect brackets for better UX
-                const hour = new Date().getHours();
-
-                // 04:00 AM to 12:59 PM
-                if (hour >= 4 && hour < 13) {
-                    App.currentCategory = "morning";
-                }
-                // 13:00 (1:00 PM) to 19:59 (7:59 PM)
-                else if (hour >= 13 && hour < 20) {
-                    App.currentCategory = "evening";
-                }
-                // 20:00 (8:00 PM) to 03:59 AM
-                else {
-                    App.currentCategory = "sleep";
-                }
+                App.currentCategory = categoryForNow();
             }
 
             // --- 7. Setup External Links (Native vs Web) ---
@@ -579,6 +587,8 @@ import { wireGlobalListeners } from './js/listeners.js';
         await init();
         wireGlobalListeners(getDeps);
         initServiceWorker(getDeps);
+        window.Capacitor?.Plugins?.App?.addListener?.("resume", showNewDayIfChanged); // Android app
+        document.addEventListener("visibilitychange", showNewDayIfChanged);            // website
     })();
 
 })();

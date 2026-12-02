@@ -1184,6 +1184,7 @@ export function createUI(getDeps) {
                 cardWrapper.innerHTML = "";
 
                 const savedState = Storage.getSavedState();
+                App.renderedDayKey = Storage.getTodayKey(); // see showNewDayIfChanged in script.js
                 this.updateStickyTitle();
 
                 const {filtered, displayed, isAr} = this.getFilteredData();
