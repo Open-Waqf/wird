@@ -1822,4 +1822,36 @@ test.describe('Wird App E2E Tests', () => {
             for (const text of Object.values(item.translation || {})) expect(text, item.id).not.toMatch(/[؀-ۿ]/);
         }
     });
+
+    // ==========================================
+    // GUIDANCE CARDS (95–96)
+    // ==========================================
+    const GUIDANCE = ['sleep-rec', 'sleep-isra-zumar', 'sleep-bad-dream'];
+    const cardOf = (page, id) => page.locator('.adhkar-card', {has: page.locator(`[data-id="${id}"]`)});
+
+    test('95. A Sunnah act described (e.g. a bad dream) shows as guidance: a label, no counter', async ({page}) => {
+        await page.goto('/?lang=en&category=sleep');
+        await page.waitForSelector('.adhkar-card');
+        for (const id of GUIDANCE) {
+            const card = cardOf(page, id);
+            await expect(card.locator('.guidance-label')).toHaveText(/Sunnah/i);
+            await expect(card.locator('.counter-display')).toHaveCount(0);
+            await expect(card.locator('.reset-btn')).toHaveCount(0);
+        }
+        await cardOf(page, 'sleep-bad-dream').locator('.arabic-text').click();
+        await expect(cardOf(page, 'sleep-bad-dream')).not.toHaveClass(/card-done/);
+    });
+
+    test('96. Sleep is done without the guidance cards', async ({page}) => {
+        await page.evaluate(async (guidance) => {
+            const data = await (await fetch('data.json')).json();
+            const done = data.filter((x) => x.category.includes('sleep') && x.id !== 'sleep-1' && !guidance.includes(x.id))
+                .map((x) => `sleep_${x.id}`);
+            sessionStorage.setItem('_cap_wird_data_2026-2-24', JSON.stringify({completedIds: done, categoriesDone: {}, cardCounts: {}}));
+        }, GUIDANCE);
+        await page.goto('/?lang=en&category=sleep');
+        await page.waitForSelector('.adhkar-card');
+        await cardOf(page, 'sleep-1').locator('.counter-display').click();
+        await expect(page.locator('#btn-sleep')).toContainText('✓');
+    });
 });

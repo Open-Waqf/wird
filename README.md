@@ -224,6 +224,9 @@ Each Dhikr in `www/data.json` has a `source` list. The app shows it in the user'
 * Numbers are the sunnah.com numbers, always written with Western digits.
 * `verify_url` opens the exact page of the first hadith source.
 * The old `reference` text is kept for older app versions; the app shows `source` when it is there.
+* `"type": "guidance"` marks a Sunnah act described rather than words to recite (for example, what to do after a
+  bad dream). It shows with a "Sunnah" label and no counter, and does not count for completing a category or the
+  streak.
 
 ---
 

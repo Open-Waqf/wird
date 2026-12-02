@@ -1,6 +1,8 @@
 // ==========================================
 // UI — Rendering, interactions, dialogs, audio, translations
 // ==========================================
+import { countsForCompletion } from './utils.js';
+
 export function createUI(getDeps) {
     const el = (id) => document.getElementById(id);
     const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -133,7 +135,7 @@ export function createUI(getDeps) {
         async checkCategoryCompletion(category) {
             const { Storage } = getDeps();
             const state = Storage.getSavedState();
-            const {filtered} = this.getFilteredData();
+            const filtered = this.getFilteredData().filtered.filter(countsForCompletion);
 
             if (filtered.length === 0) return;
 
@@ -834,11 +836,15 @@ export function createUI(getDeps) {
 
             const isDone = savedState.completedIds.includes(storageKey);
             const isFav = App.favorites.includes(item.id);
+            // A Sunnah act described, not words to count: no counter, not counted
+            const isGuidance = !countsForCompletion(item);
 
-            card.className = `adhkar-card rounded-3xl p-6 shadow-sm mb-6 bg-white dark:bg-slate-800 border dark:border-slate-700 relative ${isDone ? "card-done" : ""}`;
+            card.className = `adhkar-card rounded-3xl p-6 shadow-sm mb-6 bg-white dark:bg-slate-800 border dark:border-slate-700 relative ${isDone && !isGuidance ? "card-done" : ""} ${isGuidance ? "card-guidance" : ""}`;
 
             const benefitText = (item.benefit && item.benefit[App.currentLang]) ? item.benefit[App.currentLang] : "";
             const hasBenefit = benefitText && benefitText.trim().length > 0;
+
+            const guidanceLabelHtml = isGuidance ? `<p class="guidance-label text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-amber-400 mb-2 ${isAr ? "text-right" : "text-left"}" dir="${isAr ? "rtl" : "ltr"}">${escapeHTML(App.uiStrings[App.currentLang]?.label_guidance || "Sunnah")}</p>` : "";
 
             const preTextHtml = item.pre_text ? `<p class="text-right text-emerald-600/70 font-serif text-lg mb-2" dir="rtl" lang="ar">${escapeHTML(item.pre_text)}</p>` : "";
 
@@ -930,9 +936,27 @@ export function createUI(getDeps) {
 
             const verifyHref = this.buildVerifyUrl(item);
 
+            const counterHtml = isGuidance ? "" : `
+                  <div class="flex items-center gap-4 card-actions z-10">
+                    <button class="reset-btn text-slate-300 hover:text-red-500 transition-colors p-2 -m-2" aria-label="Reset this item"
+                        data-i18n-aria="aria_reset_card"
+                        title="Reset this item"
+                        data-i18n-title="title_reset_card">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
+                    <button type="button" class="counter-display bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-400 px-5 py-2 rounded-xl font-black text-2xl min-w-[80px] text-center transition-colors">
+                      <span class="counter">${initialVal}</span>
+                      <span class="text-sm font-normal text-emerald-600 dark:text-emerald-500">/${item.repeat}</span>
+                    </button>
+                  </div>
+                  <div class="card-progress-container">
+                    <div class="card-progress-bar" style="width: ${(initialVal / item.repeat) * 100}%"></div>
+                  </div>`;
+
             card.innerHTML = `
+                ${guidanceLabelHtml}
                 ${preTextHtml}
-                <p class="arabic-text" dir="rtl" lang="ar">${escapeHTML(item.arabic)}</p>
+                <p class="arabic-text${isGuidance ? " guidance-text" : ""}" dir="rtl" lang="ar">${escapeHTML(item.arabic)}</p>
                 <div class="mb-2 flex items-center gap-1 ${isAr ? "justify-end" : "justify-start"}">
                   <span class="source-text text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-medium select-none" dir="${isAr ? "rtl" : "ltr"}">${escapeHTML(formatSource(item))}</span>
                   <a href="${verifyHref}" target="_blank" rel="noopener"
@@ -949,21 +973,7 @@ export function createUI(getDeps) {
                 <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100 dark:border-slate-700" dir="ltr">
                   ${toggleBtnHtml}
                   ${isAr ? "<div></div>" : ""}
-                  <div class="flex items-center gap-4 card-actions z-10">
-                    <button class="reset-btn text-slate-300 hover:text-red-500 transition-colors p-2 -m-2" aria-label="Reset this item"
-                        data-i18n-aria="aria_reset_card"
-                        title="Reset this item"
-                        data-i18n-title="title_reset_card">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                    </button>
-                    <button type="button" class="counter-display bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-400 px-5 py-2 rounded-xl font-black text-2xl min-w-[80px] text-center transition-colors">
-                      <span class="counter">${initialVal}</span>
-                      <span class="text-sm font-normal text-emerald-600 dark:text-emerald-500">/${item.repeat}</span>
-                    </button>
-                  </div>
-                  <div class="card-progress-container">
-                    <div class="card-progress-bar" style="width: ${(initialVal / item.repeat) * 100}%"></div>
-                  </div>
+                  ${counterHtml}
                 </div>
             `;
 
@@ -986,6 +996,7 @@ export function createUI(getDeps) {
             // Show a count on the card: number, progress bar and "done" look.
             const counterBtn = card.querySelector(".counter-display");
             const paint = (val) => {
+                if (!counterBtn) return; // guidance card: nothing to count
                 card.querySelector(".counter").innerText = String(val);
                 // Spoken label for keyboard / screen-reader users, e.g. "Count, 3 of 33"
                 const label = App.uiStrings[App.currentLang]?.aria_count || "Count, {current} of {total}";
@@ -1003,6 +1014,7 @@ export function createUI(getDeps) {
 
             // One count: shared by a tap on the card and by the counter button.
             const countOnce = async () => {
+                if (isGuidance) return;
                 let val = savedCount();
 
                 if (val < item.repeat) {
@@ -1039,13 +1051,13 @@ export function createUI(getDeps) {
 
             // The counter is a real button: Tab reaches it, Enter/Space counts, and a
             // tap on it counts the same as a tap anywhere else on the card.
-            counterBtn.onclick = async (e) => {
+            if (counterBtn) counterBtn.onclick = async (e) => {
                 e.stopPropagation();
                 await countOnce();
             };
 
             const resetBtn = card.querySelector(".reset-btn");
-            resetBtn.onclick = async (e) => {
+            if (resetBtn) resetBtn.onclick = async (e) => {
                 e.stopPropagation();
                 await Storage.resetCardProgress(item.id);
                 paint(0);
@@ -1202,8 +1214,9 @@ export function createUI(getDeps) {
                 }
 
                 // 2. Completion Math (Uses `filtered`, completely ignoring search logic)
-                let completedCount = filtered.filter((item) => savedState.completedIds.includes(Storage.getStorageKey(item.id))).length;
-                const totalCount = filtered.length;
+                const counted = filtered.filter(countsForCompletion); // guidance cards do not count
+                let completedCount = counted.filter((item) => savedState.completedIds.includes(Storage.getStorageKey(item.id))).length;
+                const totalCount = counted.length;
 
                 if (completedCount >= totalCount && totalCount > 0 && !savedState.categoriesDone[App.currentCategory]) await Storage.saveCategoryComplete(App.currentCategory);
 

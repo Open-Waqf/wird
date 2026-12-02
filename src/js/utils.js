@@ -48,11 +48,18 @@ export function isItemDoneInCategory(state, category, itemId) {
     return state.completedIds.includes(key);
 }
 
+// Guidance (a Sunnah act described, e.g. "if you see a bad dream") has no counter
+// and does not count for a category's completion or the streak.
+export function countsForCompletion(item) {
+    return item?.type !== "guidance";
+}
+
 export function isCategoryCompleteDynamic(state, category) {
     if (category === "favorites") {
         const favs = (App.favorites || [])
             .map((id) => App.adhkarData.find((x) => x.id === id))
-            .filter(Boolean);
+            .filter(Boolean)
+            .filter(countsForCompletion);
         if (favs.length === 0) return false;
         return favs.every((it) => isItemDoneInCategory(state, "favorites", it.id));
     }
@@ -61,7 +68,7 @@ export function isCategoryCompleteDynamic(state, category) {
         const cats = Array.isArray(item.category) ? item.category : [item.category];
         if (!cats.includes(category)) return false;
         if (App.isKidsMode && !item.is_kids) return false;
-        return true;
+        return countsForCompletion(item);
     });
 
     if (target.length === 0) return false;

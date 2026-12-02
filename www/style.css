@@ -1317,3 +1317,14 @@ body:not(.fest-ramadan):not(.fest-eid-fitr):not(.fest-eid-adha):not(.fest-hajj) 
         scroll-behavior: auto !important;
     }
 }
+
+/* Guidance card: a Sunnah act described, not words to count (no counter) */
+.card-guidance {
+    border-style: dashed;
+}
+
+.arabic-text.guidance-text {
+    font-size: calc(1.375rem * var(--arabic-scale));
+    line-height: 2;
+    padding: 0.5rem 0;
+}
