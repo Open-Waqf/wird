@@ -17,8 +17,9 @@ features deep accessibility support.
 * 🌍 **Multilingual:** Fully translated UI with Arabic, English, French, Spanish, and Italian support (including
   transliterations and translations for every Dua). On first launch it opens in your phone's language, or in the
   next supported language from your phone's list (English if none).
-* 📵 **100% Offline & Private:** Works in Airplane mode. No analytics, no servers, and your data never leaves your
-  device.
+* 📵 **100% Offline & Private:** Works in Airplane mode. No analytics and no servers: nothing is ever sent to us.
+  Your progress stays on your device. On Android, it is included in your own Google backup if you have turned
+  that on, so it comes back on a new phone.
 * 🧱 **Safer Web Storage:** On supported browsers, Wird requests persistent storage to reduce the chance of browser
   eviction under low-disk conditions.
 * 🔍 **Smart Search:** Instantly find specific Adhkar by searching across Arabic, transliteration, or translation.
