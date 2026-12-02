@@ -624,8 +624,13 @@
       "es": "Allah me basta, no hay más dios que Él. En Él deposito mi confianza y Él es el Señor del Trono Inmenso."
     },
     "repeat": 7,
-    "reference": "Hisn al-Muslim 83; Ibn As-Sunni (no. 71); Abu Dawud",
+    "reference": "Qur'an 9:129; Abu Dawud 5081",
     "source": [
+      {
+        "book": "quran",
+        "surah": 9,
+        "ayah": "129"
+      },
       {
         "book": "abudawud",
         "number": "5081"
@@ -634,11 +639,11 @@
     "verify_url": "https://sunnah.com/abudawud:5081",
     "audio_url": "",
     "benefit": {
-      "ar": "كَفَاهُ اللَّهُ مَا أَهَمَّهُ مِنْ أَمْرِ الدُّنْيَا وَالْآخِرَةِ",
-      "en": "Allah will suffice him regarding what concerns him in the matters of this world and the Hereafter.",
-      "fr": "Allah lui suffira pour ce qui le préoccupe dans les affaires de ce bas monde et de l’au-delà.",
-      "it": "Allah gli basterà per ciò che lo preoccupa nelle questioni di questo mondo e dell'Aldilà.",
-      "es": "Allah le bastará en lo que le preocupe de los asuntos de este mundo y del Más Allá."
+      "ar": "كَفَاهُ اللَّهُ مَا أَهَمَّهُ",
+      "en": "Allah will suffice him in what concerns him.",
+      "fr": "Allah lui suffira pour ce qui le préoccupe.",
+      "it": "Allah gli basterà per ciò che lo preoccupa.",
+      "es": "Allah le bastará en lo que le preocupe."
     }
   },
   {

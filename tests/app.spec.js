@@ -1782,4 +1782,21 @@ test.describe('Wird App E2E Tests', () => {
         await page.locator('#searchInput').fill('bukhari 2311');
         await expect(page.locator('.adhkar-card')).toHaveCount(1);
     });
+
+    // ==========================================
+    // DATA CORRECTIONS (93)
+    // ==========================================
+    test('93. "Hasbiyallah" cites its verse, and its reward has no words Abu Dawud does not have', async ({page}) => {
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(sourceOf(page, 'protect-2')).toHaveText("Qur'an 9:129; Abu Dawud 5081");
+        await page.goto('/?lang=ar&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(sourceOf(page, 'protect-2')).toHaveText('سورة التوبة: 129؛ سنن أبي داود 5081');
+
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const benefit = data.find((x) => x.id === 'protect-2').benefit;
+        expect(benefit.ar).toBe('كَفَاهُ اللَّهُ مَا أَهَمَّهُ');
+        expect(benefit.en).not.toMatch(/Hereafter/);
+    });
 });
