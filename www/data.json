@@ -99,6 +99,39 @@
     }
   },
   {
+    "id": "waking-al-imran",
+    "category": [
+      "waking"
+    ],
+    "is_kids": false,
+    "type": "guidance",
+    "arabic": "اسْتَيْقَظَ رَسُولُ اللَّهِ ﷺ فَجَلَسَ يَمْسَحُ النَّوْمَ عَنْ وَجْهِهِ بِيَدِهِ، ثُمَّ قَرَأَ الْعَشْرَ الْآيَاتِ الْخَوَاتِمَ مِنْ سُورَةِ آلِ عِمْرَانَ.",
+    "transliteration": "",
+    "translation": {
+      "en": "The Messenger of Allah ﷺ woke up, sat wiping the sleep from his face with his hand, then recited the last ten verses of Surah Al ‘Imran (3:190-200).",
+      "fr": "Le Messager d’Allah ﷺ se réveilla, s’assit en essuyant le sommeil de son visage avec sa main, puis récita les dix derniers versets de la sourate Al ‘Imran (3:190-200).",
+      "it": "Il Messaggero di Allah ﷺ si svegliò, si sedette strofinandosi il sonno dal viso con la mano, poi recitò gli ultimi dieci versetti della Sura Al ‘Imran (3:190-200).",
+      "es": "El Mensajero de Allah ﷺ se despertó, se sentó frotándose el sueño de la cara con la mano y luego recitó los diez últimos versículos de la Sura Al ‘Imran (3:190-200)."
+    },
+    "repeat": 1,
+    "reference": "Al-Bukhari 183",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "183"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:183",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
     "id": "quran-1",
     "category": [
       "morning",
@@ -468,6 +501,78 @@
     }
   },
   {
+    "id": "tawheed-fitrah-morning",
+    "category": [
+      "morning"
+    ],
+    "is_kids": true,
+    "arabic": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+    "transliteration": "Aṣbaḥnā `alā fiṭratil-islām, wa `alā kalimatil-ikhlāṣ, wa `alā dīni nabiyyinā Muḥammadin ṣallallāhu `alayhi wa sallam, wa `alā millati abīnā Ibrāhīma ḥanīfan musliman, wa mā kāna minal-mushrikīn.",
+    "translation": {
+      "en": "We have reached the morning upon the natural way of Islam, upon the word of sincerity, upon the religion of our Prophet Muhammad ﷺ, and upon the way of our father Ibrahim, upright and a Muslim, and he was not of those who associate partners with Allah.",
+      "fr": "Nous voici au matin sur la nature originelle de l’Islam, sur la parole de la sincérité, sur la religion de notre Prophète Muhammad ﷺ et sur la voie de notre père Ibrahim, monothéiste pur et soumis, et il n’était pas du nombre des associateurs.",
+      "it": "Siamo giunti al mattino sulla natura originaria dell'Islam, sulla parola della sincerità, sulla religione del nostro Profeta Muhammad ﷺ e sulla via di nostro padre Ibrahim, monoteista puro e musulmano, che non era tra coloro che associano.",
+      "es": "Hemos amanecido sobre la naturaleza original del Islam, sobre la palabra de la sinceridad, sobre la religión de nuestro Profeta Muhammad ﷺ y sobre el camino de nuestro padre Ibrahim, monoteísta puro y musulmán, que no era de los que asocian a Allah."
+    },
+    "repeat": 1,
+    "reference": "Ahmad 15360; Hisn al-Muslim 90",
+    "source": [
+      {
+        "book": "ahmad",
+        "number": "15360"
+      },
+      {
+        "book": "hisn",
+        "number": "90"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/91",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "tawheed-fitrah-evening",
+    "category": [
+      "evening"
+    ],
+    "is_kids": true,
+    "arabic": "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+    "transliteration": "Amsaynā `alā fiṭratil-islām, wa `alā kalimatil-ikhlāṣ, wa `alā dīni nabiyyinā Muḥammadin ṣallallāhu `alayhi wa sallam, wa `alā millati abīnā Ibrāhīma ḥanīfan musliman, wa mā kāna minal-mushrikīn.",
+    "translation": {
+      "en": "We have reached the evening upon the natural way of Islam, upon the word of sincerity, upon the religion of our Prophet Muhammad ﷺ, and upon the way of our father Ibrahim, upright and a Muslim, and he was not of those who associate partners with Allah.",
+      "fr": "Nous voici au soir sur la nature originelle de l’Islam, sur la parole de la sincérité, sur la religion de notre Prophète Muhammad ﷺ et sur la voie de notre père Ibrahim, monothéiste pur et soumis, et il n’était pas du nombre des associateurs.",
+      "it": "Siamo giunti alla sera sulla natura originaria dell'Islam, sulla parola della sincerità, sulla religione del nostro Profeta Muhammad ﷺ e sulla via di nostro padre Ibrahim, monoteista puro e musulmano, che non era tra coloro che associano.",
+      "es": "Hemos anochecido sobre la naturaleza original del Islam, sobre la palabra de la sinceridad, sobre la religión de nuestro Profeta Muhammad ﷺ y sobre el camino de nuestro padre Ibrahim, monoteísta puro y musulmán, que no era de los que asocian a Allah."
+    },
+    "repeat": 1,
+    "reference": "Ahmad 15360; Hisn al-Muslim 90",
+    "source": [
+      {
+        "book": "ahmad",
+        "number": "15360"
+      },
+      {
+        "book": "hisn",
+        "number": "90"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/91",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
     "id": "sleep-qini-adhabaka",
     "category": [
       "sleep"
@@ -686,7 +791,8 @@
     "id": "dua-alim-ghayb",
     "category": [
       "morning",
-      "evening"
+      "evening",
+      "sleep"
     ],
     "is_kids": false,
     "arabic": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",
@@ -816,6 +922,42 @@
     }
   },
   {
+    "id": "dua-asbahna-mulk-muslim",
+    "category": [
+      "morning"
+    ],
+    "is_kids": false,
+    "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+    "transliteration": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa `alā kulli shay’in qadīr. Rabbi as’aluka khayra mā fī hādhal-yawmi wa khayra mā ba`dah, wa a`ūdhu bika min sharri mā fī hādhal-yawmi wa sharri mā ba`dah. Rabbi a`ūdhu bika minal-kasali wa sū’il-kibar. Rabbi a`ūdhu bika min `adhābin fin-nāri wa `adhābin fil-qabr.",
+    "translation": {
+      "en": "We have reached the morning and the dominion belongs to Allah, and all praise is for Allah. There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from a punishment in the Fire and a punishment in the grave.",
+      "fr": "Nous voici au matin et la royauté appartient à Allah, et la louange est à Allah. Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de ce jour et le bien de ce qui le suit, et je cherche refuge auprès de Toi contre le mal de ce jour et le mal de ce qui le suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre un châtiment dans le Feu et un châtiment dans la tombe.",
+      "it": "Siamo giunti al mattino e il regno appartiene ad Allah, e la lode è di Allah. Non c'è divinità all'infuori di Allah, l'Unico senza associati. Suo è il regno e Sua è la lode, ed Egli ha potere su ogni cosa. Signore mio, Ti chiedo il bene di questo giorno e il bene di ciò che lo segue, e mi rifugio in Te dal male di questo giorno e dal male di ciò che lo segue. Signore mio, mi rifugio in Te dalla pigrizia e dai mali della vecchiaia. Signore mio, mi rifugio in Te da un castigo nel Fuoco e da un castigo nella tomba.",
+      "es": "Hemos amanecido y el dominio pertenece a Allah, y la alabanza es para Allah. No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Señor mío, Te pido el bien de este día y el bien de lo que le sigue, y me refugio en Ti del mal de este día y del mal de lo que le sigue. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti de un castigo en el Fuego y de un castigo en la tumba."
+    },
+    "repeat": 1,
+    "reference": "Muslim 2723; Hisn al-Muslim 77",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2723"
+      },
+      {
+        "book": "hisn",
+        "number": "77"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/78",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
     "id": "dua-2",
     "category": [
       "evening"
@@ -840,6 +982,42 @@
     "verify_url": "https://sunnah.com/abudawud:5084",
     "audio_url": "",
     "benefit": {
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "dua-amsayna-mulk-muslim",
+    "category": [
+      "evening"
+    ],
+    "is_kids": false,
+    "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+    "transliteration": "Amsaynā wa amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa `alā kulli shay’in qadīr. Rabbi as’aluka khayra mā fī hādhihil-laylati wa khayra mā ba`dahā, wa a`ūdhu bika min sharri mā fī hādhihil-laylati wa sharri mā ba`dahā. Rabbi a`ūdhu bika minal-kasali wa sū’il-kibar. Rabbi a`ūdhu bika min `adhābin fin-nāri wa `adhābin fil-qabr.",
+    "translation": {
+      "en": "We have reached the evening and the dominion belongs to Allah, and all praise is for Allah. There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from a punishment in the Fire and a punishment in the grave.",
+      "fr": "Nous voici au soir et la royauté appartient à Allah, et la louange est à Allah. Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de cette nuit et le bien de ce qui la suit, et je cherche refuge auprès de Toi contre le mal de cette nuit et le mal de ce qui la suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre un châtiment dans le Feu et un châtiment dans la tombe.",
+      "it": "Siamo giunti alla sera e il regno appartiene ad Allah, e la lode è di Allah. Non c'è divinità all'infuori di Allah, l'Unico senza associati. Suo è il regno e Sua è la lode, ed Egli ha potere su ogni cosa. Signore mio, Ti chiedo il bene di questa notte e il bene di ciò che la segue, e mi rifugio in Te dal male di questa notte e dal male di ciò che la segue. Signore mio, mi rifugio in Te dalla pigrizia e dai mali della vecchiaia. Signore mio, mi rifugio in Te da un castigo nel Fuoco e da un castigo nella tomba.",
+      "es": "Hemos anochecido y el dominio pertenece a Allah, y la alabanza es para Allah. No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Señor mío, Te pido el bien de esta noche y el bien de lo que le sigue, y me refugio en Ti del mal de esta noche y del mal de lo que le sigue. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti de un castigo en el Fuego y de un castigo en la tumba."
+    },
+    "repeat": 1,
+    "reference": "Muslim 2723; Hisn al-Muslim 77",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2723"
+      },
+      {
+        "book": "hisn",
+        "number": "77"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2723b",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
       "en": "",
       "fr": "",
       "it": "",
@@ -1046,6 +1224,38 @@
     }
   },
   {
+    "id": "sleep-rabb-samawat",
+    "category": [
+      "sleep"
+    ],
+    "is_kids": false,
+    "arabic": "اللَّهُمَّ رَبَّ السَّمَوَاتِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ.",
+    "transliteration": "Allāhumma rabbas-samāwāti wa rabbal-arḍi wa rabbal-`arshil-`aẓīm, rabbanā wa rabba kulli shay’, fāliqal-ḥabbi wan-nawā, wa munzilat-tawrāti wal-injīli wal-furqān, a`ūdhu bika min sharri kulli shay’in anta ākhidhun bināṣiyatih. Allāhumma antal-awwalu falaysa qablaka shay’, wa antal-ākhiru falaysa ba`daka shay’, wa antaẓ-ẓāhiru falaysa fawqaka shay’, wa antal-bāṭinu falaysa dūnaka shay’, iqḍi `annad-dayna wa aghninā minal-faqr.",
+    "translation": {
+      "en": "O Allah, Lord of the heavens, Lord of the earth and Lord of the Mighty Throne, our Lord and Lord of all things, Splitter of the grain and the date-stone, Revealer of the Torah, the Gospel and the Criterion (the Qur’an): I seek refuge in You from the evil of everything whose forelock You hold. O Allah, You are the First, there is nothing before You; You are the Last, there is nothing after You; You are the Manifest, there is nothing above You; You are the Hidden, there is nothing beyond You. Settle our debt for us and free us from poverty.",
+      "fr": "Ô Allah, Seigneur des cieux, Seigneur de la terre et Seigneur du Trône immense, notre Seigneur et Seigneur de toute chose, Celui qui fend la graine et le noyau, Celui qui a révélé la Torah, l’Évangile et le Discernement (le Coran) : je cherche refuge auprès de Toi contre le mal de toute chose que Tu tiens par le toupet. Ô Allah, Tu es le Premier, rien n’est avant Toi ; Tu es le Dernier, rien n’est après Toi ; Tu es l’Apparent, rien n’est au-dessus de Toi ; Tu es le Caché, rien n’est au-delà de Toi. Acquitte pour nous la dette et préserve-nous de la pauvreté.",
+      "it": "O Allah, Signore dei cieli, Signore della terra e Signore del Trono Immenso, Signore nostro e Signore di ogni cosa, Colui che fende il seme e il nocciolo, Colui che ha rivelato la Torah, il Vangelo e il Discrimine (il Corano): mi rifugio in Te dal male di ogni cosa che Tu tieni per il ciuffo. O Allah, Tu sei il Primo, nulla è prima di Te; Tu sei l'Ultimo, nulla è dopo di Te; Tu sei il Manifesto, nulla è sopra di Te; Tu sei il Nascosto, nulla è al di là di Te. Estingui per noi il debito e liberaci dalla povertà.",
+      "es": "Oh Allah, Señor de los cielos, Señor de la tierra y Señor del Trono Inmenso, Señor nuestro y Señor de todas las cosas, Quien parte la semilla y el hueso del dátil, Quien reveló la Torá, el Evangelio y el Criterio (el Corán): me refugio en Ti del mal de todo aquello que Tú tienes asido por el copete. Oh Allah, Tú eres el Primero, no hay nada antes de Ti; Tú eres el Último, no hay nada después de Ti; Tú eres el Manifiesto, no hay nada por encima de Ti; Tú eres el Oculto, no hay nada más allá de Ti. Salda nuestras deudas y líbranos de la pobreza."
+    },
+    "repeat": 1,
+    "reference": "Muslim 2713",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2713"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2713a",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
     "id": "sleep-food-shelter",
     "category": [
       "sleep"
@@ -1246,6 +1456,38 @@
       "fr": "Il sera protégé de Satan jusqu’au soir.",
       "it": "Sarà protetto da Satana fino alla sera.",
       "es": "Estará protegido de Satanás hasta la tarde."
+    }
+  },
+  {
+    "id": "tawheed-la-ilaha-evening",
+    "category": [
+      "evening"
+    ],
+    "is_kids": false,
+    "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu ‘l-mulku wa lahu ‘l-ḥamd, wa huwa `alā kulli shay'in qadīr.",
+    "translation": {
+      "en": "There is no deity except Allah alone, without partner. His is the dominion and His is the praise, and He is capable of all things.",
+      "fr": "Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.",
+      "it": "Non c'è divinità all'infuori di Allah, Unico senza associati. Suo è il dominio e Sua è la lode, ed Egli è capace di tutto.",
+      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas."
+    },
+    "repeat": 1,
+    "reference": "Abu Dawud 5077",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5077"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5077",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
     }
   },
   {
