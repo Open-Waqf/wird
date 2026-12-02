@@ -1,1038 +1,1330 @@
+/* amiri-regular - arabic_latin */
 @font-face {
-  font-display: swap;
-  font-family: Amiri;
-  font-style: normal;
-  font-weight: 400;
-  src: url('./fonts/amiri-v30-arabic_latin-regular.woff2') format('woff2')
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Amiri';
+    font-style: normal;
+    font-weight: 400;
+    src: url('./fonts/amiri-v30-arabic_latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
+
+/* amiri-700 - arabic_latin */
 @font-face {
-  font-display: swap;
-  font-family: Amiri;
-  font-style: normal;
-  font-weight: 700;
-  src: url('./fonts/amiri-v30-arabic_latin-700.woff2') format('woff2')
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Amiri';
+    font-style: normal;
+    font-weight: 700;
+    src: url('./fonts/amiri-v30-arabic_latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
-.no-transition,
-.no-transition * {
-  transition: none!important
+
+/* Suppress transitions during initial theme application (prevents white flash) */
+.no-transition, .no-transition * {
+    transition: none !important;
 }
+
+/* Hide content until translations + render are applied (prevents English flash) */
 body:not(.app-ready) {
-  visibility: hidden
+    visibility: hidden;
 }
+
 :root {
-  --arabic-scale: 1
+    --arabic-scale: 1; /* Default font scale */
 }
+
+/* --- MAIN LAYOUT & THEME --- */
 body {
-  font-family: sans-serif;
-  transition: background-color .3s,color .3s;
-  background-color: #f8fafc;
-  color: #0f172a;
-  scroll-behavior: smooth;
-  overscroll-behavior-y: none
+    font-family: sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    background-color: #f8fafc;
+    color: #0f172a;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
 }
+
 body.dark {
-  background-color: #0f172a;
-  color: #f1f5f9
+    background-color: #0f172a;
+    color: #f1f5f9;
 }
+
+/* --- NAVIGATION BAR --- */
 nav {
-  position: sticky;
-  top: 0;
-  z-index: 9999!important;
-  background-color: rgba(255,255,255,.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e2e8f0;
-  transition: background-color .3s,border-color .3s
+    position: sticky;
+    top: 0;
+    z-index: 9999 !important; /* Force top layer */
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    transition: background-color 0.3s, border-color 0.3s;
 }
+
 body.dark nav {
-  background-color: rgba(15,23,42,.95);
-  border-color: #334155
+    background-color: rgba(15, 23, 42, 0.95);
+    border-color: #334155;
 }
+
+/* Nav Title Animation Wrapper */
 .nav-title-wrapper {
-  position: relative;
-  height: 28px;
-  overflow: hidden;
-  width: 150px
+    position: relative;
+    height: 28px;
+    overflow: hidden;
+    width: 150px; /* Prevent layout shift */
 }
+
 .nav-title {
-  transition: transform .4s cubic-bezier(.4, 0, .2, 1),opacity .4s;
-  position: absolute;
-  left: 0;
-  top: 0;
-  white-space: nowrap
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
 }
+
+/* Title States */
 .nav-state-app .title-app {
-  transform: translateY(0);
-  opacity: 1
-}
-.nav-state-app .title-cat {
-  transform: translateY(100%);
-  opacity: 0
-}
-.nav-state-cat .title-app {
-  transform: translateY(-100%);
-  opacity: 0
-}
-.nav-state-cat .title-cat {
-  transform: translateY(0);
-  opacity: 1
-}
-.adhkar-card {
-  background-color: #fff;
-  border: 1px solid #e2e8f0;
-  transition: transform .1s ease,background-color .2s;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  position: relative;
-  overflow: hidden;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none
-}
-.adhkar-card:active {
-  transform: scale(.98);
-  transition: transform 50ms
-}
-body.dark .adhkar-card {
-  background-color: #1e293b;
-  border-color: #334155
-}
-.card-pressed {
-  transform: scale(.98);
-  border-color: #10b981!important
-}
-.arabic-text {
-  font-family: Amiri,serif;
-  line-height: 2.2;
-  padding: 1rem 0;
-  font-size: calc(1.875rem * var(--arabic-scale));
-  transition: font-size .2s ease
-}
-.counter-box {
-  background-color: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #d1fae5
-}
-body.dark .counter-box {
-  background-color: rgba(16,185,129,.1);
-  color: #34d399;
-  border: 1px solid rgba(16,185,129,.2)
-}
-.card-done {
-  border-color: #10b981!important;
-  background-color: #f0fdf4!important
-}
-body.dark .card-done {
-  background-color: #064e3b!important;
-  border-color: #059669!important
-}
-.details-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height .3s ease-out
-}
-.details-content.open {
-  max-height: 1000px;
-  padding-top: 1rem;
-  border-top: 1px solid #f1f5f9
-}
-body.dark .details-content.open {
-  border-color: #334155
-}
-.card-actions,
-.card-actions button,
-.toggle-btn {
-  padding: 8px;
-  margin: -4px;
-  position: relative;
-  z-index: 10
-}
-.verify-link {
-  position: relative;
-  z-index: 10
-}
-.card-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap
-}
-.fab-container {
-  position: fixed;
-  bottom: calc(50px + env(safe-area-inset-bottom));
-  right: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  z-index: 9000!important;
-  pointer-events: none
-}
-.fab-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
-  transition: all .3s cubic-bezier(.4, 0, .2, 1);
-  opacity: 0;
-  transform: translateY(20px);
-  pointer-events: auto
-}
-#resetFabBtn {
-  background-color: #f43f5e;
-  color: #fff;
-  transition-delay: 50ms
-}
-#scrollTopBtn {
-  background-color: #10b981;
-  color: #fff
-}
-.fab-container.visible .fab-btn {
-  opacity: 1;
-  transform: translateY(0)
-}
-.fab-btn:active {
-  transform: scale(.9)
-}
-.widget-preview {
-  position: relative;
-  height: 3.6rem;
-  margin-bottom: .5rem;
-  border-radius: .75rem;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .1rem;
-  color: #ecfdf5;
-  background: linear-gradient(0deg,#021512,#0b3b33 55%,#04211d)
-}
-body.oled .widget-preview {
-  background: #000;
-  border: 1px solid #1f2937
-}
-.widget-preview-ar {
-  font-family: Amiri,serif;
-  font-size: .95rem;
-  line-height: 1.2
-}
-.widget-preview-count {
-  font: 700 0.75rem/1 ui-monospace,SFMono-Regular,Menlo,monospace
-}
-.widget-preview-count span {
-  color: #6ee7b7;
-  font-weight: 400
-}
-.widget-preview-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  width: 36%;
-  background: #34d399
-}
-.widget-preview-streak {
-  font-weight: 700;
-  font-size: .7rem;
-  color: #d1fae5
-}
-.widget-preview-streak b {
-  font-size: 1rem;
-  color: #fff
-}
-.widget-preview-chip {
-  font-size: .65rem;
-  font-weight: 600;
-  padding: .05rem .5rem;
-  border-radius: .5rem;
-  background: rgba(255,255,255,.2)
-}
-.widget-add-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .35rem;
-  padding: .6rem .5rem;
-  border-radius: .75rem;
-  border: 1.5px solid #10b981;
-  color: #059669;
-  font-weight: 700;
-  font-size: .8rem;
-  transition: transform .1s
-}
-.widget-add-btn:active {
-  transform: scale(.96)
-}
-body.dark .widget-add-btn {
-  color: #34d399
-}
-body:not(.tts-ready) #voiceSpeedRow,
-body:not(.tts-ready) .btn-speak:not(.has-recording) {
-  display: none
-}
-#focusModal {
-  z-index: 10001
-}
-.focus-modal {
-  background: radial-gradient(circle at 50% 58%,#0b3b33 0,#04211d 55%,#021512 100%);
-  color: #fff;
-  padding: calc(5rem + env(safe-area-inset-top)) 1.5rem calc(1.75rem + env(safe-area-inset-bottom))
-}
-.focus-text {
-  font-family: Amiri,serif;
-  font-size: calc(1.5rem * var(--arabic-scale));
-  line-height: 1.9;
-  text-align: center;
-  color: #ecfdf5;
-  max-width: 32rem;
-  max-height: 38vh;
-  overflow-y: auto;
-  margin: 0
-}
-.focus-ring {
-  position: relative;
-  width: min(70vw,16rem);
-  aspect-ratio: 1;
-  margin: auto 0;
-  flex-shrink: 0
-}
-.focus-ring svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-  overflow: visible
-}
-.focus-ring-fill,
-.focus-ring-track {
-  fill: none;
-  stroke-width: 10
-}
-.focus-ring-track {
-  stroke: rgba(255,255,255,0.08)
-}
-.focus-ring-fill {
-  stroke: #34d399;
-  stroke-linecap: round;
-  stroke-dasharray: 603.19;
-  stroke-dashoffset: 603.19;
-  transition: stroke-dashoffset .25s ease-out,stroke .4s;
-  filter: drop-shadow(0 0 6px rgba(52, 211, 153, .5))
-}
-.focus-bead {
-  fill: #ecfdf5;
-  filter: drop-shadow(0 0 6px #6ee7b7);
-  transition: cx .25s ease-out,cy .25s ease-out
-}
-.focus-bead.flash {
-  animation: focus-bead-flash .35s ease-out
-}
-@keyframes focus-bead-flash {
-  30% {
-    r: 9
-  }
-}
-.focus-ring-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center
-}
-.focus-count {
-  font: 800 4rem/1 ui-monospace,SFMono-Regular,Menlo,monospace
-}
-.focus-count.bump {
-  animation: focus-bump .15s ease-out
-}
-@keyframes focus-bump {
-  50% {
-    transform: scale(1.08)
-  }
-}
-.focus-target {
-  color: #6ee7b7;
-  opacity: .7;
-  font: 0.875rem ui-monospace,SFMono-Regular,Menlo,monospace;
-  margin-top: .375rem
-}
-.focus-hint {
-  color: rgba(167,243,208,.45);
-  font-size: .6875rem;
-  letter-spacing: .15em;
-  text-transform: uppercase
-}
-body.oled .focus-modal {
-  background: #000
-}
-.focus-modal.focus-done .focus-ring-fill {
-  stroke: #fbbf24;
-  filter: drop-shadow(0 0 10px rgba(251, 191, 36, .7))
-}
-.focus-modal.focus-done .focus-count {
-  color: #fde68a
-}
-.focus-modal.focus-done .focus-bead {
-  fill: #fde68a;
-  filter: drop-shadow(0 0 6px #fbbf24)
-}
-.share-menu {
-  position: absolute;
-  bottom: 110%;
-  right: 0;
-  background-color: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 10px 15px -3px rgba(0,0,0,.1);
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  z-index: 50;
-  min-width: 140px;
-  animation: fadeIn .2s ease-out
-}
-body.dark .share-menu {
-  background-color: #1e293b;
-  border-color: #334155
-}
-.share-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: .875rem;
-  font-weight: 500;
-  color: #475569;
-  text-decoration: none;
-  transition: background-color .2s;
-  white-space: nowrap
-}
-body.dark .share-item {
-  color: #cbd5e1
-}
-body.dark .share-item:hover {
-  background-color: #334155
-}
-.share-item:hover {
-  background-color: #f1f5f9
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px)
-  }
-  to {
+    transform: translateY(0);
     opacity: 1;
-    transform: translateY(0)
-  }
 }
-.no-scrollbar::-webkit-scrollbar {
-  display: none
+
+.nav-state-app .title-cat {
+    transform: translateY(100%);
+    opacity: 0;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none
+
+.nav-state-cat .title-app {
+    transform: translateY(-100%);
+    opacity: 0;
 }
-@media (max-width:640px) {
-  .fab-container {
+
+.nav-state-cat .title-cat {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* --- CARD STYLING --- */
+.adhkar-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.1s ease, background-color 0.2s;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    overflow: hidden;
+    touch-action: manipulation;
+
+    /* Prevent text selection when tapping fast */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.adhkar-card:active {
+    transform: scale(0.98);
+    transition: transform 0.05s;
+}
+
+body.dark .adhkar-card {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+.card-pressed {
+    transform: scale(0.98);
+    border-color: #10b981 !important;
+}
+
+.arabic-text {
+    font-family: 'Amiri', serif;
+    line-height: 2.2;
+    padding: 1rem 0;
+    font-size: calc(1.875rem * var(--arabic-scale));
+    transition: font-size 0.2s ease;
+}
+
+/* --- COUNTER BOX --- */
+.counter-box {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #d1fae5;
+}
+
+body.dark .counter-box {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.card-done {
+    border-color: #10b981 !important;
+    background-color: #f0fdf4 !important;
+}
+
+body.dark .card-done {
+    background-color: #064e3b !important;
+    border-color: #059669 !important;
+}
+
+
+/* --- DETAILS TOGGLE --- */
+.details-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.details-content.open {
+    max-height: 1000px;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+body.dark .details-content.open {
+    border-color: #334155;
+}
+
+/* --- BUTTONS --- */
+.card-actions, .card-actions button, .toggle-btn {
+    padding: 8px;
+    margin: -4px;
+    position: relative;
+    z-index: 10;
+}
+
+.verify-link {
+    position: relative;
+    z-index: 10;
+}
+
+.card-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap; /* Prevents button cut-off */
+}
+
+/* --- FLOATING ACTION CLUSTER (RESET + UP) --- */
+.fab-container {
+    position: fixed;
     bottom: calc(50px + env(safe-area-inset-bottom));
-    right: 20px
-  }
-  .fab-btn {
-    width: 44px;
-    height: 44px
-  }
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9000 !important;
+    pointer-events: none;
 }
+
+.fab-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: auto; /* Buttons are clickable */
+}
+
+/* Specific Colors */
+#resetFabBtn {
+    background-color: #f43f5e; /* Rose-500 */
+    color: white;
+    transition-delay: 0.05s; /* Staggered effect */
+}
+
+#scrollTopBtn {
+    background-color: #10b981; /* Emerald-500 */
+    color: white;
+}
+
+/* Active State */
+.fab-container.visible .fab-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fab-btn:active {
+    transform: scale(0.9);
+}
+
+/* --- FOCUS MODAL --- */
+/* --- Settings: home-screen widget previews + add buttons (Android app only) --- */
+.widget-preview {
+    position: relative;
+    height: 3.6rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    color: #ecfdf5;
+    background: linear-gradient(0deg, #021512, #0b3b33 55%, #04211d);
+}
+
+body.oled .widget-preview {
+    background: #000;
+    border: 1px solid #1f2937;
+}
+
+.widget-preview-ar {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.widget-preview-count {
+    font: 700 0.75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.widget-preview-count span {
+    color: #6ee7b7;
+    font-weight: 400;
+}
+
+.widget-preview-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 36%;
+    background: #34d399;
+}
+
+.widget-preview-streak {
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: #d1fae5;
+}
+
+.widget-preview-streak b {
+    font-size: 1rem;
+    color: #fff;
+}
+
+.widget-preview-chip {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 0.05rem 0.5rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.widget-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.5rem;
+    border-radius: 0.75rem;
+    border: 1.5px solid #10b981;
+    color: #059669;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: transform 0.1s;
+}
+
+.widget-add-btn:active {
+    transform: scale(0.96);
+}
+
+body.dark .widget-add-btn {
+    color: #34d399;
+}
+
+/* Read aloud is shown only where it can work: a dhikr with a recording, or a device
+   that can speak Arabic (body.tts-ready, set by AudioController). Hidden by default,
+   so nothing flashes on devices without a voice (e.g. the Android app's WebView). */
+body:not(.tts-ready) .btn-speak:not(.has-recording),
+body:not(.tts-ready) #voiceSpeedRow {
+    display: none;
+}
+
+#focusModal {
+    z-index: 10001;
+}
+
+/* --- Focus mode: ring counter (deep green, Arabic only) --- */
+.focus-modal {
+    background: radial-gradient(circle at 50% 58%, #0b3b33 0%, #04211d 55%, #021512 100%);
+    color: #fff;
+    padding: calc(5rem + env(safe-area-inset-top)) 1.5rem calc(1.75rem + env(safe-area-inset-bottom));
+}
+
+.focus-text {
+    font-family: 'Amiri', serif;
+    font-size: calc(1.5rem * var(--arabic-scale));
+    line-height: 1.9;
+    text-align: center;
+    color: #ecfdf5;
+    max-width: 32rem;
+    max-height: 38vh; /* very long text or a large font scale: scroll instead of pushing the ring away */
+    overflow-y: auto;
+    margin: 0;
+}
+
+.focus-ring {
+    position: relative;
+    width: min(70vw, 16rem);
+    aspect-ratio: 1;
+    margin: auto 0;
+    flex-shrink: 0;
+}
+
+.focus-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* start the ring at the top */
+    overflow: visible;
+}
+
+.focus-ring-track,
+.focus-ring-fill {
+    fill: none;
+    stroke-width: 10;
+}
+
+.focus-ring-track {
+    stroke: rgba(255, 255, 255, 0.08);
+}
+
+.focus-ring-fill {
+    stroke: #34d399;
+    stroke-linecap: round;
+    stroke-dasharray: 603.19; /* 2 * PI * r(96) */
+    stroke-dashoffset: 603.19;
+    transition: stroke-dashoffset 0.25s ease-out, stroke 0.4s;
+    filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.5));
+}
+
+/* The "bead" at the tip of the ring: moves forward and flashes on each tap */
+.focus-bead {
+    fill: #ecfdf5;
+    filter: drop-shadow(0 0 6px #6ee7b7);
+    transition: cx 0.25s ease-out, cy 0.25s ease-out;
+}
+
+.focus-bead.flash {
+    animation: focus-bead-flash 0.35s ease-out;
+}
+
+@keyframes focus-bead-flash {
+    30% {
+        r: 9;
+    }
+}
+
+.focus-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.focus-count {
+    font: 800 4rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.focus-count.bump {
+    animation: focus-bump 0.15s ease-out;
+}
+
+@keyframes focus-bump {
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.focus-target {
+    color: #6ee7b7;
+    opacity: 0.7;
+    font: 0.875rem ui-monospace, SFMono-Regular, Menlo, monospace;
+    margin-top: 0.375rem;
+}
+
+.focus-hint {
+    color: rgba(167, 243, 208, 0.45);
+    font-size: 0.6875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+/* OLED mode: true black to save battery; the ring keeps its colours */
+body.oled .focus-modal {
+    background: #000;
+}
+
+/* Completed: the ring and count turn gold */
+.focus-modal.focus-done .focus-ring-fill {
+    stroke: #fbbf24;
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.7));
+}
+
+.focus-modal.focus-done .focus-count {
+    color: #fde68a;
+}
+
+.focus-modal.focus-done .focus-bead {
+    fill: #fde68a;
+    filter: drop-shadow(0 0 6px #fbbf24);
+}
+
+/* --- SHARE MENU --- */
+.share-menu {
+    position: absolute;
+    bottom: 110%;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 50;
+    min-width: 140px;
+    animation: fadeIn 0.2s ease-out;
+}
+
+body.dark .share-menu {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+.share-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #475569;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+body.dark .share-item {
+    color: #cbd5e1;
+}
+
+body.dark .share-item:hover {
+    background-color: #334155;
+}
+
+.share-item:hover {
+    background-color: #f1f5f9;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .fab-container {
+        bottom: calc(50px + env(safe-area-inset-bottom));
+        right: 20px;
+    }
+
+    .fab-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* --- OLED MODE (TRUE BLACK) --- */
 body.oled {
-  background-color: #000!important
+    background-color: #000000 !important;
 }
+
 body.oled nav {
-  background-color: rgba(0,0,0,.9);
-  border-color: #1a1a1a
+    background-color: rgba(0, 0, 0, 0.9);
+    border-color: #1a1a1a;
 }
+
 body.oled .adhkar-card {
-  background-color: #000;
-  border-color: #333
+    background-color: #000000;
+    border-color: #333333;
 }
+
+/* Make the counter box blend in better */
 body.oled .counter-box {
-  background-color: #111;
-  border-color: #222
+    background-color: #111;
+    border-color: #222;
 }
+
 body.oled #settingsModal .bg-white,
 body.oled #settingsModal .dark\:bg-slate-800 {
-  background-color: #000;
-  border: 1px solid #333
+    background-color: #000000;
+    border: 1px solid #333;
 }
+
 @keyframes heartPop {
-  0% {
-    transform: scale(1)
-  }
-  50% {
-    transform: scale(1.3)
-  }
-  100% {
-    transform: scale(1)
-  }
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
+
 .btn-heart.active svg {
-  fill: #ef4444;
-  stroke: #ef4444;
-  animation: heartPop .3s ease-out
+    fill: #ef4444; /* Red fill */
+    stroke: #ef4444; /* Red outline */
+    animation: heartPop 0.3s ease-out;
 }
+
+/* The container for the progress bar at the bottom of the card */
 .card-progress-container {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 8px;
-  background: 0 0;
-  display: flex;
-  align-items: flex-end
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 8px; /* Increased from 4px to give room for the pulse */
+    background: transparent;
+    display: flex;
+    align-items: flex-end; /* Keeps the bar at the very bottom */
 }
+
+/* The actual moving bar */
 .card-progress-bar {
-  height: 100%;
-  background: #10b981;
-  width: 0%;
-  transition: width .3s cubic-bezier(.4, 0, .2, 1)
+    height: 100%;
+    background: #10b981; /* Emerald 500 */
+    width: 0%;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* When the card is done, make the bar glow */
 .card-done .card-progress-bar {
-  background: #059669;
-  box-shadow: 0 -2px 10px rgba(16,185,129,.5)
+    background: #059669;
+    box-shadow: 0 -2px 10px rgba(16, 185, 129, 0.5);
 }
+
 #card-wrapper {
-  transition: transform .3s ease-out,opacity .3s ease-out;
-  opacity: 1;
-  transform: translateX(0)
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 1;
+    transform: translateX(0);
 }
+
+/* When switching, we will briefly apply this class via JS */
 .fade-out-left {
-  opacity: 0;
-  transform: translateX(-20px)
+    opacity: 0;
+    transform: translateX(-20px);
 }
+
 .fade-out-right {
-  opacity: 0;
-  transform: translateX(20px)
+    opacity: 0;
+    transform: translateX(20px);
 }
+
 .skeleton-card {
-  height: 150px;
-  background: linear-gradient(90deg,#f1f5f9 25%,#f8fafc 50%,#f1f5f9 75%);
-  background-size: 200% 100%;
-  animation: skeleton-loading 1.5s infinite;
-  border-radius: 24px;
-  margin-bottom: 1.5rem
+    height: 150px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #f8fafc 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 24px;
+    margin-bottom: 1.5rem;
 }
+
 body.dark .skeleton-card {
-  background: linear-gradient(90deg,#1e293b 25%,#334155 50%,#1e293b 75%);
-  background-size: 200% 100%
+    background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+    background-size: 200% 100%;
 }
+
 @keyframes skeleton-loading {
-  0% {
-    background-position: 200% 0
-  }
-  100% {
-    background-position: -200% 0
-  }
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
 }
+
 @keyframes bar-pulse {
-  0% {
-    height: 4px;
-    filter: brightness(1)
-  }
-  50% {
-    height: 12px;
-    filter: brightness(1.8)
-  }
-  100% {
-    height: 4px;
-    filter: brightness(1)
-  }
+    0% {
+        height: 4px;
+        filter: brightness(1);
+    }
+    50% {
+        height: 12px;
+        filter: brightness(1.8);
+    }
+    /* Bar gets thick & bright */
+    100% {
+        height: 4px;
+        filter: brightness(1);
+    }
 }
+
 .bar-completion-pulse {
-  animation: bar-pulse .6s cubic-bezier(.175,.885,.32,1.275);
-  background-color: #10b981!important
+    /* Runs once for 0.6 seconds when the class is added */
+    animation: bar-pulse 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background-color: #10b981 !important;
 }
+
+/* Animation for finishing ONE category (Green Glow) */
 @keyframes nav-category-glow {
-  0% {
-    border-bottom-color: #10b981;
-    box-shadow: 0 0 0 rgba(16,185,129,0)
-  }
-  50% {
-    border-bottom-color: #34d399;
-    box-shadow: 0 4px 15px rgba(16,185,129,.4)
-  }
-  100% {
-    border-bottom-color: #e2e8f0;
-    box-shadow: 0 0 0 rgba(16,185,129,0)
-  }
+    0% {
+        border-bottom-color: #10b981;
+        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    }
+    50% {
+        border-bottom-color: #34d399;
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+    100% {
+        border-bottom-color: #e2e8f0;
+        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    }
 }
+
+/* Animation for finishing ALL categories (Gold Shimmer) */
 @keyframes nav-all-done-shimmer {
-  0% {
-    background-position: -200% 0
-  }
-  100% {
-    background-position: 200% 0
-  }
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
 }
+
 .nav-reward-category {
-  animation: nav-category-glow 1.5s ease-in-out
+    animation: nav-category-glow 1.5s ease-in-out;
 }
+
 .nav-reward-all-done {
-  background: linear-gradient(90deg,transparent,rgba(251,191,36,.1),rgba(16,185,129,.1),transparent);
-  background-size: 200% 100%;
-  animation: nav-all-done-shimmer 3s infinite linear;
-  border-bottom: 2px solid #fbbf24!important
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), rgba(16, 185, 129, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: nav-all-done-shimmer 3s infinite linear;
+    border-bottom: 2px solid #fbbf24 !important;
 }
+
 #category-nav-container {
-  padding-top: 4px;
-  padding-bottom: 4px;
-  margin-top: 2px;
-  display: flex;
-  overflow-x: auto;
-  white-space: nowrap;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch
+    padding-top: 4px;
+    padding-bottom: 4px;
+    margin-top: 2px;
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* Makes it feel "native" on iPhone */
 }
+
+/* --- Rewards (Fada'il) Styling --- */
 .benefit-box {
-  background-color: #fffbeb;
-  border: 1px solid #fcd34d;
-  color: #92400e;
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 1rem;
-  font-size: .9rem;
-  line-height: 1.6;
-  animation: fadeIn .2s ease-out
+    background-color: #fffbeb; /* Amber-50 */
+    border: 1px solid #fcd34d; /* Amber-300 */
+    color: #92400e; /* Amber-800 */
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    animation: fadeIn 0.2s ease-out; /* Uses your EXISTING animation */
 }
+
 body.dark .benefit-box {
-  background-color: rgba(251,191,36,.1);
-  border-color: rgba(251,191,36,.3);
-  color: #fbbf24
+    background-color: rgba(251, 191, 36, 0.1); /* Dark Amber Low Opacity */
+    border-color: rgba(251, 191, 36, 0.3);
+    color: #fbbf24; /* Amber-400 */
 }
+
+/* =========================
+   Toasts
+   ========================= */
 #toast-container {
-  position: fixed;
-  left: 50%;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  z-index: 20000;
-  display: flex;
-  flex-direction: column;
-  gap: .5rem;
-  pointer-events: none
+    position: fixed;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 20000;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    pointer-events: none;
 }
+
 .toast {
-  pointer-events: auto;
-  min-width: 200px;
-  max-width: min(92vw,420px);
-  background: rgba(15,23,42,.95);
-  color: #fff;
-  padding: .75rem 1rem;
-  border-radius: 1rem;
-  box-shadow: 0 10px 30px rgba(0,0,0,.25);
-  font-size: .9rem;
-  line-height: 1.25;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity .2s ease,transform .2s ease
+    pointer-events: auto;
+    min-width: 200px;
+    max-width: min(92vw, 420px);
+    background: rgba(15, 23, 42, 0.95);
+    color: #fff;
+    padding: .75rem 1rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    font-size: .9rem;
+    line-height: 1.25;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .2s ease, transform .2s ease;
 }
+
 body.dark .toast {
-  background: rgba(255,255,255,.92);
-  color: #0f172a
+    background: rgba(255, 255, 255, .92);
+    color: #0f172a;
 }
+
 .toast.show {
-  opacity: 1;
-  transform: translateY(0)
+    opacity: 1;
+    transform: translateY(0);
 }
+
 .toast.info {
-  border: 1px solid rgba(148,163,184,.35)
+    border: 1px solid rgba(148, 163, 184, .35);
 }
+
 .toast.success {
-  border: 1px solid rgba(16,185,129,.6)
+    border: 1px solid rgba(16, 185, 129, .6);
 }
+
 .toast.error {
-  border: 1px solid rgba(239,68,68,.6)
+    border: 1px solid rgba(239, 68, 68, .6);
 }
+
+/* =========================
+   Dialogs (confirm/info)
+   ========================= */
 .dialog-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.55);
-  backdrop-filter: blur(3px);
-  z-index: 20001;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    backdrop-filter: blur(3px);
+    z-index: 20001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
 }
+
 .dialog {
-  width: 100%;
-  max-width: 420px;
-  background: #fff;
-  border-radius: 1rem;
-  box-shadow: 0 25px 60px rgba(0,0,0,.35);
-  overflow: hidden
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+    overflow: hidden;
 }
+
 body.dark .dialog {
-  background: #1e293b;
-  color: #e2e8f0
+    background: #1e293b;
+    color: #e2e8f0;
 }
+
 .dialog-body {
-  padding: 1.25rem 1.25rem .75rem;
-  font-size: .95rem;
-  white-space: pre-wrap
+    padding: 1.25rem 1.25rem .75rem;
+    font-size: .95rem;
+    white-space: pre-wrap;
 }
+
 .dialog-actions {
-  display: flex;
-  gap: .5rem;
-  padding: .75rem 1.25rem 1.25rem;
-  justify-content: flex-end
+    display: flex;
+    gap: .5rem;
+    padding: .75rem 1.25rem 1.25rem;
+    justify-content: flex-end;
 }
+
 .dialog-btn {
-  border: none;
-  padding: .6rem .9rem;
-  border-radius: .75rem;
-  font-weight: 800;
-  cursor: pointer
+    border: none;
+    padding: .6rem .9rem;
+    border-radius: .75rem;
+    font-weight: 800;
+    cursor: pointer;
 }
+
 .dialog-btn.cancel {
-  background: rgba(148,163,184,.25);
-  color: inherit
+    background: rgba(148, 163, 184, .25);
+    color: inherit;
 }
+
 .dialog-btn.ok {
-  background: #10b981;
-  color: #fff
+    background: #10b981;
+    color: #fff;
 }
+
 body.dark .dialog-btn.cancel {
-  background: rgba(148,163,184,.2)
+    background: rgba(148, 163, 184, .20);
 }
+
 .dialog-btn:focus {
-  outline: 3px solid rgba(16,185,129,.45);
-  outline-offset: 2px
+    outline: 3px solid rgba(16, 185, 129, .45);
+    outline-offset: 2px;
 }
+
+/* =========================
+   Accessibility & Modals
+   ========================= */
 body.modal-open {
-  overflow: hidden
+    overflow: hidden;
 }
+
 :focus-visible {
-  outline: 3px solid rgba(16,185,129,.45);
-  outline-offset: 2px
+    outline: 3px solid rgba(16, 185, 129, .45);
+    outline-offset: 2px;
 }
+
+/* Make share menu buttons look like links */
 .share-menu button.share-item {
-  width: 100%;
-  border: none;
-  background: 0 0;
-  text-align: left;
-  cursor: pointer
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
 }
+
+/* Toast action button */
 .toast-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
 }
+
 .toast-action {
-  pointer-events: auto;
-  border: none;
-  background: rgba(255,255,255,.14);
-  color: inherit;
-  padding: .35rem .6rem;
-  border-radius: .6rem;
-  font-weight: 800;
-  cursor: pointer
+    pointer-events: auto;
+    border: none;
+    background: rgba(255, 255, 255, .14);
+    color: inherit;
+    padding: .35rem .6rem;
+    border-radius: .6rem;
+    font-weight: 800;
+    cursor: pointer;
 }
+
 body.dark .toast-action {
-  background: rgba(15,23,42,.14)
+    background: rgba(15, 23, 42, .14);
 }
-input[type=search]::-webkit-search-cancel-button,
-input[type=search]::-webkit-search-decoration,
-input[type=search]::-webkit-search-results-button,
-input[type=search]::-webkit-search-results-decoration {
-  -webkit-appearance: none;
-  display: none
+
+/* =========================
+   Search Bar & Highlighting
+   ========================= */
+
+/* 1. Hide the ugly default browser "X" in search inputs so our custom one shows cleanly */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    display: none;
 }
+
+/* 2. Style the highlighted search text */
 mark.search-highlight {
-  background-color: #a7f3d0;
-  color: inherit;
-  border-radius: .25rem;
-  padding: 0 .25rem;
-  font-weight: 700
+    background-color: #a7f3d0; /* emerald-200 */
+    color: inherit;
+    border-radius: 0.25rem;
+    padding: 0 0.25rem;
+    font-weight: bold;
 }
+
 body.dark mark.search-highlight {
-  background-color: rgba(6,78,59,.6)
+    background-color: rgba(6, 78, 59, 0.6); /* emerald-800 with opacity */
 }
+
 body.oled mark.search-highlight {
-  background-color: rgba(6,78,59,.9)
+    background-color: rgba(6, 78, 59, 0.9);
 }
+
+/* 3. Ensure the Nav doesn't collapse during the morphing animation */
 nav {
-  min-height: 72px
+    min-height: 72px;
 }
+
+/* =========================
+   Accessibility (a11y)
+   ========================= */
+
+/* Skip Link: Hidden by default, drops down when focused with a keyboard */
 .skip-link {
-  position: absolute;
-  top: -100px;
-  left: 1rem;
-  background: #10b981;
-  color: #fff;
-  padding: .75rem 1.5rem;
-  border-radius: .75rem;
-  font-weight: 700;
-  z-index: 100000;
-  transition: top .2s;
-  text-decoration: none
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    background: #10b981;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: bold;
+    z-index: 100000;
+    transition: top 0.2s;
+    text-decoration: none;
 }
+
 .skip-link:focus {
-  top: 1rem;
-  outline: 3px solid #047857
+    top: 1rem;
+    outline: 3px solid #047857;
 }
+
+/* Screen Reader Only (visually hidden but readable by VoiceOver/TalkBack) */
 .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border-width: 0
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
 }
+
+/* Enhanced Focus Outlines for Keyboard Users */
 :focus-visible {
-  outline: 3px solid rgba(16,185,129,.6)!important;
-  outline-offset: 3px!important;
-  border-radius: 4px
+    outline: 3px solid rgba(16, 185, 129, 0.6) !important;
+    outline-offset: 3px !important;
+    border-radius: 4px;
 }
+
+/* Make focus rings pop in Dark & OLED Modes */
 body.dark :focus-visible,
 body.oled :focus-visible {
-  outline: 3px solid #34d399!important;
-  box-shadow: 0 0 10px rgba(52,211,153,.3)
+    outline: 3px solid #34d399 !important;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
 }
+
+/* Override focus on the category tabs to wrap around their rounded corners */
 #category-nav-container button:focus-visible {
-  border-radius: .5rem
+    border-radius: 0.5rem;
 }
+
+/* ==========================================
+   KIDS MODE THEME
+   ========================================== */
 body.theme-kids {
-  background-image: radial-gradient(circle at 20% 10%,rgba(14,165,233,.1),transparent 35%),radial-gradient(circle at 85% 20%,rgba(251,191,36,.08),transparent 40%);
-  background-attachment: fixed
+    background-image: radial-gradient(circle at 20% 10%, rgba(14, 165, 233, .10), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(251, 191, 36, .08), transparent 40%);
+    background-attachment: fixed;
 }
+
+/* Softer card treatment */
 body.theme-kids .adhkar-card {
-  border: 2px solid rgba(251,191,36,.7);
-  border-radius: 2rem;
-  box-shadow: 0 10px 28px rgba(0,0,0,.06)
+    border: 2px solid rgba(251, 191, 36, .70);
+    border-radius: 2rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .06);
 }
+
+/* Tiny “sticker” corner (subtle) */
 body.theme-kids .adhkar-card::after {
-  content: "✨";
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  font-size: 1.1rem;
-  opacity: .55;
-  transform: rotate(8deg);
-  pointer-events: none
+    content: "✨";
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 1.1rem;
+    opacity: 0.55;
+    transform: rotate(8deg);
+    pointer-events: none;
 }
+
 body.theme-kids .adhkar-card.card-done::after {
-  content: "⭐";
-  opacity: .95
+    content: "⭐";
+    opacity: 0.95;
 }
+
+/* Keep progress playful but not neon */
 body.theme-kids .card-progress-bar {
-  background: linear-gradient(90deg,rgba(14,165,233,.9),rgba(251,191,36,.9),rgba(52,211,153,.9))!important;
-  filter: saturate(.9)
+    background: linear-gradient(
+            90deg,
+            rgba(14, 165, 233, .9),
+            rgba(251, 191, 36, .9),
+            rgba(52, 211, 153, .9)
+    ) !important;
+    filter: saturate(0.9);
 }
+
+/* Make the counter box “friendly” */
 body.theme-kids .counter-display {
-  background: rgba(14,165,233,.12)!important;
-  color: #075985!important
+    background: rgba(14, 165, 233, .12) !important;
+    color: #075985 !important;
 }
+
 body.dark.theme-kids .counter-display {
-  background: rgba(14,165,233,.18)!important;
-  color: #7dd3fc!important
+    background: rgba(14, 165, 233, .18) !important;
+    color: #7dd3fc !important;
 }
+
+/* Kids FAB colors (soft swap) */
 body.theme-kids #resetFabBtn {
-  background-color: #0ea5e9
+    background-color: #0ea5e9; /* sky */
 }
+
 body.theme-kids #scrollTopBtn {
-  background-color: #fbbf24;
-  color: #111827
+    background-color: #fbbf24; /* amber */
+    color: #111827;
 }
+
+/* =========================
+   NAV: stable layout (LTR/RTL)
+   ========================= */
+
 #defaultNavContent {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: .75rem;
-  width: 100%;
-  padding: 0 1rem;
-  min-height: 72px
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0 1rem;
+    min-height: 72px;
 }
-html[dir=rtl] #defaultNavContent {
-  grid-template-columns: auto 1fr
+
+html[dir="rtl"] #defaultNavContent {
+    grid-template-columns: auto 1fr;
 }
+
 .nav-title-container {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  min-width: 0
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0; /* lets the title shrink instead of pushing buttons */
 }
+
+/* Title animation wrapper (separate from flex container) */
 .nav-title-wrapper {
-  width: clamp(120px,30vw,180px)
+    width: clamp(120px, 30vw, 180px);
 }
+
 .nav-title {
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  width: 100%;
-  white-space: nowrap;
-  text-align: start
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    width: 100%;
+    white-space: nowrap;
+    text-align: start;
 }
-html[dir=rtl] .nav-title {
-  justify-content: flex-end
+
+html[dir="rtl"] .nav-title {
+    justify-content: flex-end;
 }
+
+/* Buttons cluster stays clickable + same internal order */
 .nav-buttons-group {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  flex-wrap: nowrap;
-  flex-shrink: 0;
-  direction: ltr
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    direction: ltr; /* IMPORTANT: keeps button order identical even in RTL */
 }
+
 .nav-buttons-group > * {
-  flex-shrink: 0
+    flex-shrink: 0; /* prevents select/button squish weirdness */
 }
+
+/* --- SUBTLE NAV DECORATIONS --- */
+
+/* =========================
+   Seasonal Decorations (subtle, consistent)
+   ========================= */
+
 nav {
-  --fest-a: transparent;
-  --fest-b: transparent
+    --fest-a: transparent;
+    --fest-b: transparent;
 }
+
+/* Festival palettes */
 body.fest-ramadan nav {
-  --fest-a: rgba(16, 185, 129, .35);
-  --fest-b: rgba(251, 191, 36, .25)
+    --fest-a: rgba(16, 185, 129, .35);
+    --fest-b: rgba(251, 191, 36, .25);
 }
+
 body.fest-eid-fitr nav {
-  --fest-a: rgba(59, 130, 246, .25);
-  --fest-b: rgba(236, 72, 153, .18)
+    --fest-a: rgba(59, 130, 246, .25);
+    --fest-b: rgba(236, 72, 153, .18);
 }
+
 body.fest-eid-adha nav {
-  --fest-a: rgba(245, 158, 11, .25);
-  --fest-b: rgba(16, 185, 129, .18)
+    --fest-a: rgba(245, 158, 11, .25);
+    --fest-b: rgba(16, 185, 129, .18);
 }
+
 body.fest-hajj nav {
-  --fest-a: rgba(148, 163, 184, .22);
-  --fest-b: rgba(16, 185, 129, .18)
+    --fest-a: rgba(148, 163, 184, .22);
+    --fest-b: rgba(16, 185, 129, .18);
 }
+
+/* Thin festive underline */
 nav::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 3px;
-  background: linear-gradient(90deg,transparent,var(--fest-a),var(--fest-b),transparent);
-  pointer-events: none;
-  opacity: 0
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--fest-a), var(--fest-b), transparent);
+    pointer-events: none;
+    opacity: 0; /* off by default */
 }
-body.fest-eid-adha nav::before,
+
+body.fest-ramadan nav::before,
 body.fest-eid-fitr nav::before,
-body.fest-hajj nav::before,
-body.fest-ramadan nav::before {
-  opacity: 1
+body.fest-eid-adha nav::before,
+body.fest-hajj nav::before {
+    opacity: 1;
 }
+
 body.fest-ramadan nav::before {
-  background-size: 200% 100%;
-  animation: nav-fest-shimmer 6s linear infinite
+    background-size: 200% 100%;
+    animation: nav-fest-shimmer 6s linear infinite;
 }
+
 @keyframes nav-fest-shimmer {
-  from {
-    background-position: 0 0
-  }
-  to {
-    background-position: 200% 0
-  }
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 200% 0;
+    }
 }
+
+/* Badge next to title */
 .nav-fest-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  background: rgba(16,185,129,.1);
-  border: 1px solid rgba(16,185,129,.2);
-  box-shadow: 0 8px 18px rgba(0,0,0,.08)
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: rgba(16, 185, 129, .10);
+    border: 1px solid rgba(16, 185, 129, .20);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
 }
+
 body.dark .nav-fest-badge {
-  box-shadow: 0 12px 28px rgba(0,0,0,.35)
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
 }
+
 .nav-fest-badge::before {
-  content: ""
+    content: "";
 }
+
 body.fest-ramadan .nav-fest-badge::before {
-  content: "🌙"
+    content: "🌙";
 }
+
 body.fest-eid-fitr .nav-fest-badge::before {
-  content: "🎉"
+    content: "🎉";
 }
+
 body.fest-eid-adha .nav-fest-badge::before {
-  content: "🐏"
+    content: "🐏";
 }
+
 body.fest-hajj .nav-fest-badge::before {
-  content: "🕋"
+    content: "🕋";
 }
+
 body.fest-ramadan .nav-fest-badge {
-  animation: fest-float 3s ease-in-out infinite
+    animation: fest-float 3s ease-in-out infinite;
 }
+
 @keyframes fest-float {
-  0%,
-  100% {
-    transform: translateY(0)
-  }
-  50% {
-    transform: translateY(-3px)
-  }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
 }
+
+/* Hide badge when no festival is active */
 body:not(.fest-ramadan):not(.fest-eid-fitr):not(.fest-eid-adha):not(.fest-hajj) .nav-fest-badge {
-  display: none
+    display: none;
 }
+
+/* --- SETTINGS HEADER ALIGNMENT --- */
 .settings-header {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: 1.25rem
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
 }
+
 #settingsTitle {
-  margin: 0;
-  flex: 1
+    margin: 0;
+    flex: 1;
 }
-.btn-heart.active svg,
-.btn-speak.active svg {
-  filter: drop-shadow(0 0 2px rgba(16, 185, 129, .4))
+
+.btn-heart.active svg, .btn-speak.active svg {
+    filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.4));
 }
+
 .btn-speak.active {
-  color: #10b981!important
+    color: #10b981 !important;
 }
+
 #settingsCloseBtn {
-  margin-inline-start: auto
+    margin-inline-start: auto; /* works perfectly for LTR + RTL */
 }
-[dir=rtl] .contact-arrow {
-  display: inline-block;
-  transform: scaleX(-1)
+
+[dir="rtl"] .contact-arrow {
+    display: inline-block;
+    transform: scaleX(-1);
 }
+
+/* --- CONFETTI CELEBRATION --- */
 .confetti-particle {
-  position: fixed;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  z-index: 9999
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 9999;
 }
+
 @keyframes confetti-fall {
-  0% {
-    transform: translateY(0) rotate(0) translateX(0);
-    opacity: 1
-  }
-  100% {
-    transform: translateY(100vh) rotate(var(--r)) translateX(var(--x));
-    opacity: 0
-  }
+    0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(var(--r)) translateX(var(--x));
+        opacity: 0;
+    }
 }
-@media (prefers-reduced-motion:reduce) {
-  *,
-  ::after,
-  ::before {
-    animation-duration: 0s!important;
-    animation-iteration-count: 1!important;
-    transition-duration: 0s!important;
-    scroll-behavior: auto!important
-  }
+
+/* A11Y: Respect the OS "Reduce Motion" setting. Near-instant durations keep
+   state changes (open/close, completion) working without animating them. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Guidance card: a Sunnah act described, not words to count (no counter) */
+.card-guidance {
+    border-style: dashed;
+}
+
+.arabic-text.guidance-text {
+    font-size: calc(1.375rem * var(--arabic-scale));
+    line-height: 2;
+    padding: 0.5rem 0;
 }

@@ -16,7 +16,17 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6312; Muslim",
-    "verify_url": "https://sunnah.com/hisn/1",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6312"
+      },
+      {
+        "book": "muslim",
+        "number": "2711"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6312",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -41,7 +51,13 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3401",
-    "verify_url": "https://sunnah.com/hisn/3",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3401"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3401",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -56,22 +72,61 @@
       "waking"
     ],
     "is_kids": false,
-    "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. سُبْحَانَ اللهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ. رَبِّ اغْفِرْ لِي.",
-    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu’l-mulku wa lahu’l-ḥamd, wa huwa `alā kulli shay’in qadīr. Subḥānallāh, wal-ḥamdu lillāh, wa lā ilāha illallāh, wallāhu akbar, wa lā ḥawla wa lā quwwata illā billāh. Rabbi’ghfir lī.",
+    "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. الْحَمْدُ لِلَّهِ، وَسُبْحَانَ اللهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ. اللَّهُمَّ اغْفِرْ لِي.",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu’l-mulku wa lahu’l-ḥamd, wa huwa `alā kulli shay’in qadīr. Al-ḥamdu lillāh, wa subḥānallāh, wa lā ilāha illallāh, wallāhu akbar, wa lā ḥawla wa lā quwwata illā billāh. Allāhumma’ghfir lī.",
     "translation": {
-      "en": "None has the right to be worshipped except Allah alone, without partner. To Him belongs sovereignty and praise, and He is able over all things. Glory be to Allah; all praise is to Allah; none has the right to be worshipped except Allah; Allah is the Greatest; and there is no power nor strength except with Allah. My Lord, forgive me.",
-      "fr": "Nul n’a le droit d’être adoré qu’Allah Seul, sans associé. À Lui la royauté et la louange, et Il est capable de toute chose. Gloire à Allah ; louange à Allah ; nul n’a le droit d’être adoré qu’Allah ; Allah est le Plus Grand ; et il n’y a de force ni de puissance qu’en Allah. Seigneur, pardonne-moi.",
-      "it": "Non c'è divinità all'infuori di Allah, l'Unico senza associati. A Lui appartiene la sovranità e la lode, ed Egli è onnipotente su ogni cosa. Gloria ad Allah, lode ad Allah, non c'è dio all'infuori di Allah, Allah è il più Grande, e non c'è forza né potenza se non in Allah. O mio Signore, perdonami.",
-      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el Reino y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Glorificado sea Allah, alabado sea Allah, no hay más dios que Allah, Allah es el Más Grande, y no hay fuerza ni poder sino en Allah. ¡Señor mío, perdóname!"
+      "en": "None has the right to be worshipped except Allah alone, without partner. To Him belongs sovereignty and praise, and He is able over all things. All praise is to Allah; glory be to Allah; none has the right to be worshipped except Allah; Allah is the Greatest; and there is no power nor strength except with Allah. O Allah, forgive me.",
+      "fr": "Nul n’a le droit d’être adoré qu’Allah Seul, sans associé. À Lui la royauté et la louange, et Il est capable de toute chose. Louange à Allah ; gloire à Allah ; nul n’a le droit d’être adoré qu’Allah ; Allah est le Plus Grand ; et il n’y a de force ni de puissance qu’en Allah. Ô Allah, pardonne-moi.",
+      "it": "Non c'è divinità all'infuori di Allah, l'Unico senza associati. A Lui appartiene la sovranità e la lode, ed Egli è onnipotente su ogni cosa. Lode ad Allah, gloria ad Allah, non c'è dio all'infuori di Allah, Allah è il più Grande, e non c'è forza né potenza se non in Allah. O Allah, perdonami.",
+      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el Reino y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Alabado sea Allah, glorificado sea Allah, no hay más dios que Allah, Allah es el Más Grande, y no hay fuerza ni poder sino en Allah. ¡Oh Allah, perdóname!"
     },
     "repeat": 1,
     "reference": "Sahih al-Bukhari 1154",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "1154"
+      }
+    ],
     "verify_url": "https://sunnah.com/bukhari:1154",
     "audio_url": "",
     "benefit": {
       "en": "",
       "fr": "",
       "ar": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "waking-al-imran",
+    "category": [
+      "waking"
+    ],
+    "is_kids": false,
+    "type": "guidance",
+    "arabic": "اسْتَيْقَظَ رَسُولُ اللَّهِ ﷺ فَجَلَسَ يَمْسَحُ النَّوْمَ عَنْ وَجْهِهِ بِيَدِهِ، ثُمَّ قَرَأَ الْعَشْرَ الْآيَاتِ الْخَوَاتِمَ مِنْ سُورَةِ آلِ عِمْرَانَ.",
+    "transliteration": "",
+    "translation": {
+      "en": "The Messenger of Allah ﷺ woke up, sat wiping the sleep from his face with his hand, then recited the last ten verses of Surah Al ‘Imran (3:190-200).",
+      "fr": "Le Messager d’Allah ﷺ se réveilla, s’assit en essuyant le sommeil de son visage avec sa main, puis récita les dix derniers versets de la sourate Al ‘Imran (3:190-200).",
+      "it": "Il Messaggero di Allah ﷺ si svegliò, si sedette strofinandosi il sonno dal viso con la mano, poi recitò gli ultimi dieci versetti della Sura Al ‘Imran (3:190-200).",
+      "es": "El Mensajero de Allah ﷺ se despertó, se sentó frotándose el sueño de la cara con la mano y luego recitó los diez últimos versículos de la Sura Al ‘Imran (3:190-200)."
+    },
+    "repeat": 1,
+    "reference": "Al-Bukhari 183",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "183"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:183",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
       "it": "",
       "es": ""
     }
@@ -95,7 +150,18 @@
     },
     "repeat": 1,
     "reference": "Qur'an 2:255; Hisn al-Muslim 75",
-    "verify_url": "https://sunnah.com/hisn:75",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 2,
+        "ayah": "255"
+      },
+      {
+        "book": "bukhari",
+        "number": "2311"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:2311",
     "audio_url": "",
     "benefit": {
       "en": "When recited at bedtime, no Shayṭān will come near you until morning. When recited in the morning or evening, you are protected until evening/morning.",
@@ -123,7 +189,18 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 5009; Qur'an 2:285-286",
-    "verify_url": "https://sunnah.com/hisn/102",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 2,
+        "ayah": "285-286"
+      },
+      {
+        "book": "bukhari",
+        "number": "5009"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:5009",
     "audio_url": "",
     "benefit": {
       "ar": "مَنْ قَرَأَ بِالْآيَتَيْنِ مِنْ آخِرِ سُورَةِ الْبَقَرَةِ فِي لَيْلَةٍ كَفَتَاهُ",
@@ -141,7 +218,7 @@
     ],
     "is_kids": true,
     "pre_text": "سُورَةُ الْإِخْلَاصِ",
-    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيم:ِ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
     "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul huwa Allāhu aḥad. Allāhus-ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.",
     "translation": {
       "en": "In the Name of Allah, the Most Merciful, the Most Compassionate. Say: He is Allah, One. Allah, the Eternal Refuge. He neither begets nor is born. And there is none comparable to Him.",
@@ -151,6 +228,16 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5082",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 112
+      },
+      {
+        "book": "abudawud",
+        "number": "5082"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5082",
     "audio_url": "",
     "benefit": {
@@ -179,6 +266,16 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5082",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 113
+      },
+      {
+        "book": "abudawud",
+        "number": "5082"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5082",
     "audio_url": "",
     "benefit": {
@@ -197,7 +294,7 @@
     ],
     "is_kids": true,
     "pre_text": "سُورَةُ النَّاسِ",
-    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيم:ِ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
     "transliteration": "Bismillāhir-Raḥmānir-Raḥīm. Qul a`ūdhu bi-rabbin-nās. Malikin-nās. Ilāhin-nās. Min sharril-waswāsil-khannās. Alladhī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wan-nās.",
     "translation": {
       "en": "In the Name of Allah, the Most Merciful, the Most Compassionate. Say: I seek refuge in the Lord of mankind. The Sovereign of mankind. The God of mankind. From the evil of the retreating whisperer. Who whispers into the breasts of mankind. From among the jinn and mankind.",
@@ -207,6 +304,16 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5082",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 114
+      },
+      {
+        "book": "abudawud",
+        "number": "5082"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5082",
     "audio_url": "",
     "benefit": {
@@ -223,17 +330,27 @@
       "sleep"
     ],
     "is_kids": false,
-    "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَاغْفِرْ لَهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.",
-    "transliteration": "Bismika Rabbī waḍa`tu janbī, wa bika arfa`uh. Fa’in amsakta nafsī faghfir lahā, wa in arsaltahā faḥfaẓhā bimā taḥfaẓu bihi `ibādakaṣ-ṣāliḥīn.",
+    "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.",
+    "transliteration": "Bismika Rabbī waḍa`tu janbī, wa bika arfa`uh. Fa’in amsakta nafsī farḥamhā, wa in arsaltahā faḥfaẓhā bimā taḥfaẓu bihi `ibādakaṣ-ṣāliḥīn.",
     "translation": {
-      "en": "In Your Name, my Lord, I lie down and in Your Name I rise. If You take my soul, forgive it; and if You release it, protect it as You protect Your righteous servants.",
-      "fr": "C’est en Ton Nom, Seigneur, que je me couche et c’est en Ton Nom que je me relève. Si Tu retiens mon âme, pardonne-lui ; et si Tu la relâches, protège-la comme Tu protèges Tes serviteurs vertueux.",
-      "it": "Nel Tuo Nome, Signore, mi corico e nel Tuo Nome mi rialzo. Se trattieni la mia anima, perdonala; e se la rilasci, proteggila come proteggi i Tuoi servi devoti.",
-      "es": "En Tu Nombre, Señor mío, me acuesto y en Tu Nombre me levanto. Si tomas mi alma, perdónala; y si la devuelves, protégela como proteges a Tus siervos justos."
+      "en": "In Your Name, my Lord, I lie down and in Your Name I rise. If You take my soul, have mercy on it; and if You release it, protect it as You protect Your righteous servants.",
+      "fr": "C’est en Ton Nom, Seigneur, que je me couche et c’est en Ton Nom que je me relève. Si Tu retiens mon âme, fais-lui miséricorde ; et si Tu la relâches, protège-la comme Tu protèges Tes serviteurs vertueux.",
+      "it": "Nel Tuo Nome, Signore, mi corico e nel Tuo Nome mi rialzo. Se trattieni la mia anima, abbi misericordia di lei; e se la rilasci, proteggila come proteggi i Tuoi servi devoti.",
+      "es": "En Tu Nombre, Señor mío, me acuesto y en Tu Nombre me levanto. Si tomas mi alma, ten misericordia de ella; y si la devuelves, protégela como proteges a Tus siervos justos."
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim (Before sleeping)",
-    "verify_url": "https://sunnah.com/hisn/103",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6320"
+      },
+      {
+        "book": "muslim",
+        "number": "2714"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6320",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -248,17 +365,23 @@
     "category": [
       "sleep"
     ],
-    "is_kids": false,
+    "is_kids": true,
     "arabic": "كَانَ النَّبِيُّ ﷺ إِذَا أَوَى إِلَى فِرَاشِهِ نَفَثَ فِي كَفَّيْهِ، وَقَرَأَ قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ، ثُمَّ مَسَحَ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ.",
     "transliteration": "",
     "translation": {
-      "en": "When the Prophet ﷺ went to bed, he would blow into his hands, recite: Say: He is Allah, One; Say: I seek refuge in the Lord of daybreak; and Say: I seek refuge in the Lord of mankind — then wipe over as much of his body as he could.",
-      "fr": "Lorsque le Prophète ﷺ se couchait, il soufflait dans ses mains, récitait : Dis : Il est Allah, Unique ; Dis : Je cherche protection auprès du Seigneur de l’aube ; et Dis : Je cherche protection auprès du Seigneur des hommes — puis il passait ses mains sur autant de parties de son corps qu’il pouvait.",
+      "en": "When the Prophet ﷺ went to bed, he would blow into his hands, recite: Say: He is Allah, One; Say: I seek refuge in the Lord of daybreak; and Say: I seek refuge in the Lord of mankind, then wipe over as much of his body as he could.",
+      "fr": "Lorsque le Prophète ﷺ se couchait, il soufflait dans ses mains, récitait : Dis : Il est Allah, Unique ; Dis : Je cherche protection auprès du Seigneur de l’aube ; et Dis : Je cherche protection auprès du Seigneur des hommes, puis il passait ses mains sur autant de parties de son corps qu’il pouvait.",
       "it": "Quando il Profeta ﷺ andava a letto, soffiava nelle mani, recitava le Sure Al-Ikhlas, Al-Falaq e An-Nas, e poi si passava le mani su tutto il corpo per quanto possibile.",
       "es": "Cuando el Profeta ﷺ se iba a la cama, soplaba en sus manos, recitaba las Suras Al-Ijlas, Al-Falaq y An-Nas, y luego pasaba sus manos sobre todo su cuerpo tanto como podía."
     },
     "repeat": 3,
     "reference": "Al-Bukhari 5017; Muslim",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "5017"
+      }
+    ],
     "verify_url": "https://sunnah.com/bukhari:5017",
     "audio_url": "",
     "benefit": {
@@ -286,6 +409,20 @@
     },
     "repeat": 1,
     "reference": "Abu Dawud 5055; At-Tirmidhi",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 109
+      },
+      {
+        "book": "abudawud",
+        "number": "5055"
+      },
+      {
+        "book": "tirmidhi",
+        "number": "3403"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5055",
     "audio_url": "",
     "benefit": {
@@ -307,13 +444,19 @@
     "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
     "transliteration": "Allāhumma anta Rabbī lā ilāha illā ant, khalaqtanī wa anā `abduk, wa anā `alā `ahdika wa wa`dika mastaṭa`t, a`ūdhu bika min sharri mā ṣana`t, abū'u laka bini`matika `alayya, wa abū'u bidhanbī faghfir lī fa'innahu lā yaghfirudh-dhunūba illā ant.",
     "translation": {
-      "en": "O Allah, You are my Lord; there is no deity except You. You created me and I am Your servant, and I am upon Your covenant and promise as much as I am able. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me, and I acknowledge my sin—so forgive me, for none forgives sins except You.",
+      "en": "O Allah, You are my Lord; there is no deity except You. You created me and I am Your servant, and I am upon Your covenant and promise as much as I am able. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me, and I acknowledge my sin, so forgive me, for none forgives sins except You.",
       "fr": "Ô Allah, Tu es mon Seigneur ; il n’y a de divinité qu’en dehors de Toi. Tu m’as créé et je suis Ton serviteur, et je demeure fidèle à Ton pacte et à Ta promesse autant que je le puis. Je cherche protection auprès de Toi contre le mal de ce que j’ai fait. Je reconnais Tes bienfaits sur moi et je reconnais mon péché ; pardonne-moi donc, car nul autre que Toi ne pardonne les péchés.",
       "it": "O Allah, Tu sei il mio Signore, non c'è dio all'infuori di Te. Mi hai creato e io sono Tuo servo, e mantengo il Tuo patto e la Tua promessa per quanto posso. Mi rifugio in Te dal male che ho commesso. Riconosco la Tua grazia su di me e riconosco il mio peccato; perdonami dunque, poiché nessuno perdona i peccati se non Tu.",
       "es": "Oh Allah, Tú eres mi Señor, no hay más dios que Tú. Me creaste y soy Tu siervo, y me mantengo fiel a Tu pacto y Tu promesa tanto como puedo. Me refugio en Ti del mal que he hecho. Reconozco Tu favor sobre mí y reconozco mi pecado; perdóname, pues, porque nadie perdona los pecados sino Tú."
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6306",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6306"
+      }
+    ],
     "verify_url": "https://sunnah.com/bukhari:6306",
     "audio_url": "",
     "benefit": {
@@ -330,7 +473,7 @@
       "morning",
       "evening"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "رَضِيتُ بِاللهِ رَبًّا وَبِالإِسْلَامِ دِينًا وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
     "transliteration": "Raḍītu billāhi Rabban, wa bil-Islāmi dīnan, wa bi-Muḥammadin ﷺ nabiyyan.",
     "translation": {
@@ -341,7 +484,13 @@
     },
     "repeat": 3,
     "reference": "At-Tirmidhi 3389",
-    "verify_url": "https://sunnah.com/hisn/88",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3389"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3389",
     "audio_url": "",
     "benefit": {
       "ar": "كَانَ حَقًّا عَلَى اللَّهِ أَنْ يُرْضِيَهُ يَوْمَ الْقِيَامَةِ",
@@ -352,11 +501,83 @@
     }
   },
   {
+    "id": "tawheed-fitrah-morning",
+    "category": [
+      "morning"
+    ],
+    "is_kids": true,
+    "arabic": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+    "transliteration": "Aṣbaḥnā `alā fiṭratil-islām, wa `alā kalimatil-ikhlāṣ, wa `alā dīni nabiyyinā Muḥammadin ṣallallāhu `alayhi wa sallam, wa `alā millati abīnā Ibrāhīma ḥanīfan musliman, wa mā kāna minal-mushrikīn.",
+    "translation": {
+      "en": "We have reached the morning upon the natural way of Islam, upon the word of sincerity, upon the religion of our Prophet Muhammad ﷺ, and upon the way of our father Ibrahim, upright and a Muslim, and he was not of those who associate partners with Allah.",
+      "fr": "Nous voici au matin sur la nature originelle de l’Islam, sur la parole de la sincérité, sur la religion de notre Prophète Muhammad ﷺ et sur la voie de notre père Ibrahim, monothéiste pur et soumis, et il n’était pas du nombre des associateurs.",
+      "it": "Siamo giunti al mattino sulla natura originaria dell'Islam, sulla parola della sincerità, sulla religione del nostro Profeta Muhammad ﷺ e sulla via di nostro padre Ibrahim, monoteista puro e musulmano, che non era tra coloro che associano.",
+      "es": "Hemos amanecido sobre la naturaleza original del Islam, sobre la palabra de la sinceridad, sobre la religión de nuestro Profeta Muhammad ﷺ y sobre el camino de nuestro padre Ibrahim, monoteísta puro y musulmán, que no era de los que asocian a Allah."
+    },
+    "repeat": 1,
+    "reference": "Ahmad 15360; Hisn al-Muslim 90",
+    "source": [
+      {
+        "book": "ahmad",
+        "number": "15360"
+      },
+      {
+        "book": "hisn",
+        "number": "90"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/91",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "tawheed-fitrah-evening",
+    "category": [
+      "evening"
+    ],
+    "is_kids": true,
+    "arabic": "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+    "transliteration": "Amsaynā `alā fiṭratil-islām, wa `alā kalimatil-ikhlāṣ, wa `alā dīni nabiyyinā Muḥammadin ṣallallāhu `alayhi wa sallam, wa `alā millati abīnā Ibrāhīma ḥanīfan musliman, wa mā kāna minal-mushrikīn.",
+    "translation": {
+      "en": "We have reached the evening upon the natural way of Islam, upon the word of sincerity, upon the religion of our Prophet Muhammad ﷺ, and upon the way of our father Ibrahim, upright and a Muslim, and he was not of those who associate partners with Allah.",
+      "fr": "Nous voici au soir sur la nature originelle de l’Islam, sur la parole de la sincérité, sur la religion de notre Prophète Muhammad ﷺ et sur la voie de notre père Ibrahim, monothéiste pur et soumis, et il n’était pas du nombre des associateurs.",
+      "it": "Siamo giunti alla sera sulla natura originaria dell'Islam, sulla parola della sincerità, sulla religione del nostro Profeta Muhammad ﷺ e sulla via di nostro padre Ibrahim, monoteista puro e musulmano, che non era tra coloro che associano.",
+      "es": "Hemos anochecido sobre la naturaleza original del Islam, sobre la palabra de la sinceridad, sobre la religión de nuestro Profeta Muhammad ﷺ y sobre el camino de nuestro padre Ibrahim, monoteísta puro y musulmán, que no era de los que asocian a Allah."
+    },
+    "repeat": 1,
+    "reference": "Ahmad 15360; Hisn al-Muslim 90",
+    "source": [
+      {
+        "book": "ahmad",
+        "number": "15360"
+      },
+      {
+        "book": "hisn",
+        "number": "90"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/91",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
     "id": "sleep-qini-adhabaka",
     "category": [
       "sleep"
     ],
-    "is_kids": false,
+    "is_kids": true,
     "arabic": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
     "transliteration": "Allāhumma qinī `adhābaka yawma tab`athu `ibādak.",
     "translation": {
@@ -367,6 +588,16 @@
     },
     "repeat": 3,
     "reference": "Ibn Majah 3877",
+    "source": [
+      {
+        "book": "ibnmajah",
+        "number": "3877"
+      },
+      {
+        "book": "abudawud",
+        "number": "5045"
+      }
+    ],
     "verify_url": "https://sunnah.com/ibnmajah:3877",
     "audio_url": "",
     "benefit": {
@@ -386,13 +617,19 @@
     "arabic": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ.",
     "transliteration": "Allāhumma innī aṣbaḥtu ush-hiduka, wa ush-hidu ḥamalata `arshika, wa malā'ikataka, wa jamī`a khalqika, annaka antallāhu lā ilāha illā ant, waḥdaka lā sharīka lak, wa anna Muḥammadan `abduka wa rasūluk.",
     "translation": {
-      "en": "O Allah, I have entered the morning and I call upon You to witness, and I call upon the bearers of Your Throne to witness, and Your angels and all of Your creation, that You are Allah—there is no deity except You alone, without partner—and that Muhammad is Your servant and Your Messenger.",
+      "en": "O Allah, I have entered the morning and I call upon You to witness, and I call upon the bearers of Your Throne to witness, and Your angels and all of Your creation, that You are Allah, there is no deity except You alone, without partner, and that Muhammad is Your servant and Your Messenger.",
       "fr": "Ô Allah, au matin je Te prends à témoin, et je prends à témoin les porteurs de Ton Trône, Tes anges et l’ensemble de Tes créatures, que Tu es Allah : il n’y a pas de divinité en dehors de Toi, seul, sans associé, et que Muhammad est Ton serviteur et Ton Messager.",
       "it": "O Allah, entro nel mattino chiamando Te a testimone, e chiamando a testimoni i portatori del Tuo Trono, i Tuoi angeli e tutto il creato, che Tu sei Allah, non c'è dio all'infuori di Te, Unico senza associati, e che Muhammad è il Tuo servo e il Tuo Messaggero.",
       "es": "Oh Allah, entro en la mañana poniéndote por testigo, y poniendo por testigos a los portadores de Tu Trono, a Tus ángeles y a toda Tu creación, de que Tú eres Allah, no hay más dios que Tú, Único sin asociados, y que Muhammad es Tu siervo y Tu Mensajero."
     },
     "repeat": 4,
     "reference": "Abu Dawud 5069",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5069"
+      }
+    ],
     "verify_url": "https://sunnah.com/abudawud:5069",
     "audio_url": "",
     "benefit": {
@@ -420,7 +657,17 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5088",
-    "verify_url": "https://sunnah.com/hisn/87",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5088"
+      },
+      {
+        "book": "tirmidhi",
+        "number": "3388"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5088",
     "audio_url": "",
     "benefit": {
       "ar": "لَمْ يُصِبْهُ فَجْأَةُ بَلَاءٍ",
@@ -446,7 +693,17 @@
     },
     "repeat": 3,
     "reference": "Muslim 2709; At-Tirmidhi (as in Hisn al-Muslim)",
-    "verify_url": "https://sunnah.com/hisn/98",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2709"
+      },
+      {
+        "book": "tirmidhi",
+        "number": "3604"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3604b",
     "audio_url": "",
     "benefit": {
       "ar": "لَمْ تَضُرَّهُ حُمَةٌ تِلْكَ اللَّيْلَةَ",
@@ -466,21 +723,32 @@
     "arabic": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
     "transliteration": "Ḥasbiyallāhu lā ilāha illā huwa, `alayhi tawakkaltu, wa huwa Rabbul-`Arshil-`Aẓīm.",
     "translation": {
-      "en": "Allah is sufficient for me; there is no deity except Him. Upon Him I have placed my trust, and He is the Lord of the عظیم (Mighty) Throne.",
-      "fr": "Allah me suffit ; il n’y a de divinité qu’en dehors de Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône عظیم (immense/magnifique).",
+      "en": "Allah is sufficient for me; there is no deity except Him. Upon Him I have placed my trust, and He is the Lord of the Mighty Throne.",
+      "fr": "Allah me suffit ; il n’y a de divinité que Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.",
       "it": "Allah mi basta, non c'è dio all'infuori di Lui. A Lui mi affido ed Egli è il Signore del Trono Immenso.",
       "es": "Allah me basta, no hay más dios que Él. En Él deposito mi confianza y Él es el Señor del Trono Inmenso."
     },
     "repeat": 7,
-    "reference": "Hisn al-Muslim 83; Ibn As-Sunni (no. 71); Abu Dawud",
-    "verify_url": "https://sunnah.com/hisn/84",
+    "reference": "Qur'an 9:129; Abu Dawud 5081",
+    "source": [
+      {
+        "book": "quran",
+        "surah": 9,
+        "ayah": "129"
+      },
+      {
+        "book": "abudawud",
+        "number": "5081"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5081",
     "audio_url": "",
     "benefit": {
-      "ar": "كَفَاهُ اللَّهُ مَا أَهَمَّهُ مِنْ أَمْرِ الدُّنْيَا وَالْآخِرَةِ",
-      "en": "Allah will suffice him regarding what concerns him in the matters of this world and the Hereafter.",
-      "fr": "Allah lui suffira pour ce qui le préoccupe dans les affaires de ce bas monde et de l’au-delà.",
-      "it": "Allah gli basterà per ciò che lo preoccupa nelle questioni di questo mondo e dell'Aldilà.",
-      "es": "Allah le bastará en lo que le preocupe de los asuntos de este mundo y del Más Allá."
+      "ar": "كَفَاهُ اللَّهُ مَا أَهَمَّهُ",
+      "en": "Allah will suffice him in what concerns him.",
+      "fr": "Allah lui suffira pour ce qui le préoccupe.",
+      "it": "Allah gli basterà per ciò che lo preoccupa.",
+      "es": "Allah le bastará en lo que le preocupe."
     }
   },
   {
@@ -500,7 +768,17 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 84; Abu Dawud 5074",
-    "verify_url": "https://sunnah.com/hisn/85",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5074"
+      },
+      {
+        "book": "ibnmajah",
+        "number": "3871"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5074",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -513,7 +791,8 @@
     "id": "dua-alim-ghayb",
     "category": [
       "morning",
-      "evening"
+      "evening",
+      "sleep"
     ],
     "is_kids": false,
     "arabic": "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",
@@ -526,7 +805,17 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 109; Abu Dawud; At-Tirmidhi",
-    "verify_url": "https://sunnah.com/hisn/110",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3392"
+      },
+      {
+        "book": "abudawud",
+        "number": "5067"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3392",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -551,6 +840,16 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3391",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3391"
+      },
+      {
+        "book": "abudawud",
+        "number": "5068"
+      }
+    ],
     "verify_url": "https://sunnah.com/tirmidhi:3391",
     "audio_url": "",
     "benefit": {
@@ -576,6 +875,12 @@
     },
     "repeat": 1,
     "reference": "At-Tirmidhi 3391",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3391"
+      }
+    ],
     "verify_url": "https://sunnah.com/tirmidhi:3391",
     "audio_url": "",
     "benefit": {
@@ -601,9 +906,51 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 89; Abu Dawud",
-    "verify_url": "https://sunnah.com/hisn/90",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5084"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5084",
     "audio_url": "",
     "benefit": {
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "dua-asbahna-mulk-muslim",
+    "category": [
+      "morning"
+    ],
+    "is_kids": false,
+    "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+    "transliteration": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa `alā kulli shay’in qadīr. Rabbi as’aluka khayra mā fī hādhal-yawmi wa khayra mā ba`dah, wa a`ūdhu bika min sharri mā fī hādhal-yawmi wa sharri mā ba`dah. Rabbi a`ūdhu bika minal-kasali wa sū’il-kibar. Rabbi a`ūdhu bika min `adhābin fin-nāri wa `adhābin fil-qabr.",
+    "translation": {
+      "en": "We have reached the morning and the dominion belongs to Allah, and all praise is for Allah. There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from a punishment in the Fire and a punishment in the grave.",
+      "fr": "Nous voici au matin et la royauté appartient à Allah, et la louange est à Allah. Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de ce jour et le bien de ce qui le suit, et je cherche refuge auprès de Toi contre le mal de ce jour et le mal de ce qui le suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre un châtiment dans le Feu et un châtiment dans la tombe.",
+      "it": "Siamo giunti al mattino e il regno appartiene ad Allah, e la lode è di Allah. Non c'è divinità all'infuori di Allah, l'Unico senza associati. Suo è il regno e Sua è la lode, ed Egli ha potere su ogni cosa. Signore mio, Ti chiedo il bene di questo giorno e il bene di ciò che lo segue, e mi rifugio in Te dal male di questo giorno e dal male di ciò che lo segue. Signore mio, mi rifugio in Te dalla pigrizia e dai mali della vecchiaia. Signore mio, mi rifugio in Te da un castigo nel Fuoco e da un castigo nella tomba.",
+      "es": "Hemos amanecido y el dominio pertenece a Allah, y la alabanza es para Allah. No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Señor mío, Te pido el bien de este día y el bien de lo que le sigue, y me refugio en Ti del mal de este día y del mal de lo que le sigue. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti de un castigo en el Fuego y de un castigo en la tumba."
+    },
+    "repeat": 1,
+    "reference": "Muslim 2723; Hisn al-Muslim 77",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2723"
+      },
+      {
+        "book": "hisn",
+        "number": "77"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/78",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
       "en": "",
       "fr": "",
       "it": "",
@@ -626,9 +973,51 @@
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 89; Abu Dawud",
-    "verify_url": "https://sunnah.com/hisn/90",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5084"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5084",
     "audio_url": "",
     "benefit": {
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "dua-amsayna-mulk-muslim",
+    "category": [
+      "evening"
+    ],
+    "is_kids": false,
+    "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+    "transliteration": "Amsaynā wa amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa `alā kulli shay’in qadīr. Rabbi as’aluka khayra mā fī hādhihil-laylati wa khayra mā ba`dahā, wa a`ūdhu bika min sharri mā fī hādhihil-laylati wa sharri mā ba`dahā. Rabbi a`ūdhu bika minal-kasali wa sū’il-kibar. Rabbi a`ūdhu bika min `adhābin fin-nāri wa `adhābin fil-qabr.",
+    "translation": {
+      "en": "We have reached the evening and the dominion belongs to Allah, and all praise is for Allah. There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it. My Lord, I seek refuge in You from laziness and the evils of old age. My Lord, I seek refuge in You from a punishment in the Fire and a punishment in the grave.",
+      "fr": "Nous voici au soir et la royauté appartient à Allah, et la louange est à Allah. Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de cette nuit et le bien de ce qui la suit, et je cherche refuge auprès de Toi contre le mal de cette nuit et le mal de ce qui la suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre un châtiment dans le Feu et un châtiment dans la tombe.",
+      "it": "Siamo giunti alla sera e il regno appartiene ad Allah, e la lode è di Allah. Non c'è divinità all'infuori di Allah, l'Unico senza associati. Suo è il regno e Sua è la lode, ed Egli ha potere su ogni cosa. Signore mio, Ti chiedo il bene di questa notte e il bene di ciò che la segue, e mi rifugio in Te dal male di questa notte e dal male di ciò che la segue. Signore mio, mi rifugio in Te dalla pigrizia e dai mali della vecchiaia. Signore mio, mi rifugio in Te da un castigo nel Fuoco e da un castigo nella tomba.",
+      "es": "Hemos anochecido y el dominio pertenece a Allah, y la alabanza es para Allah. No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas. Señor mío, Te pido el bien de esta noche y el bien de lo que le sigue, y me refugio en Ti del mal de esta noche y del mal de lo que le sigue. Señor mío, me refugio en Ti de la pereza y de los males de la vejez. Señor mío, me refugio en Ti de un castigo en el Fuego y de un castigo en la tumba."
+    },
+    "repeat": 1,
+    "reference": "Muslim 2723; Hisn al-Muslim 77",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2723"
+      },
+      {
+        "book": "hisn",
+        "number": "77"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2723b",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
       "en": "",
       "fr": "",
       "it": "",
@@ -652,7 +1041,13 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6369",
-    "verify_url": "https://sunnah.com/hisn:137",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6369"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6369",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -678,7 +1073,17 @@
     },
     "repeat": 1,
     "reference": "As-Silsilah As-Sahihah 227",
-    "verify_url": "https://sunnah.com/hisn:113",
+    "source": [
+      {
+        "book": "hakim",
+        "number": "1/545"
+      },
+      {
+        "book": "hisn",
+        "number": "88"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn/89",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -704,7 +1109,13 @@
     },
     "repeat": 3,
     "reference": "Abu Dawud 5090",
-    "verify_url": "https://sunnah.com/hisn/83",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5090"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5090",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -729,7 +1140,13 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6324",
-    "verify_url": "https://sunnah.com/hisn/106",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6324"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6324",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -754,7 +1171,17 @@
     },
     "repeat": 1,
     "reference": "Al-Bukhari 247",
-    "verify_url": "https://sunnah.com/hisn/112",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "247"
+      },
+      {
+        "book": "muslim",
+        "number": "2710"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:247",
     "audio_url": "",
     "benefit": {
       "ar": "فَإِنْ مُتَّ مُتَّ عَلَى الْفِطْرَةِ",
@@ -780,12 +1207,50 @@
     },
     "repeat": 1,
     "reference": "Sahih Muslim 2712",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2712"
+      }
+    ],
     "verify_url": "https://sunnah.com/muslim:2712",
     "audio_url": "",
     "benefit": {
       "en": "",
       "fr": "",
       "ar": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "sleep-rabb-samawat",
+    "category": [
+      "sleep"
+    ],
+    "is_kids": false,
+    "arabic": "اللَّهُمَّ رَبَّ السَّمَوَاتِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ.",
+    "transliteration": "Allāhumma rabbas-samāwāti wa rabbal-arḍi wa rabbal-`arshil-`aẓīm, rabbanā wa rabba kulli shay’, fāliqal-ḥabbi wan-nawā, wa munzilat-tawrāti wal-injīli wal-furqān, a`ūdhu bika min sharri kulli shay’in anta ākhidhun bināṣiyatih. Allāhumma antal-awwalu falaysa qablaka shay’, wa antal-ākhiru falaysa ba`daka shay’, wa antaẓ-ẓāhiru falaysa fawqaka shay’, wa antal-bāṭinu falaysa dūnaka shay’, iqḍi `annad-dayna wa aghninā minal-faqr.",
+    "translation": {
+      "en": "O Allah, Lord of the heavens, Lord of the earth and Lord of the Mighty Throne, our Lord and Lord of all things, Splitter of the grain and the date-stone, Revealer of the Torah, the Gospel and the Criterion (the Qur’an): I seek refuge in You from the evil of everything whose forelock You hold. O Allah, You are the First, there is nothing before You; You are the Last, there is nothing after You; You are the Manifest, there is nothing above You; You are the Hidden, there is nothing beyond You. Settle our debt for us and free us from poverty.",
+      "fr": "Ô Allah, Seigneur des cieux, Seigneur de la terre et Seigneur du Trône immense, notre Seigneur et Seigneur de toute chose, Celui qui fend la graine et le noyau, Celui qui a révélé la Torah, l’Évangile et le Discernement (le Coran) : je cherche refuge auprès de Toi contre le mal de toute chose que Tu tiens par le toupet. Ô Allah, Tu es le Premier, rien n’est avant Toi ; Tu es le Dernier, rien n’est après Toi ; Tu es l’Apparent, rien n’est au-dessus de Toi ; Tu es le Caché, rien n’est au-delà de Toi. Acquitte pour nous la dette et préserve-nous de la pauvreté.",
+      "it": "O Allah, Signore dei cieli, Signore della terra e Signore del Trono Immenso, Signore nostro e Signore di ogni cosa, Colui che fende il seme e il nocciolo, Colui che ha rivelato la Torah, il Vangelo e il Discrimine (il Corano): mi rifugio in Te dal male di ogni cosa che Tu tieni per il ciuffo. O Allah, Tu sei il Primo, nulla è prima di Te; Tu sei l'Ultimo, nulla è dopo di Te; Tu sei il Manifesto, nulla è sopra di Te; Tu sei il Nascosto, nulla è al di là di Te. Estingui per noi il debito e liberaci dalla povertà.",
+      "es": "Oh Allah, Señor de los cielos, Señor de la tierra y Señor del Trono Inmenso, Señor nuestro y Señor de todas las cosas, Quien parte la semilla y el hueso del dátil, Quien reveló la Torá, el Evangelio y el Criterio (el Corán): me refugio en Ti del mal de todo aquello que Tú tienes asido por el copete. Oh Allah, Tú eres el Primero, no hay nada antes de Ti; Tú eres el Último, no hay nada después de Ti; Tú eres el Manifiesto, no hay nada por encima de Ti; Tú eres el Oculto, no hay nada más allá de Ti. Salda nuestras deudas y líbranos de la pobreza."
+    },
+    "repeat": 1,
+    "reference": "Muslim 2713",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2713"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2713a",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
       "it": "",
       "es": ""
     }
@@ -806,64 +1271,18 @@
     },
     "repeat": 1,
     "reference": "Sahih Muslim 2715",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2715"
+      }
+    ],
     "verify_url": "https://sunnah.com/muslim:2715",
     "audio_url": "",
     "benefit": {
       "en": "",
       "fr": "",
       "ar": "",
-      "it": "",
-      "es": ""
-    }
-  },
-  {
-    "id": "sleep-rec",
-    "category": [
-      "sleep"
-    ],
-    "is_kids": false,
-    "arabic": "يُسْتَحَبُّ قِرَاءَةُ سُورَةِ السَّجْدَةِ (32) وَسُورَةِ الْمُلْكِ (67).",
-    "transliteration": "",
-    "translation": {
-      "en": "Recommended: Recite Surah As-Sajdah (32) and Surah Al-Mulk (67).",
-      "fr": "Recommandé : Réciter la sourate As-Sajdah (32) et la sourate Al-Mulk (67).",
-      "it": "Raccomandato: Recitare la Sura As-Sajdah (32) e la Sura Al-Mulk (67).",
-      "es": "Recomendado: Recitar la Sura As-Sajdah (32) y la Sura Al-Mulk (67)."
-    },
-    "repeat": 1,
-    "reference": "At-Tirmidhi 3404",
-    "verify_url": "https://sunnah.com/tirmidhi:3404",
-    "audio_url": "",
-    "benefit": {
-      "ar": "",
-      "en": "",
-      "fr": "",
-      "it": "",
-      "es": ""
-    }
-  },
-  {
-    "id": "sleep-isra-zumar",
-    "category": [
-      "sleep"
-    ],
-    "is_kids": false,
-    "arabic": "كَانَ النَّبِيُّ ﷺ لَا يَنَامُ حَتَّى يَقْرَأَ سُورَةَ بَنِي إِسْرَائِيلَ وَسُورَةَ الزُّمَرِ.",
-    "transliteration": "",
-    "translation": {
-      "en": "The Prophet ﷺ would not sleep until he recited Surah Al-Isra and Surah Az-Zumar.",
-      "fr": "Le Prophète ﷺ ne dormait pas avant de réciter la sourate Al-Isrāʾ et la sourate Az-Zumar.",
-      "it": "Il Profeta ﷺ non dormiva finché non recitava la Sura Al-Isra e la Sura Az-Zumar.",
-      "es": "El Profeta ﷺ no dormía hasta recitar la Sura Al-Isra y la Sura Az-Zumar."
-    },
-    "repeat": 1,
-    "reference": "At-Tirmidhi 2920",
-    "verify_url": "https://sunnah.com/tirmidhi:2920",
-    "audio_url": "",
-    "benefit": {
-      "ar": "",
-      "en": "",
-      "fr": "",
       "it": "",
       "es": ""
     }
@@ -884,7 +1303,13 @@
     },
     "repeat": 3,
     "reference": "Muslim 2726",
-    "verify_url": "https://sunnah.com/hisn/95",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2726"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2726",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -899,7 +1324,7 @@
       "morning",
       "evening"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
     "transliteration": "Allāhumma ṣalli wa sallim `alā nabiyyinā Muḥammad.",
     "translation": {
@@ -910,6 +1335,12 @@
     },
     "repeat": 10,
     "reference": "Hisn al-Muslim (as cited there: At-Tabarani)",
+    "source": [
+      {
+        "book": "hisn",
+        "number": "98"
+      }
+    ],
     "verify_url": "https://sunnah.com/hisn/99",
     "audio_url": "",
     "benefit": {
@@ -925,7 +1356,7 @@
       "morning",
       "evening"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
     "transliteration": "Subḥānallāhi wa biḥamdih.",
     "translation": {
@@ -936,7 +1367,17 @@
     },
     "repeat": 100,
     "reference": "Hisn al-Muslim 91; Al-Bukhari (as cited there)",
-    "verify_url": "https://sunnah.com/hisn/92",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2692"
+      },
+      {
+        "book": "bukhari",
+        "number": "6405"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2692",
     "audio_url": "",
     "benefit": {
       "ar": "لَنْ يَأْتِيَ أَحَدٌ يَوْمَ الْقِيَامَةِ بِأَفْضَلَ مِمَّا جَاءَ بِهِ إِلَّا أَحَدٌ قَالَ مِثْلَ مَا قَالَ أَوْ زَادَ",
@@ -949,10 +1390,9 @@
   {
     "id": "count-istighfar",
     "category": [
-      "morning",
-      "evening"
+      "morning"
     ],
-    "is_kids": true,
+    "is_kids": false,
     "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
     "transliteration": "Astaghfirullāha wa atūbu ilayh.",
     "translation": {
@@ -963,7 +1403,17 @@
     },
     "repeat": 100,
     "reference": "Muslim (as cited in Hisn al-Muslim)",
-    "verify_url": "https://sunnah.com/hisn/97",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6307"
+      },
+      {
+        "book": "muslim",
+        "number": "2702"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6307",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -975,8 +1425,7 @@
   {
     "id": "count-la-ilaha",
     "category": [
-      "morning",
-      "evening"
+      "morning"
     ],
     "is_kids": false,
     "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
@@ -989,7 +1438,17 @@
     },
     "repeat": 100,
     "reference": "Hisn al-Muslim 93; Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/94",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6403"
+      },
+      {
+        "book": "muslim",
+        "number": "2691"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6403",
     "audio_url": "",
     "benefit": {
       "ar": "كَانَتْ لَهُ حِرْزًا مِنَ الشَّيْطَانِ حَتَّى يُمْسِي",
@@ -997,6 +1456,38 @@
       "fr": "Il sera protégé de Satan jusqu’au soir.",
       "it": "Sarà protetto da Satana fino alla sera.",
       "es": "Estará protegido de Satanás hasta la tarde."
+    }
+  },
+  {
+    "id": "tawheed-la-ilaha-evening",
+    "category": [
+      "evening"
+    ],
+    "is_kids": false,
+    "arabic": "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    "transliteration": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu ‘l-mulku wa lahu ‘l-ḥamd, wa huwa `alā kulli shay'in qadīr.",
+    "translation": {
+      "en": "There is no deity except Allah alone, without partner. His is the dominion and His is the praise, and He is capable of all things.",
+      "fr": "Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.",
+      "it": "Non c'è divinità all'infuori di Allah, Unico senza associati. Suo è il dominio e Sua è la lode, ed Egli è capace di tutto.",
+      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas."
+    },
+    "repeat": 1,
+    "reference": "Abu Dawud 5077",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5077"
+      }
+    ],
+    "verify_url": "https://sunnah.com/abudawud:5077",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
     }
   },
   {
@@ -1015,7 +1506,17 @@
     },
     "repeat": 33,
     "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/107",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6318"
+      },
+      {
+        "book": "muslim",
+        "number": "2727"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6318",
     "audio_url": "",
     "benefit": {
       "ar": "لَمَّا شَكَتْ فَاطِمَةُ رَضِيَ اللَّهُ عَنْهَا مَا تَلْقَى مِنَ التَّعَبِ، عَلَّمَهَا النَّبِيُّ ﷺ هَذَا الذِّكْرَ وَقَالَ: هُوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ.",
@@ -1041,7 +1542,17 @@
     },
     "repeat": 33,
     "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/107",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6318"
+      },
+      {
+        "book": "muslim",
+        "number": "2727"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6318",
     "audio_url": "",
     "benefit": {
       "ar": "لَمَّا شَكَتْ فَاطِمَةُ رَضِيَ اللَّهُ عَنْهَا مَا تَلْقَى مِنَ التَّعَبِ، عَلَّمَهَا النَّبِيُّ ﷺ هَذَا الذِّكْرَ وَقَالَ: هُوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ.",
@@ -1067,7 +1578,17 @@
     },
     "repeat": 34,
     "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/hisn/107",
+    "source": [
+      {
+        "book": "bukhari",
+        "number": "6318"
+      },
+      {
+        "book": "muslim",
+        "number": "2727"
+      }
+    ],
+    "verify_url": "https://sunnah.com/bukhari:6318",
     "audio_url": "",
     "benefit": {
       "ar": "لَمَّا شَكَتْ فَاطِمَةُ رَضِيَ اللَّهُ عَنْهَا مَا تَلْقَى مِنَ التَّعَبِ، عَلَّمَهَا النَّبِيُّ ﷺ هَذَا الذِّكْرَ وَقَالَ: هُوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ.",
@@ -1078,22 +1599,95 @@
     }
   },
   {
+    "id": "sleep-rec",
+    "category": [
+      "sleep"
+    ],
+    "is_kids": false,
+    "type": "guidance",
+    "arabic": "كَانَ النَّبِيُّ ﷺ لَا يَنَامُ حَتَّى يَقْرَأَ بِتَنْزِيلَ السَّجْدَةِ وَبِتَبَارَكَ.",
+    "transliteration": "",
+    "translation": {
+      "en": "The Prophet ﷺ would not sleep until he had recited Surah As-Sajdah (32) and Surah Tabarak, Al-Mulk (67).",
+      "fr": "Le Prophète ﷺ ne dormait pas avant d’avoir récité la sourate As-Sajdah (32) et la sourate Tabarak, Al-Mulk (67).",
+      "it": "Il Profeta ﷺ non dormiva prima di aver recitato la Sura As-Sajdah (32) e la Sura Tabarak, Al-Mulk (67).",
+      "es": "El Profeta ﷺ no dormía hasta haber recitado la Sura As-Sajdah (32) y la Sura Tabarak, Al-Mulk (67)."
+    },
+    "repeat": 1,
+    "reference": "At-Tirmidhi 3404",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "3404"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:3404",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
+    "id": "sleep-isra-zumar",
+    "category": [
+      "sleep"
+    ],
+    "is_kids": false,
+    "type": "guidance",
+    "arabic": "كَانَ النَّبِيُّ ﷺ لَا يَنَامُ حَتَّى يَقْرَأَ سُورَةَ بَنِي إِسْرَائِيلَ وَسُورَةَ الزُّمَرِ.",
+    "transliteration": "",
+    "translation": {
+      "en": "The Prophet ﷺ would not sleep until he recited Surah Al-Isra and Surah Az-Zumar.",
+      "fr": "Le Prophète ﷺ ne dormait pas avant de réciter la sourate Al-Isrāʾ et la sourate Az-Zumar.",
+      "it": "Il Profeta ﷺ non dormiva finché non recitava la Sura Al-Isra e la Sura Az-Zumar.",
+      "es": "El Profeta ﷺ no dormía hasta recitar la Sura Al-Isra y la Sura Az-Zumar."
+    },
+    "repeat": 1,
+    "reference": "At-Tirmidhi 2920",
+    "source": [
+      {
+        "book": "tirmidhi",
+        "number": "2920"
+      }
+    ],
+    "verify_url": "https://sunnah.com/tirmidhi:2920",
+    "audio_url": "",
+    "benefit": {
+      "ar": "",
+      "en": "",
+      "fr": "",
+      "it": "",
+      "es": ""
+    }
+  },
+  {
     "id": "sleep-bad-dream",
     "category": [
       "sleep"
     ],
     "is_kids": false,
-    "arabic": "إِذَا رَأَى أَحَدُكُمْ مَا يَكْرَهُ فَلْيَتْفُلْ عَنْ يَسَارِهِ ثَلَاثًا، وَلْيَتَعَوَّذْ بِاللَّهِ مِنَ الشَّيْطَانِ، وَلَا يُحَدِّثْ بِهَا أَحَدًا.",
+    "type": "guidance",
+    "arabic": "إِذَا رَأَى أَحَدُكُمُ الرُّؤْيَا يَكْرَهُهَا فَلْيَبْصُقْ عَنْ يَسَارِهِ ثَلَاثًا، وَلْيَسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ ثَلَاثًا، وَلْيَتَحَوَّلْ عَنْ جَنْبِهِ الَّذِي كَانَ عَلَيْهِ.",
     "transliteration": "",
     "translation": {
-      "en": "If one of you sees a dream he dislikes, let him spit lightly to his left three times, seek refuge in Allah from Satan, and not tell it to anyone.",
-      "fr": "Si l’un de vous voit un rêve qu’il déteste, qu’il crache légèrement à sa gauche trois fois, qu’il cherche refuge auprès d’Allah contre Satan et qu’il n’en parle à personne.",
-      "it": "Se uno di voi fa un brutto sogno, sputi leggermente alla sua sinistra tre volte, cerchi rifugio in Allah da Satana e non lo racconti a nessuno.",
-      "es": "Si uno de vosotros tiene un sueño que le desagrada, que escupa ligeramente a su izquierda tres veces, busque refugio en Allah de Satanás y no se lo cuente a nadie."
+      "en": "If one of you sees a dream he dislikes, let him spit lightly to his left three times, seek refuge in Allah from Satan three times, and turn over from the side he was lying on.",
+      "fr": "Si l’un de vous voit un rêve qu’il déteste, qu’il crache légèrement à sa gauche trois fois, qu’il cherche refuge auprès d’Allah contre Satan trois fois, et qu’il se retourne du côté sur lequel il était couché.",
+      "it": "Se uno di voi fa un sogno che detesta, sputi leggermente alla sua sinistra tre volte, cerchi rifugio in Allah da Satana tre volte e si giri dal lato su cui era disteso.",
+      "es": "Si uno de vosotros tiene un sueño que le desagrada, que escupa ligeramente a su izquierda tres veces, busque refugio en Allah de Satanás tres veces y se gire del lado sobre el que estaba acostado."
     },
     "repeat": 1,
-    "reference": "Al-Bukhari; Muslim",
-    "verify_url": "https://sunnah.com/bukhari:6985",
+    "reference": "Muslim 2262",
+    "source": [
+      {
+        "book": "muslim",
+        "number": "2262"
+      }
+    ],
+    "verify_url": "https://sunnah.com/muslim:2262",
     "audio_url": "",
     "benefit": {
       "ar": "",
