@@ -178,6 +178,10 @@ export function createReminders(getDeps) {
                         title: dir(t(r.titleKey, r.title)),
                         body: dir(t(r.bodyKey, r.body)),
                         schedule: {at, allowWhileIdle: true},
+                        // Not exact: an exact alarm makes Android open its "Alarms &
+                        // reminders" settings screen on every booking when the phone does
+                        // not allow them. A reminder may come a few minutes late instead.
+                        isExactNotification: false,
                         extra: {category: r.category},
                     });
                 }

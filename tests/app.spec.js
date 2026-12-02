@@ -1435,4 +1435,20 @@ test.describe('Wird App E2E Tests', () => {
         await page.locator('#addTasbeehWidgetBtn').click();
         await expect(page.locator('#toast-container .toast.info')).toContainText('Long-press your home screen');
     });
+
+    // ==========================================
+    // REMINDERS NEVER ASK FOR EXACT ALARMS (73)
+    // ==========================================
+    // An "exact" reminder makes Android open its "Alarms & reminders" settings screen
+    // on phones that do not allow exact alarms, again on every return to the app.
+    test('73. Reminders are booked as normal alarms, never exact ones', async ({page}) => {
+        await mockNotifications(page);
+        await page.evaluate(() => sessionStorage.setItem('_cap_wird_reminders_enabled', 'true'));
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(59);
+
+        const exact = await page.evaluate(() => window.__scheduled.map((n) => n.isExactNotification));
+        expect(exact.every((v) => v === false)).toBe(true);
+    });
 });
