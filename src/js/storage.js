@@ -15,13 +15,12 @@ export function createStorage(getDeps) {
             return `${category}_${cardId}`;
         },
 
-        // When browsing Favorites, progress is stored under the item's real category (not "favorites")
+        // The category a count is saved under: the one on screen. Favorites is its own
+        // list: its counts never touch Morning/Evening/Waking/Sleep or the streak.
+        // (Older versions saved a count in Favorites under the dhikr's first category.)
         getProgressCategoryForItem(item) {
-            const { App, MAIN_CATEGORIES } = getDeps();
-            if (App.currentCategory !== "favorites") return App.currentCategory;
-            const cats = Array.isArray(item.category) ? item.category : [item.category];
-            const preferred = cats.find((c) => MAIN_CATEGORIES.includes(c));
-            return preferred || cats[0] || "morning";
+            const { App } = getDeps();
+            return App.currentCategory;
         },
 
         getTodayKey() {
@@ -85,25 +84,8 @@ export function createStorage(getDeps) {
         },
 
         async resetCardProgress(cardId) {
-            const { App, UI, syncNavEffects } = getDeps();
+            const { App, UI } = getDeps();
             const state = this.getSavedState();
-
-            // In Favorites view, a card can belong to multiple categories.
-            // Remove progress across ALL categories for that item.
-            if (App.currentCategory === "favorites") {
-                const suffix = `_${cardId}`;
-                state.completedIds = state.completedIds.filter((id) => !id.endsWith(suffix));
-                Object.keys(state.cardCounts).forEach((k) => {
-                    if (k.endsWith(suffix)) delete state.cardCounts[k];
-                });
-
-                // Also clear any "done" flags for main categories (recomputed dynamically)
-                await this.saveState(state);
-                UI.updateCategoryUI();
-                UI.render();
-                syncNavEffects();
-                return;
-            }
 
             const key = this.getStorageKey(cardId);
             state.completedIds = state.completedIds.filter((id) => id !== key);
@@ -125,38 +107,13 @@ export function createStorage(getDeps) {
 
             const state = this.getSavedState();
 
-            if (App.currentCategory === "favorites") {
-                // Reset progress for ALL favorite items across any category keys
-                const favIds = new Set(App.favorites || []);
-                state.completedIds = state.completedIds.filter((k) => {
-                    for (const id of favIds) {
-                        if (k.endsWith(`_${id}`)) return false;
-                    }
-                    return true;
+            // The cards of this view (in Favorites: the favorites, saved under Favorites)
+            const targetCards = App.currentCategory === "favorites"
+                ? App.adhkarData.filter((item) => (App.favorites || []).includes(item.id))
+                : App.adhkarData.filter((item) => {
+                    const cats = Array.isArray(item.category) ? item.category : [item.category];
+                    return cats.includes(App.currentCategory);
                 });
-                Object.keys(state.cardCounts).forEach((k) => {
-                    for (const id of favIds) {
-                        if (k.endsWith(`_${id}`)) {
-                            delete state.cardCounts[k];
-                            break;
-                        }
-                    }
-                });
-
-                await this.saveState(state);
-                UI.updateCategoryUI();
-                UI.render();
-                syncNavEffects();
-                UI.toast(App.uiStrings[App.currentLang]?.toast_reset_done || "Progress reset.", "success");
-                UI.vibrate(40);
-                return;
-            }
-
-            // Normal category reset
-            const targetCards = App.adhkarData.filter((item) => {
-                const cats = Array.isArray(item.category) ? item.category : [item.category];
-                return cats.includes(App.currentCategory);
-            });
 
             targetCards.forEach((item) => {
                 const key = this.getStorageKey(item.id);

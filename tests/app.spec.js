@@ -1661,4 +1661,47 @@ test.describe('Wird App E2E Tests', () => {
         await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
         await expect(page.locator('.adhkar-card .counter').first()).toHaveText('1');
     });
+
+    // ==========================================
+    // FAVORITES IS ITS OWN LIST (86–87)
+    // ==========================================
+    // Today: every Morning dhikr done except dua-1 (Morning only, said once), a favorite.
+    const morningAlmostDone = async (page, extraDone = []) => {
+        await page.evaluate(async (extraDone) => {
+            const data = await (await fetch('data.json')).json();
+            const done = data.filter((x) => x.category.includes('morning') && x.id !== 'dua-1').map((x) => `morning_${x.id}`);
+            sessionStorage.setItem('_cap_wird_data_2026-2-24', JSON.stringify({completedIds: [...done, ...extraDone], categoriesDone: {}, cardCounts: {}}));
+            sessionStorage.setItem('_cap_wird_favorites', JSON.stringify(['dua-1']));
+        }, extraDone);
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+    };
+    const savedToday = (page) => page.evaluate(() => JSON.parse(sessionStorage.getItem('_cap_wird_data_2026-2-24')));
+
+    test('86. A count in Favorites stays in Favorites: no Morning progress, no streak', async ({page}) => {
+        await morningAlmostDone(page);
+        await page.locator('#btn-favorites').click();
+        await expect(page.locator('.adhkar-card')).toHaveCount(1);
+        await page.locator('.adhkar-card .counter-display').click();
+        await expect(page.locator('.adhkar-card .counter')).toHaveText('1');
+
+        await expect.poll(async () => (await savedToday(page)).completedIds).toContain('favorites_dua-1');
+        const state = await savedToday(page);
+        expect(state.completedIds).not.toContain('morning_dua-1');
+        expect(state.categoriesDone.morning).toBeUndefined();
+        expect(await page.evaluate(() => sessionStorage.getItem('_cap_wird_streak'))).toBeNull();
+
+        await page.locator('#btn-morning').click();
+        await expect(page.locator('#btn-morning')).not.toContainText('✓');
+        const dua1 = page.locator('.adhkar-card', {has: page.locator('[data-id="dua-1"]')});
+        await expect(dua1.locator('.counter')).toHaveText('0');
+    });
+
+    test('87. Progress saved from Favorites by an older version still shows in its category', async ({page}) => {
+        await morningAlmostDone(page, ['morning_dua-1']); // how older versions saved a Favorites count
+        await page.locator('#btn-morning').click();
+        const dua1 = page.locator('.adhkar-card', {has: page.locator('[data-id="dua-1"]')});
+        await expect(dua1.locator('.counter')).toHaveText('1');
+        await expect(page.locator('#btn-morning')).toContainText('✓');
+    });
 });

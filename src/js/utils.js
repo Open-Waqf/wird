@@ -48,23 +48,13 @@ export function isItemDoneInCategory(state, category, itemId) {
     return state.completedIds.includes(key);
 }
 
-export function isItemDoneAnywhere(state, item) {
-    const cats = Array.isArray(item.category) ? item.category : [item.category];
-    for (const c of cats) {
-        if (MAIN_CATEGORIES.includes(c) && isItemDoneInCategory(state, c, item.id)) return true;
-    }
-    // fallback: any key ending with _id (covers legacy/favorites mistakes)
-    const suffix = `_${item.id}`;
-    return state.completedIds.some((k) => k.endsWith(suffix));
-}
-
 export function isCategoryCompleteDynamic(state, category) {
     if (category === "favorites") {
         const favs = (App.favorites || [])
             .map((id) => App.adhkarData.find((x) => x.id === id))
             .filter(Boolean);
         if (favs.length === 0) return false;
-        return favs.every((it) => isItemDoneAnywhere(state, it));
+        return favs.every((it) => isItemDoneInCategory(state, "favorites", it.id));
     }
 
     const target = App.adhkarData.filter((item) => {
