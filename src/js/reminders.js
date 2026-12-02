@@ -62,11 +62,9 @@ export function createReminders(getDeps) {
             // 4. Keep the next DAYS_AHEAD days booked: on every open, and when the app comes
             // back from the background (it can stay in memory for days). Not awaited: never
             // slows startup.
-            if (LN && isEnabled) this.scheduleAll().catch((e) => console.warn("Reminder refresh failed", e));
+            if (LN && isEnabled) this.refresh().catch((e) => console.warn("Reminder refresh failed", e));
             window.Capacitor?.Plugins?.App?.addListener?.("resume", () => {
-                if (Prefs.get("wird_reminders_enabled") === "true") {
-                    this.scheduleAll().catch((e) => console.warn("Reminder refresh failed", e));
-                }
+                this.refresh().catch((e) => console.warn("Reminder refresh failed", e));
             });
 
             // 5. Handle Deep Linking (App opens via Notification Tap)
@@ -90,6 +88,31 @@ export function createReminders(getDeps) {
                     console.error("LocalNotifications listener error", e);
                 }
             }
+        },
+
+        // Re-books the coming days if reminders are on. If notifications are blocked (a
+        // phone restored from a backup, or blocked in Android settings), nothing could
+        // fire: show the switch off instead of a reminder that never comes. Turning it on
+        // again asks for the permission. Never asks at startup.
+        async refresh() {
+            const { Prefs } = getDeps();
+            const LN = window.Capacitor?.Plugins?.LocalNotifications;
+            if (!LN || Prefs.get("wird_reminders_enabled") !== "true") return;
+
+            let granted = true;
+            try {
+                granted = (await LN.checkPermissions()).display === "granted";
+            } catch {
+                granted = true; // cannot tell: keep the user's choice
+            }
+            if (!granted) {
+                await Prefs.set("wird_reminders_enabled", "false");
+                if (this.toggleEl) this.toggleEl.checked = false;
+                this.updateUI();
+                await this.cancelAll();
+                return;
+            }
+            await this.scheduleAll();
         },
 
         updateUI() {

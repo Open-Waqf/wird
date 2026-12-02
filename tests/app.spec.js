@@ -1509,4 +1509,42 @@ test.describe('Wird App E2E Tests', () => {
         await openOnDay(page, '2026-03-21');
         await expect(page.locator('body')).toHaveClass(/fest-eid-fitr/);
     });
+
+    // ==========================================
+    // REMINDERS SWITCH FOLLOWS THE NOTIFICATION PERMISSION (78–79)
+    // ==========================================
+    // Reminders saved as on, and the app's notification permission is `display`.
+    const remindersOnWithPermission = async (page, display) => {
+        await mockNotifications(page);
+        await page.addInitScript((display) => {
+            window.__permissionAsked = 0;
+            window.Capacitor.Plugins.LocalNotifications.checkPermissions = async () => ({display});
+            window.Capacitor.Plugins.LocalNotifications.requestPermissions = async () => {
+                window.__permissionAsked += 1;
+                return {display};
+            };
+        }, display);
+        await page.evaluate(() => sessionStorage.setItem('_cap_wird_reminders_enabled', 'true'));
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+    };
+
+    test('78. Blocked notifications: the switch shows off, nothing is booked, nothing is asked', async ({page}) => {
+        await remindersOnWithPermission(page, 'denied');
+        await expect(page.locator('#remindersToggle')).not.toBeChecked();
+        await expect.poll(() => page.evaluate(() => sessionStorage.getItem('_cap_wird_reminders_enabled'))).toBe('false');
+        expect(await page.evaluate(() => window.__scheduled.length)).toBe(0);
+        expect(await page.evaluate(() => window.__permissionAsked)).toBe(0);
+
+        // Blocked while the app was in the background: same result on return.
+        await page.evaluate(() => window.__resume());
+        expect(await page.evaluate(() => window.__scheduled.length)).toBe(0);
+    });
+
+    test('79. Allowed notifications: the switch stays on and reminders are booked', async ({page}) => {
+        await remindersOnWithPermission(page, 'granted');
+        await expect(page.locator('#remindersToggle')).toBeChecked();
+        await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(59);
+        expect(await page.evaluate(() => sessionStorage.getItem('_cap_wird_reminders_enabled'))).toBe('true');
+    });
 });
