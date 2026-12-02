@@ -591,6 +591,21 @@ export function createUI(getDeps) {
             return `${projectUrl()}/?verify=${encodeURIComponent(item.id)}`;
         },
 
+        // In the Android app: the phone's own share sheet (WhatsApp, Telegram...). The app's
+        // WebView has no navigator.share, so without this it fell back to our small menu.
+        // Returns true when the native sheet handled it (a cancel counts as handled).
+        async shareNative({title, text, url}) {
+            const cap = window.Capacitor;
+            const Share = cap?.Plugins?.Share;
+            if (!cap?.isNativePlatform?.() || typeof Share?.share !== "function") return false;
+            try {
+                await Share.share({title, text, url, dialogTitle: title});
+            } catch {
+                // dismissed by the user: nothing to do
+            }
+            return true;
+        },
+
         buildShareText(item) {
             const { App } = getDeps();
             const parts = [];
@@ -1106,6 +1121,10 @@ export function createUI(getDeps) {
                     e.stopPropagation();
                     const shareText = this.buildShareText(item);
                     const shareUrl = this.buildShareUrl(item);
+                    const shareTitle = App.uiStrings?.[App.currentLang]?.seo_title || "Wird";
+
+                    // The text already ends with the link: no separate url, or it shows twice
+                    if (await this.shareNative({title: shareTitle, text: shareText})) return;
 
                     if (navigator.share) {
                         try {

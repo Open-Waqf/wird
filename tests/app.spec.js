@@ -1878,4 +1878,34 @@ test.describe('Wird App E2E Tests', () => {
             }, {message: lang}).toBe(true);
         }
     });
+
+    // ==========================================
+    // NATIVE SHARE SHEET (99–100)
+    // ==========================================
+    const asAndroidAppWithShare = async (page) => {
+        await page.addInitScript(() => {
+            window.Capacitor.isNativePlatform = () => true;
+            window.__shared = [];
+            window.Capacitor.Plugins.Share = {share: async (opts) => { window.__shared.push(opts); }};
+        });
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+    };
+
+    test('99. In the Android app, sharing a dhikr opens the phone\'s share sheet, not our menu', async ({page}) => {
+        await asAndroidAppWithShare(page);
+        await page.locator('.adhkar-card .btn-share').first().click();
+        await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+        const shared = (await page.evaluate(() => window.__shared))[0];
+        expect(shared.text).toContain('?adhkar=');
+        expect(shared.url).toBeUndefined(); // the link is in the text once, not twice
+        await expect(page.locator('.share-menu')).toHaveCount(0);
+    });
+
+    test('100. In the Android app, "Share app" opens the phone\'s share sheet', async ({page}) => {
+        await asAndroidAppWithShare(page);
+        await page.evaluate(() => document.getElementById('shareAppBtn').click());
+        await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+        expect((await page.evaluate(() => window.__shared))[0].url).toMatch(/^https?:\/\//);
+    });
 });

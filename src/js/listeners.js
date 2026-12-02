@@ -273,6 +273,8 @@ export function wireGlobalListeners(getDeps) {
             const lang = App.currentLang || "en";
             const url = lang === "en" ? `${projectUrl()}/` : `${projectUrl()}/?lang=${encodeURIComponent(lang)}`;
 
+            if (await UI.shareNative({title, text, url})) return; // Android app: the phone's share sheet
+
             if (navigator.share) {
                 try {
                     await navigator.share({title, text, url});
