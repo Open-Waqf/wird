@@ -231,7 +231,7 @@ export function createStorage(getDeps) {
             const state = this.getSavedState();
 
             // Check if ALL main categories are done
-            const mainCategories = ["morning", "evening", "waking", "sleep"];
+            const mainCategories = ["waking", "morning", "evening", "sleep"];
             const allDone = mainCategories.every(cat => state.categoriesDone[cat]);
 
             if (allDone) {

@@ -1,6 +1,6 @@
 import { App } from './app.js';
 
-export const MAIN_CATEGORIES = ["morning", "evening", "waking", "sleep"];
+export const MAIN_CATEGORIES = ["waking", "morning", "evening", "sleep"];
 
 export const el  = (id) => document.getElementById(id);
 export const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));

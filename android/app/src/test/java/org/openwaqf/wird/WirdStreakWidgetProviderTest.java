@@ -86,6 +86,19 @@ public class WirdStreakWidgetProviderTest {
         assertEquals(3, WirdStreakWidgetProvider.categoryIndexAt(at(2026, 10, 26, 23, 30))); // sleep
     }
 
+    // --- Arrows: same order as the app bar (waking, morning, evening, sleep); saved indexes keep their meaning ---
+
+    @Test
+    public void arrowsFollowTheAppOrder() {
+        // saved index: 0 morning, 1 evening, 2 waking, 3 sleep
+        assertEquals(1, WirdStreakWidgetProvider.stepCategory(0, 1));  // morning -> evening
+        assertEquals(3, WirdStreakWidgetProvider.stepCategory(1, 1));  // evening -> sleep
+        assertEquals(2, WirdStreakWidgetProvider.stepCategory(3, 1));  // sleep -> waking
+        assertEquals(0, WirdStreakWidgetProvider.stepCategory(2, 1));  // waking -> morning
+        assertEquals(2, WirdStreakWidgetProvider.stepCategory(0, -1)); // morning -> waking
+        assertEquals(3, WirdStreakWidgetProvider.stepCategory(2, -1)); // waking -> sleep
+    }
+
     @Test
     public void lateEveningRefreshesAtTheThreeAmDayChange() {
         assertEquals(at(2026, 10, 27, 3, 0).getTimeInMillis() + 5000,

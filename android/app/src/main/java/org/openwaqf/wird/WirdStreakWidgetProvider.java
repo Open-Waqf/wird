@@ -25,7 +25,10 @@ public class WirdStreakWidgetProvider extends AppWidgetProvider {
     private static final String ACTION_REFRESH = "org.openwaqf.wird.widget.REFRESH";
     private static final String EXTRA_WIDGET_ID = "appWidgetId";
 
+    // Saved per widget as an index into this list. Keep this order so saved choices still mean the same.
     private static final String[] CATEGORIES = {"morning", "evening", "waking", "sleep"};
+    // The order the arrows go through, the same as the app's category bar.
+    private static final String[] DISPLAY_ORDER = {"waking", "morning", "evening", "sleep"};
     private static final String PREFS_WIDGET = "wird_widget_prefs";
     private static final String PREFS_CAPACITOR = "CapacitorStorage";
 
@@ -81,7 +84,7 @@ public class WirdStreakWidgetProvider extends AppWidgetProvider {
         SharedPreferences widgetPrefs = context.getSharedPreferences(PREFS_WIDGET, Context.MODE_PRIVATE);
         int currentIndex = widgetPrefs.getInt(indexKey(appWidgetId), autoCategoryIndexByTime());
         int delta = ACTION_NEXT.equals(action) ? 1 : -1;
-        int nextIndex = Math.floorMod(currentIndex + delta, CATEGORIES.length);
+        int nextIndex = stepCategory(currentIndex, delta);
         widgetPrefs.edit().putInt(indexKey(appWidgetId), nextIndex).apply();
 
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
@@ -240,6 +243,14 @@ public class WirdStreakWidgetProvider extends AppWidgetProvider {
         SimpleDateFormat format = new SimpleDateFormat("EEE MMM dd yyyy", Locale.US);
         format.setTimeZone(c.getTimeZone());
         return format.format(c.getTime());
+    }
+
+    /** Saved index after one arrow tap (delta +1 or -1), following DISPLAY_ORDER. */
+    static int stepCategory(int savedIndex, int delta) {
+        if (savedIndex < 0 || savedIndex >= CATEGORIES.length) savedIndex = 0;
+        int pos = java.util.Arrays.asList(DISPLAY_ORDER).indexOf(CATEGORIES[savedIndex]);
+        String next = DISPLAY_ORDER[Math.floorMod(pos + delta, DISPLAY_ORDER.length)];
+        return java.util.Arrays.asList(CATEGORIES).indexOf(next);
     }
 
     private static int autoCategoryIndexByTime() {

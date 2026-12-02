@@ -86,7 +86,7 @@ export function wireGlobalListeners(getDeps) {
 
     // --- CATEGORY BUTTONS ---
     let pendingCategory = null;
-    ["favorites", "morning", "evening", "waking", "sleep"].forEach((cat) => {
+    ["favorites", "waking", "morning", "evening", "sleep"].forEach((cat) => {
         const btn = el(`btn-${cat}`);
         if (btn) {
             btn.onclick = () => {

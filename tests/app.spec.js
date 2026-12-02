@@ -1985,4 +1985,14 @@ test.describe('Wird App E2E Tests', () => {
         const after = await page.evaluate(() => JSON.parse(sessionStorage.getItem('_cap_wird_data_2026-2-24')));
         expect(after.cardCounts['evening_protect-evening']).toBeUndefined();
     });
+
+    // ==========================================
+    // CATEGORY ORDER (105)
+    // ==========================================
+    test('105. Categories follow the day: Waking, Morning, Evening, Sleep', async ({page}) => {
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        const ids = await page.locator('#category-nav-container > button').evaluateAll((els) => els.map((e) => e.id));
+        expect(ids).toEqual(['btn-favorites', 'btn-waking', 'btn-morning', 'btn-evening', 'btn-sleep']);
+    });
 });
