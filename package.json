@@ -48,5 +48,11 @@
   "bugs": {
     "url": "https://github.com/open-waqf/wird/issues"
   },
-  "homepage": "https://github.com/open-waqf/wird#readme"
+  "homepage": "https://github.com/open-waqf/wird#readme",
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "^8.1.1",
+      "rimraf": "^6.1.4"
+    }
+  }
 }
