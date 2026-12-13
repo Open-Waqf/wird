@@ -178,26 +178,20 @@ test.describe('Wird App E2E Tests', () => {
         await expect(favCards.first()).toBeVisible();
     });
 
-    test('5. Search filters cards correctly', async ({page}) => {
+    test('5. Search shows the matching cards, and none when nothing matches', async ({page}) => {
         await page.locator('#searchToggleBtn').click();
         const searchInput = page.locator('#searchInput');
         await expect(searchInput).toBeVisible();
         await searchInput.fill('Allah');
         await page.waitForTimeout(300);
-        const cards = page.locator('.adhkar-card');
-        await expect(cards.first()).toBeVisible();
+        await expect(page.locator('.adhkar-card').first()).toBeVisible();
+        await searchInput.fill('xyzzy_no_such_adhkar_99999');
+        await page.waitForTimeout(300);
+        expect(await page.locator('.adhkar-card').count()).toBe(0);
     });
 
-    // Dark mode toggle click is covered by test 16 (which uses a clean page state).
-    // Here we verify dark mode is applied on load from preferences (reliable, no click race)
-    // and that the settings modal opens/closes correctly.
-    test('6. Dark Mode applies from preferences and Settings modal opens/closes', async ({page}) => {
-        // Pre-seed dark mode preference, then reload to verify it's applied
-        await page.evaluate(() => sessionStorage.setItem('_cap_darkMode', 'true'));
-        await page.reload();
-        await page.waitForSelector('.adhkar-card');
-        await expect(page.locator('body')).toHaveClass(/dark/);
-
+    // Themes are covered by tests 111-114.
+    test('6. Settings opens and closes', async ({page}) => {
         // Settings modal opens via button click
         await page.evaluate(() => document.getElementById('settingsBtn').click());
         await page.waitForSelector('#settingsModal:not(.hidden)', {timeout: 5000});
@@ -296,14 +290,6 @@ test.describe('Wird App E2E Tests', () => {
         await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     });
 
-    test('13. Switching to Evening category loads evening cards', async ({page}) => {
-        // Use evaluate to bypass Mobile Chrome nav click issues (same fix as tests 6/8)
-        await page.evaluate(() => document.getElementById('btn-evening').click());
-        await page.waitForTimeout(300);
-        await expect(page.locator('#stickyCategoryTitle')).toHaveText('Evening');
-        await expect(page.locator('.adhkar-card').first()).toBeVisible();
-    });
-
     test('14. Kids Mode toggle reduces visible card count', async ({page}) => {
         const countBefore = await page.locator('.adhkar-card').count();
         await page.locator('#kidsToggle').click({force: true});
@@ -328,17 +314,6 @@ test.describe('Wird App E2E Tests', () => {
         // Close focus mode
         await page.evaluate(() => document.getElementById('closeFocusBtn').click());
         await expect(focusModal).toHaveClass(/hidden/);
-    });
-
-    test('16. Dark mode setting persists after page reload', async ({page}) => {
-        await page.evaluate(() => document.getElementById('themeToggle').click());
-        await page.waitForTimeout(150);
-        await expect(page.locator('body')).toHaveClass(/dark/);
-
-        await page.reload();
-        await page.waitForSelector('.adhkar-card');
-
-        await expect(page.locator('body')).toHaveClass(/dark/);
     });
 
     test('17. Storage key uses 3 AM rollover: before 3 AM counts as previous day', async ({page}) => {
@@ -424,16 +399,6 @@ test.describe('Wird App E2E Tests', () => {
 
         // Card progress should be cleared
         await expect(page.locator('.adhkar-card').first().locator('.counter')).toHaveText('0');
-    });
-
-    test('22. Search with no matching results shows zero cards', async ({page}) => {
-        await page.locator('#searchToggleBtn').click();
-        const searchInput = page.locator('#searchInput');
-        await expect(searchInput).toBeVisible();
-        await searchInput.fill('xyzzy_no_such_adhkar_99999');
-        await page.waitForTimeout(300);
-        const count = await page.locator('.adhkar-card').count();
-        expect(count).toBe(0);
     });
 
     // ==========================================
@@ -1169,7 +1134,7 @@ test.describe('Wird App E2E Tests', () => {
     // ==========================================
     // COUNTER FROM SAVED DATA (54–55): the number on screen is display only
     // ==========================================
-    test('54. Counting uses saved progress even when the number on screen is wrong', async ({page}) => {
+    test('54. Counting and Focus mode use saved progress even when the number on screen is wrong', async ({page}) => {
         const card = page.locator('.adhkar-card', {has: page.locator('.btn-focus')}).first();
         const counter = card.locator('.counter');
         // Screen text that is not a number, then one that wrongly looks "complete"
@@ -1181,23 +1146,19 @@ test.describe('Wird App E2E Tests', () => {
         await counter.evaluate((el, t) => (el.innerText = t), target);
         await card.click({position: {x: 30, y: 30}});
         await expect(counter).toHaveText('2');
-    });
 
-    test('55. Focus mode opens from saved progress even when the number on screen is wrong', async ({page}) => {
-        const card = page.locator('.adhkar-card', {has: page.locator('.btn-focus')}).first();
-        await card.click({position: {x: 30, y: 30}});
-        await card.locator('.counter').evaluate((el) => (el.innerText = 'abc'));
-
+        // Focus mode also opens from the saved count, and corrects the card
+        await counter.evaluate((el) => (el.innerText = 'abc'));
         await card.locator('.btn-focus').click({force: true});
         await expect(page.locator('#focusModal')).not.toHaveClass(/hidden/);
-        await expect(page.locator('#focusCounter')).toHaveText('1');
-        await expect(card.locator('.counter')).toHaveText('1'); // card display corrected too
+        await expect(page.locator('#focusCounter')).toHaveText('2');
+        await expect(counter).toHaveText('2');
     });
 
     // ==========================================
     // KEYBOARD / SCREEN-READER COUNTER (56–58)
     // ==========================================
-    test('56. The counter can be used with the keyboard and has a spoken label', async ({page}) => {
+    test('56. The counter can be used with the keyboard and has a spoken label, translated', async ({page}) => {
         const card = page.locator('.adhkar-card', {has: page.locator('.btn-focus')}).first();
         const btn = card.locator('button.counter-display');
         const total = await card.evaluate((c) => c.querySelector('.counter').nextElementSibling.innerText.replace(/[^0-9]/g, ''));
@@ -1208,6 +1169,9 @@ test.describe('Wird App E2E Tests', () => {
         await page.keyboard.press('Space');
         await expect(card.locator('.counter')).toHaveText('2');
         await expect(btn).toHaveAttribute('aria-label', `Count, 2 of ${total}`);
+
+        await page.selectOption('#langSelect', 'ar');
+        await expect(page.locator('.adhkar-card button.counter-display').first()).toHaveAttribute('aria-label', /^عدّ، \d+ من \d+$/);
     });
 
     test('57. Tapping the counter counts once, like a tap elsewhere; reset updates the label', async ({page}) => {
@@ -1221,12 +1185,6 @@ test.describe('Wird App E2E Tests', () => {
         await card.locator('.reset-btn').click();
         await expect(card.locator('.counter')).toHaveText('0');
         await expect(btn).toHaveAttribute('aria-label', /^Count, 0 of /);
-    });
-
-    test('58. The counter label is translated (Arabic)', async ({page}) => {
-        await page.selectOption('#langSelect', 'ar');
-        const btn = page.locator('.adhkar-card button.counter-display').first();
-        await expect(btn).toHaveAttribute('aria-label', /^عدّ، 0 من \d+$/);
     });
 
     // ==========================================
@@ -1465,24 +1423,20 @@ test.describe('Wird App E2E Tests', () => {
     // A first run (no saved language) on a phone with these languages, in this order.
     const firstRunWithPhoneLanguages = async (page, languages) => {
         await page.addInitScript((languages) => {
-            Object.defineProperty(navigator, 'languages', {get: () => languages});
-            Object.defineProperty(navigator, 'language', {get: () => languages[0]});
+            Object.defineProperty(navigator, 'languages', {get: () => languages, configurable: true});
+            Object.defineProperty(navigator, 'language', {get: () => languages[0], configurable: true});
         }, languages);
         await page.evaluate(() => sessionStorage.removeItem('_cap_userLang'));
         await page.reload();
         await page.waitForSelector('.adhkar-card');
     };
 
-    test('74. A phone in an unsupported language opens in its next supported one', async ({page}) => {
-        await firstRunWithPhoneLanguages(page, ['de-DE', 'fr-FR', 'en-US']);
-        await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-        expect(await page.evaluate(() => sessionStorage.getItem('_cap_userLang'))).toBe('fr');
-    });
-
-    test('75. A phone with no supported language opens in English', async ({page}) => {
-        await firstRunWithPhoneLanguages(page, ['de-DE', 'nl-NL']);
-        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-        expect(await page.evaluate(() => sessionStorage.getItem('_cap_userLang'))).toBe('en');
+    test('74. The phone\'s next supported language is used, or English if there is none', async ({page}) => {
+        for (const [languages, expected] of [[['de-DE', 'fr-FR', 'en-US'], 'fr'], [['de-DE', 'nl-NL'], 'en']]) {
+            await firstRunWithPhoneLanguages(page, languages);
+            await expect(page.locator('html')).toHaveAttribute('lang', expected);
+            expect(await page.evaluate(() => sessionStorage.getItem('_cap_userLang'))).toBe(expected);
+        }
     });
 
     // ==========================================
@@ -1506,13 +1460,10 @@ test.describe('Wird App E2E Tests', () => {
         await page.waitForSelector('.adhkar-card');
     };
 
-    test('76. 29 Ramadan 1447 (18 March 2026) shows Ramadan, not Eid', async ({page}) => {
+    test('76. 29 Ramadan 1447 (18 March 2026) shows Ramadan, 2 Shawwal (21 March) shows Eid al-Fitr', async ({page}) => {
         await openOnDay(page, '2026-03-18');
         await expect(page.locator('body')).toHaveClass(/fest-ramadan/);
         await expect(page.locator('body')).not.toHaveClass(/fest-eid-fitr/);
-    });
-
-    test('77. 2 Shawwal 1447 (21 March 2026) shows Eid al-Fitr', async ({page}) => {
         await openOnDay(page, '2026-03-21');
         await expect(page.locator('body')).toHaveClass(/fest-eid-fitr/);
     });
@@ -1642,28 +1593,23 @@ test.describe('Wird App E2E Tests', () => {
     };
     const comeBack = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
 
-    test('84. Back in the morning after a night in the background: today\'s screen, counts at 0', async ({page}) => {
+    test('84. Back before 3 AM nothing changes; back in the morning shows today, counts at 0', async ({page}) => {
         await openWithMovableClock(page, '2026-02-24T23:30:00');
         await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
         const firstCounter = page.locator('.adhkar-card .counter').first();
         await page.locator('.adhkar-card .counter-display').first().click();
         await expect(firstCounter).toHaveText('1');
 
-        await page.evaluate(() => window.__setNow('2026-02-25T08:00:00'));
-        await comeBack(page);
-
-        await expect(page.locator('#btn-morning')).toHaveClass(/bg-emerald-100/);
-        await expect(firstCounter).toHaveText('0');
-    });
-
-    test('85. Back on the same day: nothing changes', async ({page}) => {
-        await openWithMovableClock(page, '2026-02-24T23:30:00');
-        await page.locator('.adhkar-card .counter-display').first().click();
         await page.evaluate(() => window.__setNow('2026-02-25T02:30:00')); // before 3 AM: same day
         await comeBack(page);
         await page.waitForTimeout(200);
         await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
-        await expect(page.locator('.adhkar-card .counter').first()).toHaveText('1');
+        await expect(firstCounter).toHaveText('1');
+
+        await page.evaluate(() => window.__setNow('2026-02-25T08:00:00'));
+        await comeBack(page);
+        await expect(page.locator('#btn-morning')).toHaveClass(/bg-emerald-100/);
+        await expect(firstCounter).toHaveText('0');
     });
 
     // ==========================================
@@ -1733,14 +1679,7 @@ test.describe('Wird App E2E Tests', () => {
     // ==========================================
     const sourceOf = (page, id) => page.locator('.adhkar-card', {has: page.locator(`[data-id="${id}"]`)}).locator('.source-text');
 
-    test('89. In Arabic, a source shows the Arabic book names with Western digits', async ({page}) => {
-        await page.goto('/?lang=ar&category=waking');
-        await page.waitForSelector('.adhkar-card');
-        await expect(sourceOf(page, 'waking-1')).toHaveText('صحيح البخاري 6312؛ صحيح مسلم 2711');
-        await expect(sourceOf(page, 'waking-1')).toHaveAttribute('dir', 'rtl');
-    });
-
-    test('90. Each language shows its own book names, Qur\'an included', async ({page}) => {
+    test('89. Each language shows its own book names, Qur\'an included; Arabic reads right to left with Western digits', async ({page}) => {
         const expected = {
             en: ['Al-Bukhari 6312; Muslim 2711', "Qur'an 2:255; Al-Bukhari 2311"],
             fr: ['Al-Bukhari 6312; Muslim 2711', 'Coran 2:255; Al-Bukhari 2311'],
@@ -1751,6 +1690,7 @@ test.describe('Wird App E2E Tests', () => {
             await page.goto(`/?lang=${lang}&category=waking`);
             await page.waitForSelector('.adhkar-card');
             await expect(sourceOf(page, 'waking-1')).toHaveText(waking);
+            await expect(sourceOf(page, 'waking-1')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
             await page.goto(`/?lang=${lang}&category=morning`);
             await page.waitForSelector('.adhkar-card');
             await expect(sourceOf(page, 'quran-1')).toHaveText(kursi);
@@ -1896,7 +1836,7 @@ test.describe('Wird App E2E Tests', () => {
         await page.waitForSelector('.adhkar-card');
     };
 
-    test('99. In the Android app, sharing a dhikr opens the phone\'s share sheet, not our menu', async ({page}) => {
+    test('99. In the Android app, sharing a dhikr or the app opens the phone\'s share sheet, not our menu', async ({page}) => {
         await asAndroidAppWithShare(page);
         await page.locator('.adhkar-card .btn-share').first().click();
         await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
@@ -1904,13 +1844,10 @@ test.describe('Wird App E2E Tests', () => {
         expect(shared.text).toContain('?adhkar=');
         expect(shared.url).toBeUndefined(); // the link is in the text once, not twice
         await expect(page.locator('.share-menu')).toHaveCount(0);
-    });
 
-    test('100. In the Android app, "Share app" opens the phone\'s share sheet', async ({page}) => {
-        await asAndroidAppWithShare(page);
         await page.evaluate(() => document.getElementById('shareAppBtn').click());
-        await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
-        expect((await page.evaluate(() => window.__shared))[0].url).toMatch(/^https?:\/\//);
+        await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(2);
+        expect((await page.evaluate(() => window.__shared))[1].url).toMatch(/^https?:\/\//);
     });
 
     // ==========================================
@@ -2011,17 +1948,19 @@ test.describe('Wird App E2E Tests', () => {
             'dua-alim-ghayb', 'sleep-2', 'sleep-kafirun', 'sleep-rec', 'sleep-isra-zumar', 'sleep-bad-dream']);
     });
 
-    test('107. Evening: the tawhid of Abu Dawud 5077 sits with the tawhid cards; Morning is unchanged', async ({page}) => {
-        await page.goto('/?lang=en&category=evening');
-        await page.waitForSelector('.adhkar-card');
-        const evening = await cardIds(page);
-        expect(evening.indexOf('tawheed-la-ilaha-evening')).toBe(evening.indexOf('tawheed-fitrah-evening') + 1);
-        expect(evening.at(-1)).toBe('count-2');
+    test('107. Evening opens from its button; its tawhid of Abu Dawud 5077 sits with the tawhid cards; Morning is unchanged', async ({page}) => {
         await page.goto('/?lang=en&category=morning');
         await page.waitForSelector('.adhkar-card');
         const morning = await cardIds(page);
         expect(morning.slice(0, 4)).toEqual(['quran-1', 'quran-2', 'quran-3', 'quran-4']);
         expect(morning.slice(-3)).toEqual(['count-2', 'count-istighfar', 'count-la-ilaha']);
+
+        await page.evaluate(() => document.getElementById('btn-evening').click());
+        await expect(page.locator('#stickyCategoryTitle')).toHaveText('Evening');
+        await expect.poll(async () => (await cardIds(page)).includes('protect-evening')).toBe(true);
+        const evening = await cardIds(page);
+        expect(evening.indexOf('tawheed-la-ilaha-evening')).toBe(evening.indexOf('tawheed-fitrah-evening') + 1);
+        expect(evening.at(-1)).toBe('count-2');
     });
 
     test('108. Kids Sleep starts with the three Quls, and a saved count stays on its card', async ({page}) => {
