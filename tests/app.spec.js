@@ -2036,4 +2036,34 @@ test.describe('Wird App E2E Tests', () => {
         const qini = page.locator('.adhkar-card', {has: page.locator('[data-id="sleep-qini-adhabaka"]')});
         await expect(qini.locator('.counter')).toHaveText('2');
     });
+
+    // ==========================================
+    // QUR'AN LINKS (109-110)
+    // ==========================================
+    test('109. Cards that ask to read a surah link to it on quran.com, with its name', async ({page}) => {
+        const links = async (id) => page.locator('.adhkar-card', {has: page.locator(`[data-id="${id}"]`)}).locator('.read-link')
+            .evaluateAll((els) => els.map((e) => [e.textContent.trim(), e.getAttribute('href'), e.getAttribute('target')]));
+        await page.goto('/?lang=en&category=sleep');
+        await page.waitForSelector('.adhkar-card');
+        expect(await links('sleep-rec')).toEqual([['As-Sajdah', 'https://quran.com/32', '_blank'], ['Al-Mulk', 'https://quran.com/67', '_blank']]);
+        expect(await links('sleep-isra-zumar')).toEqual([['Al-Isra', 'https://quran.com/17', '_blank'], ['Az-Zumar', 'https://quran.com/39', '_blank']]);
+        expect(await page.locator('#card-wrapper .read-link').count()).toBe(4);
+        await page.goto('/?lang=ar&category=waking');
+        await page.waitForSelector('.adhkar-card');
+        expect(await links('waking-al-imran')).toEqual([['آل عمران 190-200', 'https://quran.com/3/190-200', '_blank']]);
+    });
+
+    test('110. In the Android app a Qur\'an link opens the browser and does not count', async ({page}) => {
+        await page.addInitScript(() => {
+            window.__opened = [];
+            window.Capacitor = {isNativePlatform: () => true, getPlatform: () => 'android',
+                Plugins: {Browser: {open: async ({url}) => { window.__opened.push(url); }}}};
+        });
+        await page.goto('/?lang=en&category=sleep');
+        await page.waitForSelector('.adhkar-card');
+        const card = page.locator('.adhkar-card', {has: page.locator('[data-id="sleep-rec"]')});
+        await card.locator('.read-link').first().click();
+        await expect.poll(() => page.evaluate(() => window.__opened)).toEqual(['https://quran.com/32']);
+        await expect(card).not.toHaveClass(/card-done/);
+    });
 });

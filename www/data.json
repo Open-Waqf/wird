@@ -122,6 +122,12 @@
       }
     ],
     "verify_url": "https://sunnah.com/bukhari:183",
+    "read": [
+      {
+        "surah": 3,
+        "ayah": "190-200"
+      }
+    ],
     "audio_url": "",
     "benefit": {
       "ar": "",
@@ -1622,6 +1628,14 @@
       }
     ],
     "verify_url": "https://sunnah.com/tirmidhi:3404",
+    "read": [
+      {
+        "surah": 32
+      },
+      {
+        "surah": 67
+      }
+    ],
     "audio_url": "",
     "benefit": {
       "ar": "",
@@ -1655,6 +1669,14 @@
       }
     ],
     "verify_url": "https://sunnah.com/tirmidhi:2920",
+    "read": [
+      {
+        "surah": 17
+      },
+      {
+        "surah": 39
+      }
+    ],
     "audio_url": "",
     "benefit": {
       "ar": "",

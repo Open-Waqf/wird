@@ -1010,6 +1010,17 @@ export function createUI(getDeps) {
                     <div class="card-progress-bar" style="width: ${(initialVal / item.repeat) * 100}%"></div>
                   </div>`;
 
+            // Surahs a card asks you to read (for example As-Sajdah and Al-Mulk at night):
+            // one button each, opening the surah on quran.com.
+            const readLinks = Array.isArray(item.read) ? item.read.filter((r) => Number.isInteger(r?.surah)) : [];
+            const readLinksHtml = readLinks.length ? `<div class="read-links flex flex-wrap gap-2 mb-3 ${isAr ? "justify-end" : "justify-start"}" dir="${isAr ? "rtl" : "ltr"}">${readLinks.map((r) => {
+                const name = App.uiStrings[App.currentLang]?.[`qname_${r.surah}`] || App.uiStrings.en?.[`qname_${r.surah}`] || String(r.surah);
+                const label = r.ayah ? `${name} ${r.ayah}` : name;
+                const href = `https://quran.com/${r.surah}${r.ayah ? `/${encodeURIComponent(r.ayah)}` : ""}`;
+                const aria = (App.uiStrings[App.currentLang]?.aria_read_quran || "Read {name} on Quran.com").replace("{name}", label);
+                return `<a href="${href}" target="_blank" rel="noopener" class="read-link inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-200 text-emerald-700 bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800" aria-label="${escapeHTML(aria)}"><span dir="auto">${escapeHTML(label)}</span><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`;
+            }).join("")}</div>` : "";
+
             card.innerHTML = `
                 ${chipsHtml}
                 ${guidanceLabelHtml}
@@ -1026,6 +1037,7 @@ export function createUI(getDeps) {
                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   </a>
                 </div>
+                ${readLinksHtml}
                 ${detailsHtml}
                 ${benefitContentHtml} ${actionButtons}
                 <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-100 dark:border-slate-700" dir="ltr">
@@ -1041,6 +1053,14 @@ export function createUI(getDeps) {
                     this.openInCategory(item.id, chip.dataset.cat);
                 };
             });
+
+            if (isNativeCapacitor()) {
+                card.querySelectorAll(".read-link").forEach((link) => link.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openExternal(link.href);
+                }));
+            }
 
             const verifyLinkEl = card.querySelector(".verify-link");
             if (verifyLinkEl && item.verify_url && isNativeCapacitor()) {

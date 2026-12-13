@@ -226,6 +226,9 @@ Each Dhikr in `www/data.json` has a `source` list. The app shows it in the user'
 * Numbers are the sunnah.com numbers, always written with Western digits.
 * `verify_url` opens the exact page of the first hadith source.
 * The old `reference` text is kept for older app versions; the app shows `source` when it is there.
+* `"read": [{"surah": 32}, {"surah": 3, "ayah": "190-200"}]` (optional) lists the surahs or verses a card asks you
+  to read. Each shows as a button that opens it on quran.com. The surah's name is `qname_<number>` in
+  `www/strings.json`, in every language.
 * Cards show in the order of `www/data.json`: Qur'an, tawhid, protection, du'as, then the long counts. Sleep
   follows the order of Hisn al-Muslim (chapter "Adhkar an-nawm"), with Surat al-Kafirun last ("then sleep at its
   end", Abu Dawud 5055). A card in several categories has one place in the file, so move shared cards with care.

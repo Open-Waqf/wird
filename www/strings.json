@@ -159,7 +159,13 @@
     "src_hakim": "Al-Hakim",
     "src_hisn": "Hisn al-Muslim",
     "src_separator": "; ",
-    "src_quran": "Qur'an"
+    "src_quran": "Qur'an",
+    "qname_3": "Al 'Imran",
+    "qname_17": "Al-Isra",
+    "qname_32": "As-Sajdah",
+    "qname_39": "Az-Zumar",
+    "qname_67": "Al-Mulk",
+    "aria_read_quran": "Read {name} on Quran.com"
   },
   "fr": {
     "day_sun": "Dim",
@@ -313,7 +319,13 @@
     "src_hakim": "Al-Hakim",
     "src_hisn": "La Citadelle du musulman",
     "src_separator": "; ",
-    "src_quran": "Coran"
+    "src_quran": "Coran",
+    "qname_3": "Al 'Imran",
+    "qname_17": "Al-Isra",
+    "qname_32": "As-Sajdah",
+    "qname_39": "Az-Zumar",
+    "qname_67": "Al-Mulk",
+    "aria_read_quran": "Lire {name} sur Quran.com"
   },
   "ar": {
     "day_sun": "ح",
@@ -473,7 +485,13 @@
     "surah_109": "الكافرون",
     "surah_112": "الإخلاص",
     "surah_113": "الفلق",
-    "surah_114": "الناس"
+    "surah_114": "الناس",
+    "qname_3": "آل عمران",
+    "qname_17": "الإسراء",
+    "qname_32": "السجدة",
+    "qname_39": "الزمر",
+    "qname_67": "الملك",
+    "aria_read_quran": "اقرأ {name} على Quran.com"
   },
   "it": {
     "day_sun": "Dom",
@@ -627,7 +645,13 @@
     "src_hakim": "Al-Hakim",
     "src_hisn": "Hisn al-Muslim",
     "src_separator": "; ",
-    "src_quran": "Corano"
+    "src_quran": "Corano",
+    "qname_3": "Al 'Imran",
+    "qname_17": "Al-Isra",
+    "qname_32": "As-Sajdah",
+    "qname_39": "Az-Zumar",
+    "qname_67": "Al-Mulk",
+    "aria_read_quran": "Leggi {name} su Quran.com"
   },
   "es": {
     "day_sun": "Dom",
@@ -781,6 +805,12 @@
     "src_hakim": "Al-Hakim",
     "src_hisn": "Hisn al-Muslim",
     "src_separator": "; ",
-    "src_quran": "Corán"
+    "src_quran": "Corán",
+    "qname_3": "Al 'Imran",
+    "qname_17": "Al-Isra",
+    "qname_32": "As-Sajdah",
+    "qname_39": "Az-Zumar",
+    "qname_67": "Al-Mulk",
+    "aria_read_quran": "Leer {name} en Quran.com"
   }
 }
