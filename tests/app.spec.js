@@ -1995,4 +1995,45 @@ test.describe('Wird App E2E Tests', () => {
         const ids = await page.locator('#category-nav-container > button').evaluateAll((els) => els.map((e) => e.id));
         expect(ids).toEqual(['btn-favorites', 'btn-waking', 'btn-morning', 'btn-evening', 'btn-sleep']);
     });
+
+    // ==========================================
+    // CARD ORDER (106-108)
+    // ==========================================
+    const cardIds = (page) => page.locator('#card-wrapper .adhkar-card [data-id]').evaluateAll(
+        (els) => [...new Set(els.map((e) => e.getAttribute('data-id')))]);
+
+    test('106. Sleep follows the Hisn al-Muslim order, al-Kafirun last before the Sunnah cards', async ({page}) => {
+        await page.goto('/?lang=en&category=sleep');
+        await page.waitForSelector('.adhkar-card');
+        expect(await cardIds(page)).toEqual([
+            'sleep-wipe-body', 'quran-1', 'quran-baqarah', 'sleep-0', 'sleep-3', 'sleep-qini-adhabaka', 'sleep-1',
+            'sleep-tasbih-1', 'sleep-tasbih-2', 'sleep-tasbih-3', 'sleep-rabb-samawat', 'sleep-food-shelter',
+            'dua-alim-ghayb', 'sleep-2', 'sleep-kafirun', 'sleep-rec', 'sleep-isra-zumar', 'sleep-bad-dream']);
+    });
+
+    test('107. Evening: the tawhid of Abu Dawud 5077 sits with the tawhid cards; Morning is unchanged', async ({page}) => {
+        await page.goto('/?lang=en&category=evening');
+        await page.waitForSelector('.adhkar-card');
+        const evening = await cardIds(page);
+        expect(evening.indexOf('tawheed-la-ilaha-evening')).toBe(evening.indexOf('tawheed-fitrah-evening') + 1);
+        expect(evening.at(-1)).toBe('count-2');
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        const morning = await cardIds(page);
+        expect(morning.slice(0, 4)).toEqual(['quran-1', 'quran-2', 'quran-3', 'quran-4']);
+        expect(morning.slice(-3)).toEqual(['count-2', 'count-istighfar', 'count-la-ilaha']);
+    });
+
+    test('108. Kids Sleep starts with the three Quls, and a saved count stays on its card', async ({page}) => {
+        await page.goto('/?lang=en&category=sleep');
+        await page.evaluate(() => {
+            sessionStorage.setItem('_cap_isKidsMode', 'true');
+            sessionStorage.setItem('_cap_wird_data_2026-2-24', JSON.stringify({cardCounts: {'sleep_sleep-qini-adhabaka': 2}, categoriesDone: {}}));
+        });
+        await page.goto('/?lang=en&category=sleep'); // the app drops ?category from the address, so open it again
+        await page.waitForSelector('.adhkar-card');
+        expect(await cardIds(page)).toEqual(['sleep-wipe-body', 'quran-1', 'sleep-qini-adhabaka', 'sleep-1']);
+        const qini = page.locator('.adhkar-card', {has: page.locator('[data-id="sleep-qini-adhabaka"]')});
+        await expect(qini.locator('.counter')).toHaveText('2');
+    });
 });
