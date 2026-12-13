@@ -8,7 +8,7 @@ const HISTORY_DATE = /^\d{4}-\d{2}-\d{2}$/;
 // Settings saved in a backup. "wird_reminders_enabled" is left out on purpose: a new
 // device has no notification permission yet, so it would show "on" but never fire.
 const SETTING_KEYS = [
-    "userLang", "darkMode", "oledMode", "fontScale", "showDetails", "isKidsMode", "isHapticEnabled",
+    "userLang", "darkMode", "oledMode", "followSystemTheme", "fontScale", "showDetails", "isKidsMode", "isHapticEnabled",
     "wird_tts_speed", "wird_show_decorations", "wird_reminder_morning_time", "wird_reminder_evening_time",
 ];
 const STREAK_KEYS = ["wird_streak", "wird_last_active_date", "wird_active_dates"];
@@ -109,6 +109,9 @@ export function createBackup(getDeps) {
                 const streak = isObject(data.streak) ? data.streak : {};
                 STREAK_KEYS.forEach((k) => setString(k, streak[k]));
             }
+
+            // A backup from before "follow the phone" holds the theme the user chose: keep it.
+            if (out.darkMode !== undefined && out.followSystemTheme === undefined) out.followSystemTheme = "false";
 
             if (Array.isArray(data.favorites)) {
                 out.wird_favorites = JSON.stringify(data.favorites.filter((x) => typeof x === "string"));

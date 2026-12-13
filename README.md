@@ -27,7 +27,8 @@ features deep accessibility support.
 * 🔔 **Local Reminders:** Set custom daily push notifications for Morning and Evening Adhkar (fully offline via
   Capacitor).
 * 🎯 **Focus Mode:** A distraction-free, full-screen Tasbih counter featuring smart haptic vibration feedback.
-* 🌙 **OLED & Dark Mode:** Beautiful true-black themes for night reading and battery saving.
+* 🌙 **Appearance:** follows your phone's light or dark setting, or pick Light, Dark, or Black (true black for OLED
+  screens and battery saving).
 * ♿ **Highly Accessible:** Built for everyone. Includes keyboard navigation, per-count `aria-live` screen-reader
   announcements, `prefers-reduced-motion` support, `lang="ar"` on Arabic text for correct voice, visible focus rings,
   and skip-to-content links.

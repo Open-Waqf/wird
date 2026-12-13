@@ -2066,4 +2066,65 @@ test.describe('Wird App E2E Tests', () => {
         await expect.poll(() => page.evaluate(() => window.__opened)).toEqual(['https://quran.com/32']);
         await expect(card).not.toHaveClass(/card-done/);
     });
+
+    // ==========================================
+    // APPEARANCE (111-114)
+    // ==========================================
+    const checkedTheme = (page) => page.locator('#themePicker [aria-checked="true"]').getAttribute('data-theme');
+
+    test('111. A new user follows the phone: dark phone, dark app; light phone, light app', async ({page}) => {
+        await page.emulateMedia({colorScheme: 'dark'});
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('body')).toHaveClass(/dark/);
+        expect(await checkedTheme(page)).toBe('system');
+        await page.emulateMedia({colorScheme: 'light'}); // the phone switches while the app is open
+        await expect(page.locator('body')).not.toHaveClass(/dark/);
+    });
+
+    test('112. A saved choice from before is kept, whatever the phone does', async ({page}) => {
+        await page.emulateMedia({colorScheme: 'dark'});
+        await page.evaluate(() => sessionStorage.setItem('_cap_darkMode', 'false'));
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('body')).not.toHaveClass(/dark/);
+        expect(await checkedTheme(page)).toBe('light');
+
+        await page.evaluate(() => { sessionStorage.setItem('_cap_darkMode', 'true'); sessionStorage.setItem('_cap_oledMode', 'true'); });
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('body')).toHaveClass(/oled/);
+        expect(await checkedTheme(page)).toBe('black');
+    });
+
+    test('113. The picker saves each look, and the moon button leaves "Phone"', async ({page}) => {
+        const prefs = () => page.evaluate(() => ['followSystemTheme', 'darkMode', 'oledMode'].map((k) => sessionStorage.getItem('_cap_' + k)));
+        await page.evaluate(() => document.getElementById('settingsBtn').click());
+        await page.waitForSelector('#settingsModal:not(.hidden)');
+        await page.locator('#themePicker [data-theme="black"]').click();
+        await expect(page.locator('body')).toHaveClass(/oled/);
+        expect(await prefs()).toEqual(['false', 'true', 'true']);
+        await page.locator('#themePicker [data-theme="light"]').click();
+        await expect(page.locator('body')).not.toHaveClass(/dark/);
+        await page.locator('#themePicker [data-theme="system"]').click();
+        expect((await prefs())[0]).toBe('true');
+        await page.keyboard.press('Escape');
+
+        await page.evaluate(() => document.getElementById('themeToggle').click()); // phone is light: flips to dark
+        await expect(page.locator('body')).toHaveClass(/oled/); // Black was the last dark look chosen
+        expect(await checkedTheme(page)).toBe('black');
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('body')).toHaveClass(/oled/);
+    });
+
+    test('114. A backup from before keeps its theme; a new backup carries "follow the phone"', async ({page}) => {
+        await importBackup(page, {key: 'wird_backup', version: 2, date: '2026-02-20T09:00:00.000Z', settings: {darkMode: 'true'}});
+        expect((await stored(page)).followSystemTheme).toBe('false');
+        await expect(page.locator('body')).toHaveClass(/dark/);
+
+        await importBackup(page, {key: 'wird_backup', version: 2, date: '2026-02-20T09:00:00.000Z', settings: {darkMode: 'true', followSystemTheme: 'true'}});
+        expect((await stored(page)).followSystemTheme).toBe('true');
+        await expect(page.locator('body')).not.toHaveClass(/dark/); // the test phone is light
+    });
 });

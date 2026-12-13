@@ -443,10 +443,20 @@ import { wireGlobalListeners } from './js/listeners.js';
             }
 
             // --- 8. Theme Init ---
+            // Four looks: follow the phone, Light, Dark, Black (OLED). The saved values stay
+            // darkMode + oledMode (older versions and backups read them), plus followSystemTheme.
+            // A user who never chose follows the phone.
             const themeToggle = el("themeToggle");
-            const oledToggle = el("oledToggle");
-            let isOled = Prefs.get("oledMode") === "true";
-            let isDark = Prefs.get("darkMode") === "true";
+            const themePicker = el("themePicker");
+            const systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+            let isDark = false;
+
+            function themeChoice() {
+                const follow = Prefs.get("followSystemTheme");
+                if (follow === "true" || (follow === null && Prefs.get("darkMode") === null)) return "system";
+                if (Prefs.get("darkMode") !== "true") return "light";
+                return Prefs.get("oledMode") === "true" ? "black" : "dark";
+            }
 
             function updateWebMetaTheme(isDark) {
                 let meta = document.querySelector('meta[name="theme-color"]');
@@ -459,46 +469,63 @@ import { wireGlobalListeners } from './js/listeners.js';
             }
 
             function applyTheme() {
-                if (isDark) {
-                    document.body.classList.add("dark");
-                    if (themeToggle) themeToggle.innerText = "☀️";
-                } else {
-                    document.body.classList.remove("dark");
-                    if (themeToggle) themeToggle.innerText = "🌙";
-                }
-                if (isOled && isDark) document.body.classList.add("oled");
-                else document.body.classList.remove("oled");
-
-                if (oledToggle) oledToggle.checked = isOled;
+                const choice = themeChoice();
+                const look = choice === "system" ? (systemDark?.matches ? "dark" : "light") : choice;
+                isDark = look !== "light";
+                const isOled = look === "black";
+                document.body.classList.toggle("dark", isDark);
+                document.body.classList.toggle("oled", isOled);
+                if (themeToggle) themeToggle.innerText = isDark ? "☀️" : "🌙";
+                themePicker?.querySelectorAll(".theme-opt").forEach((btn) => {
+                    btn.setAttribute("aria-checked", String(btn.dataset.theme === choice));
+                    btn.tabIndex = btn.dataset.theme === choice ? 0 : -1;
+                });
                 updateWebMetaTheme(isDark);
                 StatusBarHelper.setStyle(isDark);
                 // Mirror to localStorage so the inline head script can suppress the
                 // white flash on next launch (needed on Android where Prefs is async).
                 try {
+                    localStorage.setItem("followSystemTheme", String(choice === "system"));
                     localStorage.setItem("darkMode", String(isDark));
-                    localStorage.setItem("oledMode", isDark ? String(isOled) : "false");
+                    localStorage.setItem("oledMode", String(isOled));
                 } catch (_) {}
             }
 
+            async function setTheme(choice) {
+                await Prefs.set("followSystemTheme", String(choice === "system"));
+                if (choice !== "system") await Prefs.set("darkMode", String(choice !== "light"));
+                // Light keeps the OLED choice, so the moon button goes back to Black.
+                if (choice === "dark" || choice === "black") await Prefs.set("oledMode", String(choice === "black"));
+                applyTheme();
+            }
+
             if (themeToggle) {
-                themeToggle.onclick = async () => {
-                    isDark = !isDark;
-                    await Prefs.set("darkMode", String(isDark));
-                    applyTheme();
+                // Quick flip between light and dark; it leaves "follow the phone".
+                themeToggle.onclick = () => setTheme(isDark ? "light" : (Prefs.get("oledMode") === "true" ? "black" : "dark"));
+            }
+
+            if (themePicker) {
+                const opts = () => [...themePicker.querySelectorAll(".theme-opt")];
+                themePicker.onclick = (e) => {
+                    const btn = e.target.closest(".theme-opt");
+                    if (btn) setTheme(btn.dataset.theme);
+                };
+                // Arrow keys move the choice, like a radio group.
+                themePicker.onkeydown = (e) => {
+                    const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
+                    if (!step) return;
+                    e.preventDefault();
+                    const list = opts();
+                    const rtl = getComputedStyle(themePicker).direction === "rtl" && (e.key === "ArrowLeft" || e.key === "ArrowRight");
+                    const at = list.findIndex((b) => b.getAttribute("aria-checked") === "true");
+                    const next = list[(at + (rtl ? -step : step) + list.length) % list.length];
+                    setTheme(next.dataset.theme).then(() => next.focus());
                 };
             }
 
-            if (oledToggle) {
-                oledToggle.onchange = async (e) => {
-                    isOled = e.target.checked;
-                    await Prefs.set("oledMode", String(isOled));
-                    if (isOled && !isDark) {
-                        isDark = true;
-                        await Prefs.set("darkMode", "true");
-                    }
-                    applyTheme();
-                };
-            }
+            systemDark?.addEventListener?.("change", () => {
+                if (themeChoice() === "system") applyTheme();
+            });
 
             // --- 9. Final Render & UI ---
             const langSelect = el("langSelect");
