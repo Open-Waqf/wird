@@ -55,7 +55,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 transition-colors duration-300">
 <script>
-(function(){try{var d=localStorage.getItem('darkMode')==='true',o=d&&localStorage.getItem('oledMode')==='true';if(d||o){document.body.classList.add('no-transition');if(d)document.body.classList.add('dark');if(o)document.body.classList.add('oled');requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.remove('no-transition');});});}}catch(e){}})();
+(function(){try{var f=localStorage.getItem('followSystemTheme')==='true',d=f?!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches):localStorage.getItem('darkMode')==='true',o=d&&!f&&localStorage.getItem('oledMode')==='true';if(d||o){document.body.classList.add('no-transition');if(d)document.body.classList.add('dark');if(o)document.body.classList.add('oled');requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.remove('no-transition');});});}}catch(e){}})();
 </script>
 <a href="#adhkar-container" class="skip-link" data-i18n="skip_link">Skip to content</a>
 <div id="a11y-announcer" aria-live="polite" class="sr-only"></div>
@@ -263,14 +263,17 @@
                     </label>
                 </div>
 
-                <div class="flex justify-between items-center px-2">
-                    <span class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                        🌑 <span data-i18n="oled_mode">OLED Mode</span>
+                <div class="px-2">
+                    <span id="themePickerLabel" class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                        🎨 <span data-i18n="appearance">Appearance</span>
                     </span>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="oledToggle" class="sr-only peer">
-                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                    </label>
+                    <div id="themePicker" role="radiogroup" aria-labelledby="themePickerLabel"
+                         class="grid grid-cols-4 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
+                        <button type="button" role="radio" aria-checked="false" data-theme="system" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_system">Phone</button>
+                        <button type="button" role="radio" aria-checked="false" data-theme="light" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_light">Light</button>
+                        <button type="button" role="radio" aria-checked="false" data-theme="dark" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_dark">Dark</button>
+                        <button type="button" role="radio" aria-checked="false" data-theme="black" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_black">Black</button>
+                    </div>
                 </div>
 
                 <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-600">
@@ -536,7 +539,7 @@
             "it"
         ],
         "isAccessibleForFree": true,
-        "softwareVersion": "1.77"
+        "softwareVersion": "1.78"
     }
 </script>
 </body>
