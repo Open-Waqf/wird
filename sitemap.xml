@@ -9,6 +9,8 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://wird.open-waqf.org/?lang=fr"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://wird.open-waqf.org/?lang=es"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://wird.open-waqf.org/?lang=it"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wird.open-waqf.org/?lang=id"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://wird.open-waqf.org/?lang=tr"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wird.open-waqf.org/"/>
     </url>
     <url>
@@ -18,6 +20,8 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://wird.open-waqf.org/?lang=fr"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://wird.open-waqf.org/?lang=es"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://wird.open-waqf.org/?lang=it"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wird.open-waqf.org/?lang=id"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://wird.open-waqf.org/?lang=tr"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wird.open-waqf.org/"/>
     </url>
     <url>
@@ -27,6 +31,8 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://wird.open-waqf.org/?lang=fr"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://wird.open-waqf.org/?lang=es"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://wird.open-waqf.org/?lang=it"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wird.open-waqf.org/?lang=id"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://wird.open-waqf.org/?lang=tr"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wird.open-waqf.org/"/>
     </url>
     <url>
@@ -36,6 +42,8 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://wird.open-waqf.org/?lang=fr"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://wird.open-waqf.org/?lang=es"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://wird.open-waqf.org/?lang=it"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wird.open-waqf.org/?lang=id"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://wird.open-waqf.org/?lang=tr"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wird.open-waqf.org/"/>
     </url>
     <url>
@@ -45,6 +53,30 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://wird.open-waqf.org/?lang=fr"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://wird.open-waqf.org/?lang=es"/>
         <xhtml:link rel="alternate" hreflang="it" href="https://wird.open-waqf.org/?lang=it"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wird.open-waqf.org/?lang=id"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://wird.open-waqf.org/?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://wird.open-waqf.org/"/>
+    </url>
+    <url>
+        <loc>https://wird.open-waqf.org/?lang=id</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wird.open-waqf.org/"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://wird.open-waqf.org/?lang=ar"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://wird.open-waqf.org/?lang=fr"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://wird.open-waqf.org/?lang=es"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://wird.open-waqf.org/?lang=it"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wird.open-waqf.org/?lang=id"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://wird.open-waqf.org/?lang=tr"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://wird.open-waqf.org/"/>
+    </url>
+    <url>
+        <loc>https://wird.open-waqf.org/?lang=tr</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://wird.open-waqf.org/"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="https://wird.open-waqf.org/?lang=ar"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://wird.open-waqf.org/?lang=fr"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://wird.open-waqf.org/?lang=es"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://wird.open-waqf.org/?lang=it"/>
+        <xhtml:link rel="alternate" hreflang="id" href="https://wird.open-waqf.org/?lang=id"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://wird.open-waqf.org/?lang=tr"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://wird.open-waqf.org/"/>
     </url>
 </urlset>
