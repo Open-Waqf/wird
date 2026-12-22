@@ -2066,4 +2066,40 @@ test.describe('Wird App E2E Tests', () => {
         expect((await stored(page)).followSystemTheme).toBe('true');
         await expect(page.locator('body')).not.toHaveClass(/dark/); // the test phone is light
     });
+
+    // Dec 2026: Back from Settings hid the window itself and skipped the close steps, so the
+    // page behind stayed locked (body.modal-open) and the adhkar could not be scrolled.
+    test('115. Android Back closes Settings like the close button: the adhkar scroll again', async ({page}) => {
+        await page.addInitScript(() => {
+            const backListeners = [];
+            window.__back = () => backListeners.forEach((fn) => fn({canGoBack: false}));
+            window.__exited = 0;
+            window.Capacitor.Plugins.App = {
+                addListener: (event, fn) => { if (event === 'backButton') backListeners.push(fn); return {remove() {}}; },
+                exitApp: () => { window.__exited += 1; },
+            };
+        });
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+
+        await page.evaluate(() => document.getElementById('settingsBtn').click());
+        await expect(page.locator('#settingsModal')).toBeVisible();
+        await expect(page.locator('body')).toHaveClass(/modal-open/);
+
+        await page.evaluate(() => window.__back());
+        await expect(page.locator('#settingsModal')).toBeHidden();
+        await expect(page.locator('body')).not.toHaveClass(/modal-open/);
+        expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+        expect(await page.evaluate(() => window.__exited)).toBe(0); // Back closed Settings, not the app
+
+        // The page really scrolls again.
+        await page.mouse.wheel(0, 600);
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+        // Settings opens and closes normally afterwards.
+        await page.evaluate(() => document.getElementById('settingsBtn').click());
+        await expect(page.locator('#settingsModal')).toBeVisible();
+        await page.evaluate(() => document.getElementById('settingsCloseBtn').click());
+        await expect(page.locator('#settingsModal')).toBeHidden();
+    });
 });

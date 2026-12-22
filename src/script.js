@@ -11,7 +11,7 @@ import { createBackup } from './js/backup.js';
 import { App } from './js/app.js';
 import { MAIN_CATEGORIES, el, connectStorage, syncNavEffects, isCategoryCompleteDynamic, normalizeText, escapeHTML, highlightText, formatShortDate, formatSource } from './js/utils.js';
 import { initServiceWorker } from './js/sw-init.js';
-import { initSettingsUI } from './js/settings.js';
+import { closeSettings, initSettingsUI, isSettingsOpen } from './js/settings.js';
 import { initHomeWidgets } from './js/widgets.js';
 import { wireGlobalListeners } from './js/listeners.js';
 
@@ -304,16 +304,14 @@ import { wireGlobalListeners } from './js/listeners.js';
                 // Only attach this listener if we are actually in the Native App
                 capApp.addListener('backButton', ({canGoBack}) => {
                     const focusModal = el('focusModal');
-                    const settingsModal = el('settingsModal');
 
                     // Priority 1: Close Focus Modal
                     if (focusModal && !focusModal.classList.contains('hidden')) {
                         Focus.close();
                     }
                     // Priority 2: Close Settings Modal
-                    else if (settingsModal && !settingsModal.classList.contains('hidden')) {
-                        settingsModal.classList.add('hidden');
-                        settingsModal.classList.add('opacity-0'); // visual transition reset
+                    else if (isSettingsOpen()) {
+                        closeSettings();
                     }
                     // Priority 3: Go back in history (if any)
                     else if (canGoBack) {

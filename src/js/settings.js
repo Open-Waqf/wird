@@ -1,5 +1,18 @@
 import { el, qsa } from './utils.js';
 
+// The Android Back button closes Settings through these two, so it runs the same steps as
+// the close button (it used to hide the window itself and left the page unable to scroll).
+let closeOpenSettings = null;
+let settingsOpen = () => false;
+
+export function isSettingsOpen() {
+    return settingsOpen();
+}
+
+export function closeSettings() {
+    closeOpenSettings?.();
+}
+
 export function initSettingsUI() {
     const modal = el("settingsModal");
     const panel = el("modalContent");
@@ -57,6 +70,9 @@ export function initSettingsUI() {
             modal.classList.add("hidden");
         }, 300);
     };
+
+    closeOpenSettings = close;
+    settingsOpen = () => isOpen;
 
     if (openBtn) openBtn.onclick = open;
     if (closeBtn) closeBtn.onclick = (e) => {
