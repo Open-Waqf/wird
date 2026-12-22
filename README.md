@@ -78,6 +78,11 @@ npm run watch:css
 
 ```
 
+Search engines: `www/sitemap.xml` lists one page per language (`/`, `/?lang=ar`, `/?lang=fr`,
+`/?lang=es`, `/?lang=it`). The app gives each one its own title, description and canonical address
+(`updateMetaTags` in `src/js/ui.js`). When a language is added, add it to the sitemap and to the
+`hreflang` links in `www/index.html`.
+
 ### 3. Run E2E Tests (Playwright)
 
 We use Playwright to ensure the app remains bug-free across browser updates.

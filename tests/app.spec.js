@@ -2102,4 +2102,24 @@ test.describe('Wird App E2E Tests', () => {
         await page.evaluate(() => document.getElementById('settingsCloseBtn').click());
         await expect(page.locator('#settingsModal')).toBeHidden();
     });
+
+    test('116. Each language is a page of its own for a search engine', async ({page, request}) => {
+        // The sitemap lists one page per language, and each page names itself as the canonical one.
+        const xml = await (await request.get('/sitemap.xml')).text();
+        for (const loc of ['', '?lang=ar', '?lang=fr', '?lang=es', '?lang=it'])
+            expect(xml).toContain(`<loc>https://wird.open-waqf.org/${loc}</loc>`);
+
+        for (const lang of ['ar', 'fr', 'es', 'it']) {
+            await page.goto(`/?lang=${lang}`);
+            await page.waitForSelector('.adhkar-card');
+            await expect(page.locator('html')).toHaveAttribute('lang', lang);
+            await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://wird.open-waqf.org/?lang=${lang}`);
+            expect(xml).toContain(`hreflang="${lang}" href="https://wird.open-waqf.org/?lang=${lang}"`);
+        }
+        // English is the plain address, in the page and in the language links.
+        await page.goto('/?lang=en');
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://wird.open-waqf.org/');
+        await expect(page.locator('link[hreflang=en]')).toHaveAttribute('href', 'https://wird.open-waqf.org/');
+    });
 });
