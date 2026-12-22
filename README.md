@@ -17,6 +17,7 @@ features deep accessibility support.
 * 🌍 **Multilingual:** Fully translated UI with Arabic, English, French, Spanish, and Italian support (including
   transliterations and translations for every Dua). On first launch it opens in your phone's language, or in the
   next supported language from your phone's list (English if none).
+  The menus are also in Indonesian and Turkish; there the translation under each Dua is in English for now.
 * 📵 **100% Offline & Private:** Works in Airplane mode. No analytics and no servers: nothing is ever sent to us.
   Your progress stays on your device. On Android, it is included in your own Google backup if you have turned
   that on, so it comes back on a new phone.
@@ -79,7 +80,7 @@ npm run watch:css
 ```
 
 Search engines: `www/sitemap.xml` lists one page per language (`/`, `/?lang=ar`, `/?lang=fr`,
-`/?lang=es`, `/?lang=it`). The app gives each one its own title, description and canonical address
+`/?lang=es`, `/?lang=it`, `/?lang=id`, `/?lang=tr`). The app gives each one its own title, description and canonical address
 (`updateMetaTags` in `src/js/ui.js`). When a language is added, add it to the sitemap and to the
 `hreflang` links in `www/index.html`.
 

@@ -19,7 +19,7 @@ import { wireGlobalListeners } from './js/listeners.js';
     // ==========================================
     // 0. CONSTANTS
     // ==========================================
-    const SUPPORTED_LANGS = new Set(["en", "ar", "fr", "it", "es"]);
+    const SUPPORTED_LANGS = new Set(["en", "ar", "fr", "it", "es", "id", "tr"]);
 
     // ==========================================
     // 0b. SMALL DOM HELPERS
@@ -72,7 +72,8 @@ import { wireGlobalListeners } from './js/listeners.js';
             ? navigator.languages
             : [navigator.language || "en"];
         for (const raw of list) {
-            const primary = String(raw || "").toLowerCase().split("-")[0]; // "it-IT" -> "it"
+            // "it-IT" -> "it". "in" is the old code for Indonesian that some Android versions still give.
+            const primary = String(raw || "").toLowerCase().split("-")[0].replace(/^in$/, "id");
             if (SUPPORTED_LANGS.has(primary)) return primary;
         }
         return "en";

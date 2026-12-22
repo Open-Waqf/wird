@@ -1708,7 +1708,7 @@ test.describe('Wird App E2E Tests', () => {
                     expect(strings.ar[`surah_${s.surah}`], `${item.id}: Arabic name of surah ${s.surah}`).toBeTruthy();
                 } else {
                     expect(String(s.number || ''), `${item.id}: number`).toMatch(/^\d+(\/\d+)?$/);
-                    for (const lang of ['en', 'ar', 'fr', 'es', 'it']) {
+                    for (const lang of ['en', 'ar', 'fr', 'es', 'it', 'id', 'tr']) {
                         expect(strings[lang][`src_${s.book}`], `${item.id}: ${lang} name of ${s.book}`).toBeTruthy();
                     }
                 }
@@ -2106,10 +2106,10 @@ test.describe('Wird App E2E Tests', () => {
     test('116. Each language is a page of its own for a search engine', async ({page, request}) => {
         // The sitemap lists one page per language, and each page names itself as the canonical one.
         const xml = await (await request.get('/sitemap.xml')).text();
-        for (const loc of ['', '?lang=ar', '?lang=fr', '?lang=es', '?lang=it'])
+        for (const loc of ['', '?lang=ar', '?lang=fr', '?lang=es', '?lang=it', '?lang=id', '?lang=tr'])
             expect(xml).toContain(`<loc>https://wird.open-waqf.org/${loc}</loc>`);
 
-        for (const lang of ['ar', 'fr', 'es', 'it']) {
+        for (const lang of ['ar', 'fr', 'es', 'it', 'id', 'tr']) {
             await page.goto(`/?lang=${lang}`);
             await page.waitForSelector('.adhkar-card');
             await expect(page.locator('html')).toHaveAttribute('lang', lang);
