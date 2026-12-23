@@ -2132,7 +2132,7 @@ test.describe('Wird App E2E Tests', () => {
     });
 
     // ==========================================
-    // TRANSLATIONS CHECKED AGAINST PUBLISHED TEXTS (117–120)
+    // TRANSLATIONS CHECKED AGAINST PUBLISHED TEXTS (117–121)
     // ==========================================
     test('117. Translations say what the Arabic says (French tahlil and salawat, and four smaller wordings)', async ({page}) => {
         const data = await page.evaluate(async () => (await fetch('data.json')).json());
@@ -2281,5 +2281,30 @@ test.describe('Wird App E2E Tests', () => {
         expect(morningIds).toContain('shukr-morning');
         expect(morningIds).not.toContain('shukr-evening');
         expect(morningIds).not.toContain('tawheed-3-evening');
+    });
+
+    test('121. A reward line quotes its hadith word for word', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const byId = Object.fromEntries(data.map((x) => [x.id, x]));
+        // Abu Dawud 5088.
+        expect(byId['protect-1'].benefit.ar).toBe('لَمْ تُصِبْهُ فَجْأَةُ بَلَاءٍ');
+        // At-Tirmidhi 3604.
+        expect(byId['protect-evening'].benefit.ar).toBe('لَمْ يَضُرَّهُ حُمَةٌ تِلْكَ اللَّيْلَةَ');
+        // Muslim 2692.
+        expect(byId['count-2'].benefit.ar).toBe('لَمْ يَأْتِ أَحَدٌ يَوْمَ الْقِيَامَةِ بِأَفْضَلَ مِمَّا جَاءَ بِهِ إِلَّا أَحَدٌ قَالَ مِثْلَ مَا قَالَ أَوْ زَادَ عَلَيْهِ');
+        // Al-Bukhari 6403.
+        expect(byId['count-la-ilaha'].benefit.ar).toBe('وَكَانَتْ لَهُ حِرْزًا مِنَ الشَّيْطَانِ يَوْمَهُ ذَلِكَ حَتَّى يُمْسِيَ');
+        expect(byId['count-la-ilaha'].benefit.en).toBe('It will be a protection for him from Satan that day, until evening.');
+        // Abu Dawud 5069.
+        for (const id of ['tawheed-3', 'tawheed-3-evening']) {
+            expect(byId[id].benefit.ar, id).toBe('فَإِنْ قَالَهَا أَرْبَعًا أَعْتَقَهُ اللَّهُ مِنَ النَّارِ');
+        }
+        // Al-Bukhari 6318.
+        for (const id of ['sleep-tasbih-1', 'sleep-tasbih-2', 'sleep-tasbih-3']) {
+            expect(byId[id].benefit.ar, id).toContain('فَهَذَا خَيْرٌ لَكُمَا مِنْ خَادِمٍ');
+        }
+        // "Barā'ah" from shirk is a disavowal of it, not innocence.
+        expect(byId['sleep-kafirun'].benefit.it).not.toMatch(/innocenza/);
+        expect(byId['sleep-kafirun'].benefit.es).not.toMatch(/inocencia/);
     });
 });
