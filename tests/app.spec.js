@@ -2122,4 +2122,36 @@ test.describe('Wird App E2E Tests', () => {
         await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://wird.open-waqf.org/');
         await expect(page.locator('link[hreflang=en]')).toHaveAttribute('href', 'https://wird.open-waqf.org/');
     });
+
+    // ==========================================
+    // TRANSLATIONS CHECKED AGAINST PUBLISHED TEXTS (117–118)
+    // ==========================================
+    test('117. Translations say what the Arabic says (French tahlil and salawat, and four smaller wordings)', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const byId = Object.fromEntries(data.map((x) => [x.id, x]));
+        // "There is no deity but You": the old French said the opposite.
+        expect(byId['tawheed-1'].translation.fr).toContain('il n’y a pas de divinité en dehors de Toi');
+        for (const item of data) {
+            expect(item.translation.fr, item.id).not.toMatch(/divinité qu’en dehors/);
+        }
+        // "ṣalli ʿalā": pray upon the Prophet, not to him.
+        expect(byId['count-salawat'].translation.fr).toBe('Ô Allah, prie et salue sur notre Prophète Muhammad.');
+        // The help is the day's and the night's ("naṣrahu", "naṣrahā"), so no capital.
+        expect(byId['dua-1'].translation.fr).toContain('sa victoire, son secours, sa lumière');
+        expect(byId['dua-2'].translation.fr).toContain('sa victoire, son secours, sa lumière');
+        // One word for "al-ʿāfiyah", not two with a slash.
+        expect(byId['sleep-3'].translation.fr).toMatch(/je Te demande le bien-être\.$/);
+        for (const item of data) {
+            for (const lang of ['en', 'fr', 'it', 'es']) {
+                expect(item.translation[lang], `${item.id} ${lang}`).not.toContain(' / ');
+            }
+        }
+        expect(byId['count-istighfar'].translation.it).toBe('Chiedo perdono ad Allah e ritorno a Lui pentito.');
+        expect(byId['count-1'].translation.en).toContain('by His Pleasure');
+        expect(byId['quran-2'].transliteration).toContain('Allāhuṣ-ṣamad');
+        // Muslim 2262 says "spit", with no "lightly".
+        for (const lang of ['en', 'fr', 'it', 'es']) {
+            expect(byId['sleep-bad-dream'].translation[lang], lang).not.toMatch(/lightly|légèrement|leggermente|ligeramente/);
+        }
+    });
 });
