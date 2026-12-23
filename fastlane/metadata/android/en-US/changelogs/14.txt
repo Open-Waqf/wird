@@ -1,0 +1,7 @@
+• Qur'an passages now use named translations from QuranEnc.com, with source and version shown
+• French, Italian and English translations corrected
+• New: the thanks dhikr for morning and evening, and the evening form of the witness dhikr
+• Source links open the narration with the exact wording
+• Menus in Indonesian and Turkish
+• Fix: the list could not scroll after Back from Settings
+• Smaller app
