@@ -1666,13 +1666,21 @@ test.describe('Wird App E2E Tests', () => {
                 value: {writeText: async (t) => { window.__copied = t; }},
             });
         });
-        await page.locator('.adhkar-card .btn-copy').first().click();
-        await expect.poll(() => page.evaluate(() => window.__copied)).not.toBeNull();
-
-        const copied = await page.evaluate(() => window.__copied);
-        const lines = copied.split('\n\n');
+        const copyOf = async (id) => {
+            await page.evaluate(() => { window.__copied = null; });
+            await page.locator('.adhkar-card', {has: page.locator(`[data-id="${id}"]`)}).locator('.btn-copy').click();
+            await expect.poll(() => page.evaluate(() => window.__copied)).not.toBeNull();
+            return (await page.evaluate(() => window.__copied)).split('\n\n');
+        };
+        const lines = await copyOf('tawheed-1');
         expect(lines).toHaveLength(3);
         for (const line of lines) expect(line).toBe(line.trim());
+
+        // A Qur'an card adds a fourth part: whose translation it is.
+        const quran = await copyOf('quran-1');
+        expect(quran).toHaveLength(4);
+        expect(quran[3]).toMatch(/^Translation: Rowwad Translation Center · QuranEnc\.com v\d+\.\d+\.\d+$/);
+        for (const line of quran) expect(line).toBe(line.trim());
     });
     // ==========================================
     // SOURCES IN THE APP'S LANGUAGE (89–92)
@@ -2124,7 +2132,7 @@ test.describe('Wird App E2E Tests', () => {
     });
 
     // ==========================================
-    // TRANSLATIONS CHECKED AGAINST PUBLISHED TEXTS (117–118)
+    // TRANSLATIONS CHECKED AGAINST PUBLISHED TEXTS (117–119)
     // ==========================================
     test('117. Translations say what the Arabic says (French tahlil and salawat, and four smaller wordings)', async ({page}) => {
         const data = await page.evaluate(async () => (await fetch('data.json')).json());
@@ -2180,5 +2188,47 @@ test.describe('Wird App E2E Tests', () => {
         await page.goto('/?lang=ar&category=evening');
         await page.waitForSelector('.adhkar-card');
         await expect(sourceOf(page, 'dua-bika-amsayna')).toHaveText('الأدب المفرد 1199');
+    });
+
+    test('119. Qur\'an cards carry a named translation, with its source and version on the card', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const quranCards = ['quran-1', 'quran-baqarah', 'quran-2', 'quran-3', 'quran-4', 'sleep-kafirun'];
+        const langs = ['en', 'fr', 'it', 'es', 'id', 'tr'];
+        for (const item of data) {
+            if (!quranCards.includes(item.id)) {
+                expect(item.translation_credit, item.id).toBeUndefined();
+                continue;
+            }
+            for (const lang of langs) {
+                const text = item.translation[lang];
+                const credit = item.translation_credit?.[lang];
+                expect(credit?.by, `${item.id} ${lang}`).toBeTruthy();
+                expect(credit?.key, `${item.id} ${lang}`).toMatch(/^[a-z]+_[a-z]+$/);
+                expect(credit?.version, `${item.id} ${lang}`).toMatch(/^\d+\.\d+\.\d+$/);
+                // No footnote mark and no verse number: a card has no place for the notes.
+                expect(text, `${item.id} ${lang}`).not.toMatch(/\[\d+\]/);
+                expect(text, `${item.id} ${lang}`).not.toMatch(/(^|\n)\s*\d+\./);
+            }
+        }
+        const byId = Object.fromEntries(data.map((x) => [x.id, x]));
+        // The text is the publisher's, word for word.
+        expect(byId['quran-1'].translation.en).toMatch(/^Allah: none has the right to be worshiped except Him, the Ever-Living, All-Sustaining\./);
+        expect(byId['quran-2'].translation.fr).toBe('Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.\nDis : « Allah est la seule et unique divinité. Allah est le Maître dont nul ne peut se passer. Il n’a pas engendré, ni été Lui-même engendré. Et nul dans Sa création n’est à même de L’égaler. »');
+
+        const creditOf = (id) => page.locator('.adhkar-card', {has: page.locator(`[data-id="${id}"]`)}).locator('.translation-credit');
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(creditOf('quran-1')).toHaveText('Translation: Rowwad Translation Center · QuranEnc.com v' + byId['quran-1'].translation_credit.en.version);
+        // A hadith card has no such line.
+        await expect(creditOf('tawheed-1')).toHaveCount(0);
+
+        await page.goto('/?lang=fr&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(creditOf('quran-1')).toHaveText('Traduction : Rachid Maach · QuranEnc.com v' + byId['quran-1'].translation_credit.fr.version);
+
+        // Arabic shows no translation, so no credit line either.
+        await page.goto('/?lang=ar&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('.translation-credit')).toHaveCount(0);
     });
 });

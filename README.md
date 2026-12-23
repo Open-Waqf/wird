@@ -236,6 +236,13 @@ Each Dhikr in `www/data.json` has a `source` list. The app shows it in the user'
 * `"read": [{"surah": 32}, {"surah": 3, "ayah": "190-200"}]` (optional) lists the surahs or verses a card asks you
   to read. Each shows as a button that opens it on quran.com. The surah's name is `qname_<number>` in
   `www/strings.json`, in every language.
+* The translation of the six Qur'an cards (Ayat al-Kursi, the end of al-Baqarah, al-Ikhlas, al-Falaq, an-Nas,
+  al-Kafirun) comes from [QuranEnc.com](https://quranenc.com), one named translation per language: Rowwad
+  Translation Center (English, Italian, Turkish), Rachid Maach (French), Muhammad Isa García (Spanish), Sabiq
+  Company (Indonesian). The text is copied as it is; only the verse numbers and the footnote marks are left out.
+  `translation_credit` holds the translator, the QuranEnc key and the version for each language, and the card
+  shows them under the translation. Never edit these texts by hand: run `node scripts/quran-translations.mjs`,
+  which fetches the latest version and rewrites them.
 * Cards show in the order of `www/data.json`: Qur'an, tawhid, protection, du'as, then the long counts. Sleep
   follows the order of Hisn al-Muslim (chapter "Adhkar an-nawm"), with Surat al-Kafirun last ("then sleep at its
   end", Abu Dawud 5055). A card in several categories has one place in the file, so move shared cards with care.

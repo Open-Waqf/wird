@@ -95,6 +95,21 @@ export function syncNavEffects() {
 // "صحيح البخاري 6312؛ صحيح مسلم 2711". Book names come from strings.json (src_*);
 // numbers stay in Western digits in every language. Data without a structured
 // source (older data.json) falls back to its English "reference".
+// The language a card's translation is shown in: the user's, or English when the card has none.
+export function translationLang(item, lang = App.currentLang) {
+    return item?.translation?.[lang] ? lang : "en";
+}
+
+// "Translation: Rowwad Translation Center · QuranEnc.com v1.0.22" for a text taken from
+// QuranEnc, which asks for its name and the version to be shown. Empty for every other card.
+export function translationCredit(item, lang = App.currentLang) {
+    const shown = translationLang(item, lang);
+    const credit = item?.translation_credit?.[shown];
+    if (!credit?.by || !credit?.version) return "";
+    const pattern = App.uiStrings?.[lang]?.translation_credit ?? App.uiStrings?.en?.translation_credit ?? "";
+    return pattern.replace("{by}", credit.by).replace("{version}", credit.version);
+}
+
 export function formatSource(item, lang = App.currentLang) {
     const sources = Array.isArray(item?.source) ? item.source : [];
     if (sources.length === 0) return item?.reference || "";

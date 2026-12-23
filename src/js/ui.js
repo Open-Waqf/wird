@@ -1,7 +1,7 @@
 // ==========================================
 // UI — Rendering, interactions, dialogs, audio, translations
 // ==========================================
-import { countsForCompletion } from './utils.js';
+import { countsForCompletion, translationCredit } from './utils.js';
 
 export function createUI(getDeps) {
     const el = (id) => document.getElementById(id);
@@ -615,6 +615,8 @@ export function createUI(getDeps) {
 
             const t = item.translation?.[App.currentLang] || item.translation?.en || "";
             if (t) parts.push(t);
+            const credit = translationCredit(item);
+            if (t && credit) parts.push(credit);
 
             parts.push(this.buildShareUrl(item));
 
@@ -974,11 +976,13 @@ export function createUI(getDeps) {
 
             const displayTransliteration = highlightText(item.transliteration, App.searchQuery);
             const displayTranslation = highlightText(item.translation?.[App.currentLang] || item.translation?.en || "", App.searchQuery);
+            const displayCredit = translationCredit(item);
 
             const detailsHtml = !isAr ? `
                 <div class="details-content ${App.showDetails ? "open" : ""}">
                   <p class="text-emerald-600 dark:text-emerald-400 text-sm italic mb-3">${displayTransliteration}</p>
-                  <p class="text-slate-600 dark:text-slate-300 text-sm mb-5" dir="${isAr ? "rtl" : "ltr"}">${displayTranslation}</p>
+                  <p class="translation-text text-slate-600 dark:text-slate-300 text-sm whitespace-pre-line ${displayCredit ? "mb-2" : "mb-5"}" dir="${isAr ? "rtl" : "ltr"}">${displayTranslation}</p>
+                  ${displayCredit ? `<p class="translation-credit text-[10px] tracking-wide text-slate-400 dark:text-slate-500 mb-5 select-none" dir="ltr">${escapeHTML(displayCredit)}</p>` : ""}
                 </div>
             ` : "";
 
@@ -1167,7 +1171,7 @@ export function createUI(getDeps) {
                     // one blank line apart.
                     const parts = [item.arabic];
                     if (App.currentLang !== "ar") {
-                        parts.push(item.transliteration, item.translation?.[App.currentLang] || item.translation?.en || "");
+                        parts.push(item.transliteration, item.translation?.[App.currentLang] || item.translation?.en || "", translationCredit(item));
                     }
                     const textToCopy = parts.filter((p) => p && p.trim()).join("\n\n");
 
