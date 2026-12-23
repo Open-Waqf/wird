@@ -1043,6 +1043,114 @@
     }
   },
   {
+    "id": "tawheed-3-evening",
+    "category": [
+      "evening"
+    ],
+    "is_kids": false,
+    "arabic": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ.",
+    "transliteration": "Allāhumma innī amsaytu ush-hiduka, wa ush-hidu ḥamalata `arshika, wa malā'ikataka, wa jamī`a khalqika, annaka antallāhu lā ilāha illā ant, waḥdaka lā sharīka lak, wa anna Muḥammadan `abduka wa rasūluk.",
+    "translation": {
+      "en": "O Allah, I have entered the evening and I call upon You to witness, and I call upon the bearers of Your Throne to witness, and Your angels and all of Your creation, that You are Allah, there is no deity except You alone, without partner, and that Muhammad is Your servant and Your Messenger.",
+      "fr": "Ô Allah, au soir je Te prends à témoin, et je prends à témoin les porteurs de Ton Trône, Tes anges et l’ensemble de Tes créatures, que Tu es Allah : il n’y a pas de divinité en dehors de Toi, seul, sans associé, et que Muhammad est Ton serviteur et Ton Messager.",
+      "it": "O Allah, entro nella sera chiamando Te a testimone, e chiamando a testimoni i portatori del Tuo Trono, i Tuoi angeli e tutto il creato, che Tu sei Allah, non c'è dio all'infuori di Te, Unico senza associati, e che Muhammad è il Tuo servo e il Tuo Messaggero.",
+      "es": "Oh Allah, entro en la noche poniéndote por testigo, y poniendo por testigos a los portadores de Tu Trono, a Tus ángeles y a toda Tu creación, de que Tú eres Allah, no hay más dios que Tú, Único sin asociados, y que Muhammad es Tu siervo y Tu Mensajero."
+    },
+    "repeat": 4,
+    "reference": "Abu Dawud 5069; Hisn al-Muslim 80",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5069"
+      },
+      {
+        "book": "hisn",
+        "number": "80"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn:80",
+    "audio_url": "",
+    "benefit": {
+      "ar": "فَإِنْ قَالَهَا أَرْبَعًا أَعْتَقَهُ اللَّهُ مِنَ النَّارِ",
+      "en": "Whoever says it four times, Allah frees him from the Fire.",
+      "fr": "Celui qui la prononce quatre fois, Allah l’affranchit du Feu.",
+      "it": "Chiunque lo dica quattro volte, Allah lo libera dal Fuoco.",
+      "es": "Quien lo diga cuatro veces, Allah lo liberará del Fuego."
+    }
+  },
+  {
+    "id": "shukr-morning",
+    "category": [
+      "morning"
+    ],
+    "is_kids": false,
+    "arabic": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+    "transliteration": "Allāhumma mā aṣbaḥa bī min ni`matin aw bi-aḥadin min khalqik, fa-minka waḥdaka lā sharīka lak, fa-lakal-ḥamdu wa lakash-shukr.",
+    "translation": {
+      "en": "O Allah, whatever blessing I or any of Your creation have this morning is from You alone, without partner. Yours is the praise and Yours is the thanks.",
+      "fr": "Ô Allah, tout bienfait dont je jouis ce matin, ou dont jouit l’une de Tes créatures, vient de Toi seul, sans associé. À Toi la louange et à Toi la gratitude.",
+      "it": "O Allah, ogni grazia di cui godo questa mattina, io o una qualunque delle Tue creature, viene da Te solo, senza associati. A Te la lode e a Te la gratitudine.",
+      "es": "Oh Allah, toda bendición con la que he amanecido, yo o cualquiera de Tus criaturas, proviene de Ti, Único, sin copartícipes. Tuya es la alabanza y Tuyo el agradecimiento."
+    },
+    "repeat": 1,
+    "reference": "Abu Dawud 5073; Hisn al-Muslim 81",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5073"
+      },
+      {
+        "book": "hisn",
+        "number": "81"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn:81",
+    "audio_url": "",
+    "benefit": {
+      "ar": "فَقَدْ أَدَّى شُكْرَ يَوْمِهِ",
+      "en": "He has given the thanks due for his day.",
+      "fr": "Il s’est acquitté de la gratitude due pour sa journée.",
+      "it": "Ha reso il ringraziamento dovuto per il suo giorno.",
+      "es": "Habrá cumplido con el agradecimiento de su día."
+    }
+  },
+  {
+    "id": "shukr-evening",
+    "category": [
+      "evening"
+    ],
+    "is_kids": false,
+    "arabic": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+    "transliteration": "Allāhumma mā amsā bī min ni`matin aw bi-aḥadin min khalqik, fa-minka waḥdaka lā sharīka lak, fa-lakal-ḥamdu wa lakash-shukr.",
+    "translation": {
+      "en": "O Allah, whatever blessing I or any of Your creation have this evening is from You alone, without partner. Yours is the praise and Yours is the thanks.",
+      "fr": "Ô Allah, tout bienfait dont je jouis ce soir, ou dont jouit l’une de Tes créatures, vient de Toi seul, sans associé. À Toi la louange et à Toi la gratitude.",
+      "it": "O Allah, ogni grazia di cui godo questa sera, io o una qualunque delle Tue creature, viene da Te solo, senza associati. A Te la lode e a Te la gratitudine.",
+      "es": "Oh Allah, toda bendición con la que he anochecido, yo o cualquiera de Tus criaturas, proviene de Ti, Único, sin copartícipes. Tuya es la alabanza y Tuyo el agradecimiento."
+    },
+    "repeat": 1,
+    "reference": "Abu Dawud 5073; Hisn al-Muslim 81",
+    "source": [
+      {
+        "book": "abudawud",
+        "number": "5073"
+      },
+      {
+        "book": "hisn",
+        "number": "81"
+      }
+    ],
+    "verify_url": "https://sunnah.com/hisn:81",
+    "audio_url": "",
+    "benefit": {
+      "ar": "فَقَدْ أَدَّى شُكْرَ لَيْلَتِهِ",
+      "en": "He has given the thanks due for his night.",
+      "fr": "Il s’est acquitté de la gratitude due pour sa nuit.",
+      "it": "Ha reso il ringraziamento dovuto per la sua notte.",
+      "es": "Habrá cumplido con el agradecimiento de su noche."
+    }
+  },
+  {
     "id": "protect-1",
     "category": [
       "morning",

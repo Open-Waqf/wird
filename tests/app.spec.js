@@ -2132,7 +2132,7 @@ test.describe('Wird App E2E Tests', () => {
     });
 
     // ==========================================
-    // TRANSLATIONS CHECKED AGAINST PUBLISHED TEXTS (117–119)
+    // TRANSLATIONS CHECKED AGAINST PUBLISHED TEXTS (117–120)
     // ==========================================
     test('117. Translations say what the Arabic says (French tahlil and salawat, and four smaller wordings)', async ({page}) => {
         const data = await page.evaluate(async () => (await fetch('data.json')).json());
@@ -2230,5 +2230,56 @@ test.describe('Wird App E2E Tests', () => {
         await page.goto('/?lang=ar&category=morning');
         await page.waitForSelector('.adhkar-card');
         await expect(page.locator('.translation-credit')).toHaveCount(0);
+    });
+
+    test('120. Evening has its own form of the witness dhikr, and both lists have the thanks dhikr of Hisn al-Muslim 81', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const byId = Object.fromEntries(data.map((x) => [x.id, x]));
+        const ids = data.map((x) => x.id);
+
+        // Hisn al-Muslim 80: "aṣbaḥtu" in the morning, "amsaytu" in the evening. Nothing else differs.
+        const witness = byId['tawheed-3-evening'];
+        expect(witness.category).toEqual(['evening']);
+        expect(witness.arabic).toBe(byId['tawheed-3'].arabic.replace('أَصْبَحْتُ', 'أَمْسَيْتُ'));
+        expect(witness.arabic).not.toBe(byId['tawheed-3'].arabic);
+        expect(witness.repeat).toBe(4);
+        expect(witness.verify_url).toBe('https://sunnah.com/hisn:80');
+        expect(ids.indexOf('tawheed-3-evening')).toBe(ids.indexOf('tawheed-3') + 1);
+
+        // Hisn al-Muslim 81: "mā aṣbaḥa bī" in the morning, "mā amsā bī" in the evening.
+        const morning = byId['shukr-morning'];
+        const evening = byId['shukr-evening'];
+        expect(morning.category).toEqual(['morning']);
+        expect(evening.category).toEqual(['evening']);
+        expect(morning.arabic).toBe('اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.');
+        expect(evening.arabic).toBe(morning.arabic.replace('مَا أَصْبَحَ بِي', 'مَا أَمْسَى بِي'));
+        expect(evening.arabic).not.toBe(morning.arabic);
+        expect(morning.benefit.ar).toBe('فَقَدْ أَدَّى شُكْرَ يَوْمِهِ');
+        expect(evening.benefit.ar).toBe('فَقَدْ أَدَّى شُكْرَ لَيْلَتِهِ');
+        for (const item of [witness, morning, evening]) {
+            for (const lang of ['en', 'fr', 'it', 'es']) {
+                expect(item.translation[lang], `${item.id} ${lang}`).toBeTruthy();
+                expect(item.benefit[lang], `${item.id} ${lang}`).toBeTruthy();
+            }
+            expect(item.transliteration, item.id).toBeTruthy();
+        }
+
+        const shown = async () => page.locator('.adhkar-card .btn-copy').evaluateAll(() =>
+            [...document.querySelectorAll('.adhkar-card [data-id]')].map((el) => el.dataset.id));
+        await page.goto('/?lang=en&category=evening');
+        await page.waitForSelector('.adhkar-card');
+        const eveningIds = await shown();
+        expect(eveningIds).toContain('tawheed-3-evening');
+        expect(eveningIds).toContain('shukr-evening');
+        expect(eveningIds).not.toContain('tawheed-3');
+        expect(eveningIds).not.toContain('shukr-morning');
+        await expect(sourceOf(page, 'shukr-evening')).toHaveText('Abu Dawud 5073; Hisn al-Muslim 81');
+
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        const morningIds = await shown();
+        expect(morningIds).toContain('shukr-morning');
+        expect(morningIds).not.toContain('shukr-evening');
+        expect(morningIds).not.toContain('tawheed-3-evening');
     });
 });
