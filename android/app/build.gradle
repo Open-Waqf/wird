@@ -45,9 +45,8 @@ android {
         // Both builds are shrunk by R8, which removes unused library code. "Wird Dev" loses
         // the same code as the app that ships, so a plugin broken by shrinking shows up on
         // the phone. Only the release also renames and optimizes what is left.
-        // TURNED ON IN DEC 2026 AND NOT TESTED ON A PHONE YET. Before the next release:
-        // install "Wird Dev", try every native feature by hand, and measure cold start.
-        // If a plugin breaks, add a keep rule to proguard-rules.pro. Then delete these 3 lines.
+        // Checked on a phone in Dec 2026 (plugins, reminders, widgets update, cold start).
+        // If a plugin breaks after an update, add a keep rule to proguard-rules.pro.
         debug {
             applicationIdSuffix ".dev"
             versionNameSuffix "-dev"
