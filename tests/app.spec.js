@@ -2154,4 +2154,31 @@ test.describe('Wird App E2E Tests', () => {
             expect(byId['sleep-bad-dream'].translation[lang], lang).not.toMatch(/lightly|légèrement|leggermente|ligeramente/);
         }
     });
+
+    test('118. A source link opens a page that has the dhikr word for word', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const byId = Object.fromEntries(data.map((x) => [x.id, x]));
+        // Morning "an-nushūr", evening "al-maṣīr": al-Adab al-Mufrad 1199. Tirmidhi 3391 has them the other way round.
+        expect(byId['dua-bika-asbahna'].arabic).toMatch(/النُّشُورُ$/);
+        expect(byId['dua-bika-amsayna'].arabic).toMatch(/الْمَصِيرُ$/);
+        expect(byId['dua-bika-asbahna'].verify_url).toBe('https://sunnah.com/adab:1199');
+        expect(byId['dua-bika-amsayna'].verify_url).toBe('https://sunnah.com/adab:1199');
+        expect(byId['dua-bika-asbahna'].source).toEqual([{book: 'adab', number: '1199'}, {book: 'abudawud', number: '5068'}]);
+        expect(byId['dua-bika-amsayna'].source).toEqual([{book: 'adab', number: '1199'}]);
+        // "wal-bukhli wal-jubn" in this order: Bukhari 6363.
+        expect(byId['dua-anxiety'].verify_url).toBe('https://sunnah.com/bukhari:6363');
+        expect(byId['dua-anxiety'].source).toEqual([{book: 'bukhari', number: '6363'}]);
+        // "aslamtu nafsī ilayk": Bukhari 6313.
+        expect(byId['sleep-2'].verify_url).toBe('https://sunnah.com/bukhari:6313');
+        expect(byId['sleep-2'].source[0]).toEqual({book: 'bukhari', number: '6313'});
+        // The last clause ("wa an aqtarifa...") is in Tirmidhi 3529.
+        expect(byId['dua-alim-ghayb'].source).toContainEqual({book: 'tirmidhi', number: '3529'});
+
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(sourceOf(page, 'dua-bika-asbahna')).toHaveText('Al-Adab al-Mufrad 1199; Abu Dawud 5068');
+        await page.goto('/?lang=ar&category=evening');
+        await page.waitForSelector('.adhkar-card');
+        await expect(sourceOf(page, 'dua-bika-amsayna')).toHaveText('الأدب المفرد 1199');
+    });
 });

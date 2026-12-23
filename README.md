@@ -228,7 +228,7 @@ Each Dhikr in `www/data.json` has a `source` list. The app shows it in the user'
 "verify_url": "https://sunnah.com/bukhari:2311"
 ```
 
-* `book` is one of `quran`, `bukhari`, `muslim`, `abudawud`, `tirmidhi`, `ibnmajah`, `hakim`, `hisn`. Each has a
+* `book` is one of `quran`, `bukhari`, `muslim`, `abudawud`, `tirmidhi`, `ibnmajah`, `ahmad`, `hakim`, `adab` (al-Adab al-Mufrad), `hisn`. Each has a
   `src_<book>` name in `www/strings.json`, in every language.
 * Numbers are the sunnah.com numbers, always written with Western digits.
 * `verify_url` opens the exact page of the first hadith source.

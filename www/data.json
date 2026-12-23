@@ -1043,6 +1043,10 @@
         "number": "3392"
       },
       {
+        "book": "tirmidhi",
+        "number": "3529"
+      },
+      {
         "book": "abudawud",
         "number": "5067"
       }
@@ -1071,18 +1075,18 @@
       "es": "Oh Allah, someto mi alma a Ti, confío mis asuntos a Ti, vuelvo mi rostro hacia Ti y me apoyo en Ti, con esperanza y temor de Ti. No hay refugio ni escapatoria de Ti sino hacia Ti. Creo en Tu Libro que has revelado y en Tu Profeta a quien has enviado."
     },
     "repeat": 1,
-    "reference": "Al-Bukhari 247",
+    "reference": "Al-Bukhari 6313",
     "source": [
       {
         "book": "bukhari",
-        "number": "247"
+        "number": "6313"
       },
       {
         "book": "muslim",
         "number": "2710"
       }
     ],
-    "verify_url": "https://sunnah.com/bukhari:247",
+    "verify_url": "https://sunnah.com/bukhari:6313",
     "audio_url": "",
     "benefit": {
       "ar": "فَإِنْ مُتَّ مُتَّ عَلَى الْفِطْرَةِ",
@@ -1148,18 +1152,18 @@
       "es": "Oh Allah, por Ti entramos en la mañana, y por Ti entramos en la tarde; por Ti vivimos y por Ti morimos, y a Ti es la resurrección."
     },
     "repeat": 1,
-    "reference": "At-Tirmidhi 3391",
+    "reference": "Al-Adab al-Mufrad 1199",
     "source": [
       {
-        "book": "tirmidhi",
-        "number": "3391"
+        "book": "adab",
+        "number": "1199"
       },
       {
         "book": "abudawud",
         "number": "5068"
       }
     ],
-    "verify_url": "https://sunnah.com/tirmidhi:3391",
+    "verify_url": "https://sunnah.com/adab:1199",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -1183,14 +1187,14 @@
       "es": "Oh Allah, por Ti entramos en la tarde, y por Ti entramos en la mañana; por Ti vivimos y por Ti morimos, y a Ti es el retorno final."
     },
     "repeat": 1,
-    "reference": "At-Tirmidhi 3391",
+    "reference": "Al-Adab al-Mufrad 1199",
     "source": [
       {
-        "book": "tirmidhi",
-        "number": "3391"
+        "book": "adab",
+        "number": "1199"
       }
     ],
-    "verify_url": "https://sunnah.com/tirmidhi:3391",
+    "verify_url": "https://sunnah.com/adab:1199",
     "audio_url": "",
     "benefit": {
       "en": "",
@@ -1349,14 +1353,14 @@
       "es": "Oh Allah, me refugio en Ti de la ansiedad y la tristeza, la debilidad y la pereza, la avaricia y la cobardía, la carga de la deuda y el dominio de los hombres."
     },
     "repeat": 1,
-    "reference": "Al-Bukhari 6369",
+    "reference": "Al-Bukhari 6363",
     "source": [
       {
         "book": "bukhari",
-        "number": "6369"
+        "number": "6363"
       }
     ],
-    "verify_url": "https://sunnah.com/bukhari:6369",
+    "verify_url": "https://sunnah.com/bukhari:6363",
     "audio_url": "",
     "benefit": {
       "en": "",
