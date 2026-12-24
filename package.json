@@ -1,7 +1,7 @@
 {
   "name": "wird",
   "version": "1.79",
-  "description": "**Open Source, Offline-First Islamic Adhkar**",
+  "description": "Free, offline-first Islamic adhkar",
   "main": "index.js",
   "scripts": {
     "build": "npm run build:js && npm run build:css && npm run build:sw",

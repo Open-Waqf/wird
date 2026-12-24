@@ -8,7 +8,7 @@ Wird (وِرد) is a lightweight, privacy-focused Adhkar and Dua application bui
 • <b>Focus Mode:</b> A dedicated Tasbih mode for long counts, allowing you to focus entirely on the Dhikr with full-screen interactions.
 • <b>OLED Dark Mode:</b> A true black theme designed to save battery and provide comfort during night-time use (Sleep/Waking Adhkar).
 • <b>Multi-Language Support:</b> Available in Arabic, English, French, Spanish, and Italian.
-• <b>Open Source & Transparent:</b> As an Open Waqf project, the source code is public and auditable, ensuring the app remains free and community-driven forever.
+• <b>Transparent:</b> As an Open Waqf project, the source code is public and auditable, ensuring the app remains free and community-driven forever.
 
 <b>The Open Waqf Philosophy:</b>
 Wird is part of the Open Waqf initiative, which aims to build high-quality Islamic software that respects the user's digital rights. We believe that tools for worship should be free of commercial influence and data mining.

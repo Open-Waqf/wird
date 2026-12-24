@@ -1,6 +1,6 @@
 # Wird (وِرد)
 
-**Open Source, Offline-First Islamic Adhkar**
+**Free, Offline-First Islamic Adhkar**
 
 **Wird** is a privacy-focused Progressive Web App (PWA) and Android application designed to help you read your daily
 Adhkar (supplications) without distractions. It works 100% offline, contains zero ads, tracks no personal data, and
