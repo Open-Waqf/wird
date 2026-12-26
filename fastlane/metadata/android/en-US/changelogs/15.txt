@@ -1,0 +1,7 @@
+• New: full screen, one dhikr at a time. Use the button, or keep it always on in Settings
+• New: choose the main colour: green, blue, violet or copper
+• Backup: save the file where you want. Reminders come back after a restore
+• Shared links open the right dhikr, in your language
+• No bright flash when a dark Wird opens
+• Clearer category bar
+• Needs Android 8 or newer

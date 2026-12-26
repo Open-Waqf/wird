@@ -1,6 +1,6 @@
 {
   "name": "wird",
-  "version": "1.79",
+  "version": "1.80",
   "description": "Free, offline-first Islamic adhkar",
   "main": "index.js",
   "scripts": {
