@@ -105,8 +105,10 @@ public class TasbeehWidgetTest {
                 {"sleep-tasbih-1", "33"}, {"sleep-tasbih-2", "33"}, {"sleep-tasbih-3", "34"},
                 {"count-2", "100"}, {"count-istighfar", "100"}, {"count-la-ilaha", "100"},
         };
+        // Up to the next dhikr ("  {" at the start of a line). Not up to the next "id": that is
+        // also the key of the Indonesian translation.
         for (String[] e : expected) {
-            Matcher m = Pattern.compile("\"id\"\\s*:\\s*\"" + e[0] + "\"(?:(?!\"id\").)*?\"repeat\"\\s*:\\s*(\\d+)", Pattern.DOTALL).matcher(json);
+            Matcher m = Pattern.compile("\"id\"\\s*:\\s*\"" + e[0] + "\"(?:(?!\n  \\{).)*?\"repeat\"\\s*:\\s*(\\d+)", Pattern.DOTALL).matcher(json);
             assertTrue("missing in data.json: " + e[0], m.find());
             assertEquals("repeat of " + e[0], e[1], m.group(1));
         }
