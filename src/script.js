@@ -7,6 +7,7 @@ import { createReminders } from './js/reminders.js';
 import { createAudioController } from './js/audio.js';
 import { createUI } from './js/ui.js';
 import { createFocus } from './js/focus.js';
+import { createBigCard } from './js/bigcard.js';
 import { createBackup } from './js/backup.js';
 import { App } from './js/app.js';
 import { MAIN_CATEGORIES, el, connectStorage, syncNavEffects, isCategoryCompleteDynamic, normalizeText, escapeHTML, highlightText, formatShortDate, formatSource } from './js/utils.js';
@@ -156,6 +157,7 @@ import { wireGlobalListeners } from './js/listeners.js';
     // 7. FOCUS MODE
     // ==========================================
     const Focus = createFocus(() => ({ App, Storage, UI }));
+    const BigCard = createBigCard(() => ({ App, Prefs, UI, isNativeCapacitor, openExternal }));
 
     // ==========================================
     // 7.5. AUDIO CONTROLLER (Human Recitations)
@@ -227,11 +229,12 @@ import { wireGlobalListeners } from './js/listeners.js';
     // ==========================================
     // 8.5. REMINDERS & NOTIFICATIONS
     // ==========================================
-    const Reminders = createReminders(() => ({ App, Prefs, Storage, UI }));
+    const Reminders = createReminders(() => ({ App, Prefs, Storage, UI, BigCard }));
 
     // getDeps factory — passed to extracted modules that need runtime instances
     function getDeps() {
         return {
+            BigCard,
             App, Prefs, Storage, UI, Reminders, Focus, Backup,
             HapticsEngine, AudioController, Favorites, Streak,
             projectUrl
@@ -255,6 +258,7 @@ import { wireGlobalListeners } from './js/listeners.js';
         if (!App.searchQuery) App.currentCategory = categoryForNow();
         UI.updateCategoryUI();
         UI.render(false);
+        BigCard.refresh();
         Streak.refreshUI();
         syncNavEffects();
         setTimeout(() => UI.scrollToActiveCategory(), 300);
@@ -294,7 +298,8 @@ import { wireGlobalListeners } from './js/listeners.js';
             const urlParams = new URLSearchParams(window.location.search);
             const urlLang = urlParams.get('lang');
             if (urlLang && SUPPORTED_LANGS.has(urlLang)) {
-                await Prefs.set("userLang", urlLang);
+                // A shared dhikr opens in the sender's language, but the reader's own choice is kept.
+                if (!urlParams.has("adhkar")) await Prefs.set("userLang", urlLang);
                 App.currentLang = urlLang;
             }
 
@@ -309,6 +314,9 @@ import { wireGlobalListeners } from './js/listeners.js';
                     // Priority 1: Close Focus Modal
                     if (focusModal && !focusModal.classList.contains('hidden')) {
                         Focus.close();
+                    }
+                    else if (BigCard.isOpen()) {
+                        BigCard.close();
                     }
                     // Priority 2: Close Settings Modal
                     else if (isSettingsOpen()) {
@@ -379,6 +387,7 @@ import { wireGlobalListeners } from './js/listeners.js';
             // --- 5.5. Handle "Adhkar" Deep Links (Share URLs) ---
             const validCats = ["morning", "evening", "waking", "sleep", "favorites"];
             const adhkarId = urlParams.get("adhkar");
+            let sharedCat = null;
 
             if (adhkarId) {
                 const it = App.adhkarData.find((x) => x.id === adhkarId);
@@ -392,8 +401,8 @@ import { wireGlobalListeners } from './js/listeners.js';
 
                     // Set category based on the shared item (so it appears in the list)
                     const itemCats = Array.isArray(it.category) ? it.category : [it.category];
-                    const catFromItem = itemCats.find((c) => validCats.includes(c));
-                    if (catFromItem) App.currentCategory = catFromItem;
+                    const now = categoryForNow();
+                    sharedCat = itemCats.includes(now) ? now : itemCats.find((c) => validCats.includes(c));
 
                     // Remember the item to scroll to after render
                     App.pendingScrollToAdhkarId = adhkarId;
@@ -410,7 +419,7 @@ import { wireGlobalListeners } from './js/listeners.js';
                 App.currentCategory = shortcutCat;
                 window.history.replaceState({}, document.title, window.location.pathname);
             } else {
-                App.currentCategory = categoryForNow();
+                App.currentCategory = sharedCat || categoryForNow();
             }
 
             // --- 7. Setup External Links (Native vs Web) ---
@@ -503,24 +512,91 @@ import { wireGlobalListeners } from './js/listeners.js';
                 themeToggle.onclick = () => setTheme(isDark ? "light" : (Prefs.get("oledMode") === "true" ? "black" : "dark"));
             }
 
-            if (themePicker) {
-                const opts = () => [...themePicker.querySelectorAll(".theme-opt")];
-                themePicker.onclick = (e) => {
-                    const btn = e.target.closest(".theme-opt");
-                    if (btn) setTheme(btn.dataset.theme);
+            // Tap, or arrow keys, to choose in a row of role="radio" buttons.
+            function wireRadioGroup(group, choose) {
+                group.onclick = (e) => {
+                    const btn = e.target.closest('[role="radio"]');
+                    if (btn) choose(btn);
                 };
-                // Arrow keys move the choice, like a radio group.
-                themePicker.onkeydown = (e) => {
+                group.onkeydown = (e) => {
                     const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
                     if (!step) return;
                     e.preventDefault();
-                    const list = opts();
-                    const rtl = getComputedStyle(themePicker).direction === "rtl" && (e.key === "ArrowLeft" || e.key === "ArrowRight");
+                    const list = [...group.querySelectorAll('[role="radio"]')];
+                    const rtl = getComputedStyle(group).direction === "rtl" && (e.key === "ArrowLeft" || e.key === "ArrowRight");
                     const at = list.findIndex((b) => b.getAttribute("aria-checked") === "true");
                     const next = list[(at + (rtl ? -step : step) + list.length) % list.length];
-                    setTheme(next.dataset.theme).then(() => next.focus());
+                    choose(next).then(() => next.focus());
                 };
             }
+
+            // --- 8b. Main colour (green is the default; the colours are in www/style.css) ---
+            const accentPicker = el("accentPicker");
+            const ACCENTS = ["green", "blue", "violet", "copper"];
+
+            function applyAccent() {
+                const saved = Prefs.get("accentColour");
+                const accent = ACCENTS.includes(saved) ? saved : "green";
+                if (accent === "green") delete document.documentElement.dataset.accent;
+                else document.documentElement.dataset.accent = accent;
+                accentPicker?.querySelectorAll(".accent-opt").forEach((btn) => {
+                    const on = btn.dataset.accentChoice === accent;
+                    btn.setAttribute("aria-checked", String(on));
+                    btn.tabIndex = on ? 0 : -1;
+                });
+                // Read by the inline head script, so the next start has the right colour at once.
+                try {
+                    localStorage.setItem("accentColour", accent);
+                } catch (_) {}
+            }
+
+            async function setAccent(accent) {
+                await Prefs.set("accentColour", accent);
+                applyAccent();
+            }
+
+            if (accentPicker) wireRadioGroup(accentPicker, (btn) => setAccent(btn.dataset.accentChoice));
+            applyAccent();
+
+            if (themePicker) wireRadioGroup(themePicker, (btn) => setTheme(btn.dataset.theme));
+
+            // --- 8c. One big card ---
+            const bigCardBtn = el("bigCardBtn");
+            if (bigCardBtn) bigCardBtn.onclick = () => BigCard.open();
+            const bigCardToggle = el("bigCardToggle");
+            if (bigCardToggle) {
+                bigCardToggle.checked = Prefs.get("wird_big_card") === "true";
+                bigCardToggle.onchange = async (e) => {
+                    const on = e.target.checked;
+                    await Prefs.set("wird_big_card", String(on));
+                    // Show it at once, on the open list, instead of at the next category.
+                    // Not over a search or an empty list: there it starts with the next list.
+                    if (on && !bigCardBtn?.classList.contains("hidden")) {
+                        closeSettings();
+                        BigCard.open();
+                    }
+                };
+            }
+            const bigCardNextPicker = el("bigCardNextPicker");
+            const paintBigCardNext = () => {
+                const saved = Prefs.get("wird_big_card_next") === "auto" ? "auto" : "tap";
+                bigCardNextPicker?.querySelectorAll("[data-next]").forEach((btn) => {
+                    btn.setAttribute("aria-checked", String(btn.dataset.next === saved));
+                    btn.tabIndex = btn.dataset.next === saved ? 0 : -1;
+                });
+            };
+            if (bigCardNextPicker) wireRadioGroup(bigCardNextPicker, async (btn) => {
+                await Prefs.set("wird_big_card_next", btn.dataset.next);
+                paintBigCardNext();
+            });
+            paintBigCardNext();
+
+            const quranEncLink = el("quranEncLink");
+            if (quranEncLink) quranEncLink.onclick = (e) => {
+                if (!isNativeCapacitor()) return;
+                e.preventDefault();
+                openExternal(quranEncLink.href);
+            };
 
             systemDark?.addEventListener?.("change", () => {
                 if (themeChoice() === "system") applyTheme();
@@ -539,6 +615,8 @@ import { wireGlobalListeners } from './js/listeners.js';
             UI.applyUITranslations();
             UI.render(false);
             UI.updateCategoryUI();
+            // Before the page shows, so the list is not seen first. A shared dhikr opens in the list.
+            if (!App.pendingScrollToAdhkarId) BigCard.openIfWanted();
             // Reveal content now that translations + render are done (no language flash).
             document.body.classList.add("app-ready");
             // Seasonal decorations right after the first screen: the Hijri calendar costs
@@ -549,10 +627,9 @@ import { wireGlobalListeners } from './js/listeners.js';
             if (App.pendingScrollToAdhkarId) {
                 setTimeout(() => {
                     const id = App.pendingScrollToAdhkarId;
-                    const esc = (s) => (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/"/g, '\\"');
 
                     // Favorite button exists on every card and carries data-id
-                    const anyEl = document.querySelector(`[data-id="${esc(id)}"]`);
+                    const anyEl = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
                     const card = anyEl?.closest(".adhkar-card");
 
                     if (card) {

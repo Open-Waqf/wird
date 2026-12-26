@@ -366,8 +366,8 @@ test.describe('Wird App E2E Tests', () => {
         await page.reload();
         await page.waitForSelector('.adhkar-card');
 
-        // Waking tab should show the ring-2 completion indicator
-        await expect(page.locator('#btn-waking')).toHaveClass(/ring-2/);
+        // Waking tab should show the check mark
+        await expect(page.locator('#btn-waking')).toContainText('✓');
     });
 
     test('20. Streak value stored in preferences is displayed in settings', async ({page}) => {
@@ -992,6 +992,7 @@ test.describe('Wird App E2E Tests', () => {
         expect(b.favorites).toEqual(['morning-1']);
         expect(b.settings).toMatchObject({fontScale: '1.3', showDetails: 'false', wird_reminder_morning_time: '06:30'});
         expect(b.settings.wird_reminders_enabled).toBeUndefined();
+        expect(b.reminders).toBe(true);
         expect(b.streak).toMatchObject({wird_streak: '9', wird_last_active_date: 'Tue Feb 24 2026'});
         expect(b.state.completedIds).toEqual(['morning_a']); // kept for app versions before 1.74
     });
@@ -1595,7 +1596,7 @@ test.describe('Wird App E2E Tests', () => {
 
     test('84. Back before 3 AM nothing changes; back in the morning shows today, counts at 0', async ({page}) => {
         await openWithMovableClock(page, '2026-02-24T23:30:00');
-        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
+        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-700/);
         const firstCounter = page.locator('.adhkar-card .counter').first();
         await page.locator('.adhkar-card .counter-display').first().click();
         await expect(firstCounter).toHaveText('1');
@@ -1603,12 +1604,12 @@ test.describe('Wird App E2E Tests', () => {
         await page.evaluate(() => window.__setNow('2026-02-25T02:30:00')); // before 3 AM: same day
         await comeBack(page);
         await page.waitForTimeout(200);
-        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
+        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-700/);
         await expect(firstCounter).toHaveText('1');
 
         await page.evaluate(() => window.__setNow('2026-02-25T08:00:00'));
         await comeBack(page);
-        await expect(page.locator('#btn-morning')).toHaveClass(/bg-emerald-100/);
+        await expect(page.locator('#btn-morning')).toHaveClass(/bg-emerald-700/);
         await expect(firstCounter).toHaveText('0');
     });
 
@@ -1907,7 +1908,7 @@ test.describe('Wird App E2E Tests', () => {
         await page.waitForSelector('.adhkar-card');
         await searchFor(page, 'bismika allahumma');
         await cardOf(page, 'sleep-1').locator('.category-chip').click();
-        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-100/);
+        await expect(page.locator('#btn-sleep')).toHaveClass(/bg-emerald-700/);
         await expect(page.locator('#searchInput')).toHaveValue('');
         await expect(page.locator('.category-chip')).toHaveCount(0);
         await expect(cardOf(page, 'sleep-0')).toBeVisible(); // the whole Sleep list is back
@@ -2306,5 +2307,490 @@ test.describe('Wird App E2E Tests', () => {
         // "Barā'ah" from shirk is a disavowal of it, not innocence.
         expect(byId['sleep-kafirun'].benefit.it).not.toMatch(/innocenza/);
         expect(byId['sleep-kafirun'].benefit.es).not.toMatch(/inocencia/);
+    });
+
+    // Dec 2026: a finished category had a thick green ring and stood out more than the open one.
+    test('122. A finished category has only a check mark; the open one is the only solid one', async ({page}) => {
+        await page.evaluate(async () => {
+            const data = await (await fetch('/data.json')).json();
+            const ids = data.filter((it) => [].concat(it.category).includes('evening')).map((it) => `evening_${it.id}`);
+            const d = new Date();
+            d.setHours(d.getHours() - 3);
+            sessionStorage.setItem(`_cap_wird_data_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`,
+                JSON.stringify({completedIds: ids, categoriesDone: {}, cardCounts: {}}));
+        });
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await page.locator('#btn-morning').click();
+        await expect(page.locator('#btn-evening')).toContainText('✓');
+        await expect(page.locator('#btn-evening')).not.toHaveClass(/ring-|bg-emerald/);
+        await expect(page.locator('#btn-morning')).toHaveClass(/bg-emerald-700/);
+        await expect(page.locator('#category-nav-container .bg-emerald-700')).toHaveCount(1);
+    });
+
+    test('123. The main colour is saved, comes back at the next start and goes in the backup', async ({page}) => {
+        const colour = () => page.locator('#btn-morning').evaluate((b) => { b.style.transition = 'none'; return getComputedStyle(b).backgroundColor; });
+        await page.locator('#btn-morning').click();
+        const green = await colour();
+        await page.evaluate(() => document.getElementById('settingsBtn').click());
+        await page.waitForSelector('#settingsModal:not(.hidden)');
+        await expect(page.locator('[data-accent-choice="green"]')).toHaveAttribute('aria-checked', 'true');
+        await page.locator('[data-accent-choice="blue"]').click();
+        await expect(page.locator('html')).toHaveAttribute('data-accent', 'blue');
+        await page.keyboard.press('ArrowRight');
+        await expect(page.locator('html')).toHaveAttribute('data-accent', 'violet');
+        await expect(page.locator('[data-accent-choice="violet"]')).toBeFocused();
+        expect(await page.evaluate(() => sessionStorage.getItem('_cap_accentColour'))).toBe('violet');
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('html')).toHaveAttribute('data-accent', 'violet');
+        await page.locator('#btn-morning').click();
+        expect(await colour()).not.toBe(green);
+        await importBackup(page, {key: 'wird_backup', version: 2, date: '2026-02-20T09:00:00.000Z', settings: {accentColour: 'copper'}});
+        await expect(page.locator('html')).toHaveAttribute('data-accent', 'copper');
+        // An unknown value (a newer version, a damaged file) falls back to green.
+        await page.evaluate(() => sessionStorage.setItem('_cap_accentColour', 'pink'));
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('html')).not.toHaveAttribute('data-accent', /./);
+    });
+
+    // ==========================================
+    // ONE BIG CARD (124-128)
+    // ==========================================
+    const bigCount = (page) => page.locator('#bigCardCount');
+    const openBig = async (page, url = '/?lang=en&category=morning') => {
+        await page.goto(url);
+        await page.waitForSelector('.adhkar-card');
+        await page.locator('#bigCardBtn').click();
+        await expect(page.locator('#bigCard')).toBeVisible();
+    };
+    const tapBig = (page) => page.locator('#bigCardTitle').click();
+
+    test('124. One big card: a tap counts, a full count waits for a tap, fast taps never skip', async ({page}) => {
+        await openBig(page);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/1 \/ \d+/);
+        await tapBig(page); // Ayat al-Kursi: once
+        await expect(bigCount(page)).toHaveText('1');
+        await tapBig(page); // too fast: ignored
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 1 \//);
+        await expect(page.locator('#bigCardHint')).toHaveText('Tap for the next dhikr');
+        await page.waitForTimeout(900);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 1 \//); // never by itself
+        await tapBig(page);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 2 \//);
+        await expect(bigCount(page)).toHaveText('0');
+        await tapBig(page);
+        await page.locator('#bigCardPrev').click(); // back: still full, nothing is uncounted
+        await expect(bigCount(page)).toHaveText('1');
+
+        // Closed: the list shows the same counts, and they are saved.
+        await page.keyboard.press('Escape');
+        await expect(page.locator('#bigCard')).toBeHidden();
+        await expect(page.locator('.adhkar-card').nth(0)).toHaveClass(/card-done/);
+        await expect(page.locator('.adhkar-card').nth(1).locator('.counter')).toHaveText('1');
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('.adhkar-card').nth(1).locator('.counter')).toHaveText('1');
+        // It opens again where the user stopped.
+        await page.locator('#bigCardBtn').click();
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 2 \//);
+        await expect(bigCount(page)).toHaveText('1');
+    });
+
+    test('125. One big card goes on by itself when Settings say so', async ({page}) => {
+        await page.evaluate(() => document.getElementById('settingsBtn').click());
+        await page.waitForSelector('#settingsModal:not(.hidden)');
+        await expect(page.locator('[data-next="tap"]')).toHaveAttribute('aria-checked', 'true');
+        await page.locator('[data-next="auto"]').click();
+        await expect(page.locator('[data-next="auto"]')).toHaveAttribute('aria-checked', 'true');
+        await openBig(page);
+        await tapBig(page);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 2 \//);
+        await expect(bigCount(page)).toHaveText('0');
+        // Closing during the pause must not bring it back.
+        for (let i = 0; i < 3; i++) await tapBig(page);
+        await page.locator('#bigCardClose').click();
+        await page.waitForTimeout(900);
+        await expect(page.locator('#bigCard')).toBeHidden();
+    });
+
+    test('126. One big card finishes a category: check mark, streak and end screen, without the Sunnah cards', async ({page}) => {
+        const {ids, last} = await page.evaluate(async () => {
+            const data = await (await fetch('/data.json')).json();
+            const list = data.filter((it) => [].concat(it.category).includes('sleep') && it.type !== 'guidance');
+            return {ids: list.map((it) => it.id), last: list[list.length - 1]};
+        });
+        await page.evaluate(({ids}) => {
+            const d = new Date();
+            d.setHours(d.getHours() - 3);
+            sessionStorage.setItem(`_cap_wird_data_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`,
+                JSON.stringify({completedIds: ids.slice(0, -1).map((id) => `sleep_${id}`), categoriesDone: {}, cardCounts: {}}));
+        }, {ids});
+        await openBig(page, '/?lang=en&category=sleep');
+        await expect(page.locator('#bigCardTitle')).toHaveText(new RegExp(`${ids.length} / ${ids.length}`));
+        for (let i = 0; i < last.repeat; i++) await tapBig(page);
+        await expect(bigCount(page)).toHaveText(String(last.repeat));
+        await page.waitForTimeout(550);
+        await tapBig(page);
+        await expect(bigCount(page)).toHaveText('✓');
+        await tapBig(page);
+        await expect(page.locator('#bigCard')).toBeHidden();
+        await expect(page.locator('#btn-sleep')).toContainText('✓');
+        expect(await page.evaluate(() => sessionStorage.getItem('_cap_wird_streak'))).toBe('1');
+    });
+
+    test('127. "One big card" in Settings opens it at the start and on each category; a finished or searched list stays a list', async ({page}) => {
+        await page.evaluate(() => sessionStorage.setItem('_cap_wird_big_card', 'true'));
+        await page.goto('/?lang=en&category=morning');
+        await expect(page.locator('#bigCard')).toBeVisible();
+        await page.locator('#bigCardClose').click();
+        await page.locator('#btn-evening').click();
+        await expect(page.locator('#bigCard')).toBeVisible();
+        await expect(page.locator('#bigCardTitle')).toHaveText(/^Evening · 1 \//);
+        await page.locator('#bigCardClose').click();
+
+        await page.evaluate(async () => {
+            const data = await (await fetch('/data.json')).json();
+            const ids = data.filter((it) => [].concat(it.category).includes('morning')).map((it) => `morning_${it.id}`);
+            const d = new Date();
+            d.setHours(d.getHours() - 3);
+            sessionStorage.setItem(`_cap_wird_data_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`,
+                JSON.stringify({completedIds: ids, categoriesDone: {}, cardCounts: {}}));
+        });
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('#bigCard')).toBeHidden();
+        await page.locator('#searchToggleBtn').click();
+        await page.locator('#searchInput').fill('bukhari');
+        await expect(page.locator('#bigCardBtn')).toBeHidden();
+    });
+
+    test('128. One big card: a real finger swipe moves, in the reading direction, and never counts', async ({page}) => {
+        // Real touches through the browser: made-up pointer events passed while the swipe was
+        // broken on a phone (the browser took the movement for a scroll).
+        const cdp = await page.context().newCDPSession(page);
+        const swipe = async (dx) => {
+            const box = await page.locator('#bigCardArabic').boundingBox();
+            const x = box.x + box.width / 2 - dx / 2;
+            const y = Math.min(box.y + 40, 400);
+            await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y}]});
+            for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: x + dx * i / 10, y}]});
+            await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+        };
+        await openBig(page);
+        await swipe(-120);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 2 \//);
+        await swipe(120);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 1 \//);
+        await expect(bigCount(page)).toHaveText('0'); // a swipe is not a count
+        await page.keyboard.press('ArrowRight');
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 2 \//);
+        await page.keyboard.press('Enter');
+        await expect(bigCount(page)).toHaveText('1');
+
+        await openBig(page, '/?lang=ar&category=evening');
+        await swipe(120); // Arabic: forward is to the right
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 2 \//);
+        await page.keyboard.press('ArrowLeft');
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· 3 \//);
+        await expect(page.locator('#bigCardTranslation')).toBeHidden();
+    });
+
+    test('129. Android Back closes the big card and stays in the app', async ({page}) => {
+        await page.addInitScript(() => {
+            window.Capacitor.isNativePlatform = () => true;
+            window.Capacitor.Plugins.App = {
+                addListener: (name, fn) => { if (name === 'backButton') window.__back = fn; },
+                exitApp: () => { window.__exited = true; },
+            };
+        });
+        await openBig(page);
+        await page.evaluate(() => window.__back({canGoBack: false}));
+        await expect(page.locator('#bigCard')).toBeHidden();
+        expect(await page.evaluate(() => window.__exited)).toBeUndefined();
+        await expect(page.locator('body')).not.toHaveClass(/modal-open/);
+    });
+
+    // IslamHouse, Dec 2026: the notes we leave out must be reachable somewhere.
+    test('130. Settings link to the Qur\'an translation in use on QuranEnc.com; Arabic has no such row', async ({page}) => {
+        for (const [lang, key] of [['en', 'english_rwwad'], ['fr', 'french_rashid'], ['id', 'indonesian_sabiq']]) {
+            await page.goto(`/?lang=${lang}`);
+            await page.waitForSelector('.adhkar-card');
+            await expect(page.locator('#quranEncLink')).toHaveAttribute('href', `https://quranenc.com/${lang}/browse/${key}`);
+            await expect(page.locator('#quranEncLink')).not.toHaveClass(/hidden/);
+        }
+        await page.goto('/?lang=ar');
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('#quranEncLink')).toHaveClass(/hidden/);
+    });
+
+    test('131. HadeethEnc texts: Indonesian and Turkish only, each with its link, in the list and the big card', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        const from = data.filter((x) => x.hadeethenc);
+        const count = (lang) => from.filter((x) => x.hadeethenc[lang]).length;
+        expect([count('id'), count('tr')]).toEqual([13, 11]);
+        for (const item of from) {
+            for (const [lang, id] of Object.entries(item.hadeethenc)) {
+                expect(['id', 'tr']).toContain(lang);
+                expect(Number.isInteger(id)).toBe(true);
+                expect(item.translation[lang].length, `${item.id} ${lang}`).toBeGreaterThan(8);
+            }
+        }
+        // A text without its link must never slip in.
+        for (const item of data) for (const lang of ['id', 'tr']) {
+            if (item.translation?.[lang]) expect(!!(item.hadeethenc?.[lang] || item.translation_credit?.[lang]), `${item.id} ${lang}`).toBe(true);
+        }
+
+        const card = page.locator('.adhkar-card', {has: page.locator('[data-id="tawheed-1"]')});
+        await page.goto('/?lang=id&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await expect(card.locator('.translation-link')).toHaveAttribute('href', 'https://hadeethenc.com/id/browse/hadith/5503');
+        await expect(card.locator('.translation-text')).toContainText('Engkau adalah Tuhanku');
+        await page.goto('/?lang=en&category=morning'); // the English text is not theirs
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('.translation-link')).toHaveCount(0);
+
+        await openBig(page, '/?lang=id&category=morning');
+        for (let i = 0; i < 40 && !(await page.locator('#bigCardArabic').innerText()).startsWith('اللَّهُمَّ أَنْتَ رَبِّي'); i++) await page.locator('#bigCardNext').click();
+        await expect(page.locator('#bigCardTranslationLink')).toHaveAttribute('href', 'https://hadeethenc.com/id/browse/hadith/5503');
+    });
+
+    test('132. Switching "One big card" on shows it at once, on the open list', async ({page}) => {
+        await page.locator('#btn-evening').click();
+        await page.evaluate(() => document.getElementById('settingsBtn').click());
+        await page.waitForSelector('#settingsModal:not(.hidden)');
+        await page.locator('label:has(#bigCardToggle)').click();
+        await expect(page.locator('#bigCard')).toBeVisible();
+        await expect(page.locator('#bigCardTitle')).toHaveText(/^Evening/);
+        await page.locator('#bigCardClose').click();
+        await expect(page.locator('#settingsModal')).toBeHidden();
+        await expect(page.locator('body')).not.toHaveClass(/modal-open/);
+        await page.locator('#btn-evening').click(); // the same category opens it again
+        await expect(page.locator('#bigCard')).toBeVisible();
+    });
+
+    test('133. In Arabic a shared dhikr is Arabic only; in French it has its translation', async ({page}) => {
+        await asAndroidAppWithShare(page);
+        for (const lang of ['ar', 'fr']) {
+            await page.goto(`/?lang=${lang}&category=morning`);
+            await page.waitForSelector('.adhkar-card');
+            await page.locator('.adhkar-card .btn-share').nth(1).click();
+            await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+            const text = (await page.evaluate(() => window.__shared[0].text)).replace(/https?:\S+/g, '');
+            if (lang === 'ar') expect(text).not.toMatch(/[A-Za-z]/);
+            else expect(text).toMatch(/Dis :/);
+        }
+    });
+
+    test('134. In the Android app a backup opens the "save" window; going back is not an error', async ({page}) => {
+        await page.addInitScript(() => {
+            window.Capacitor.isNativePlatform = () => true;
+            window.__saves = [];
+            window.__answer = {saved: true};
+            window.Capacitor.Plugins.SaveFile = {save: async (o) => { window.__saves.push(o); if (window.__answer === 'fail') throw new Error('x'); return window.__answer; }};
+            window.Capacitor.Plugins.Share = {share: async () => { window.__sheet = true; }};
+        });
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        const save = () => page.evaluate(() => document.getElementById('exportBtn').click());
+        await save();
+        await expect(page.locator('#toast-container .toast.success')).toHaveCount(1);
+        const file = await page.evaluate(() => window.__saves[0]);
+        expect(file.name).toMatch(/^wird-backup-\d{4}-\d\d-\d\d\.json$/);
+        expect(JSON.parse(file.data).version).toBe(2);
+        await page.waitForTimeout(2600);
+        await page.evaluate(() => { window.__answer = {saved: false}; });
+        await save();
+        await page.waitForTimeout(200);
+        expect(await page.locator('#toast-container .toast').count()).toBe(0);
+        await page.evaluate(() => { window.__answer = 'fail'; });
+        await save();
+        await expect(page.locator('#toast-container .toast.error')).toHaveCount(1);
+        expect(await page.evaluate(() => window.__sheet)).toBeUndefined();
+    });
+
+    // Dec 2026: an import brought back the reminder times but left the reminders off.
+    test('135. Importing a backup with reminders on turns them on, and asks once if notifications are not allowed', async ({page}) => {
+        const get = (key) => page.evaluate((k) => sessionStorage.getItem('_cap_' + k), key);
+        const off = () => page.evaluate(() => sessionStorage.setItem('_cap_wird_reminders_enabled', 'false'));
+        const backup = {key: 'wird_backup', version: 2, date: '2026-02-20T09:00:00.000Z', settings: {wird_reminder_morning_time: '06:30'}};
+
+        await remindersOnWithPermission(page, 'granted');
+        await off();
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await importBackup(page, backup); // reminders were off in this one: they stay off
+        await expect(page.locator('#remindersToggle')).not.toBeChecked();
+        expect(await page.evaluate(() => window.__scheduled.length)).toBe(0);
+
+        await importBackup(page, {...backup, reminders: true});
+        await expect(page.locator('#remindersToggle')).toBeChecked();
+        await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(59);
+        await expect(page.locator('#timeMorning')).toHaveValue('06:30');
+        expect(await get('wird_reminders_enabled')).toBe('true');
+
+        await remindersOnWithPermission(page, 'denied');
+        await off();
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await importBackup(page, {...backup, reminders: true});
+        await expect.poll(() => page.evaluate(() => window.__permissionAsked)).toBe(1);
+        await expect(page.locator('#remindersToggle')).not.toBeChecked();
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await page.waitForTimeout(300);
+        expect(await page.evaluate(() => window.__permissionAsked)).toBe(0); // not asked again
+    });
+
+    // Dec 2026: the Full screen button stood between the words "Kids Mode" and their toggle.
+    test('136. The Kids Mode toggle is next to its words, and the row fits on one line on small phones', async ({page}) => {
+        test.setTimeout(60000);
+        for (const lang of ['en', 'ar', 'fr', 'it', 'es', 'id', 'tr']) {
+            await page.evaluate((l) => sessionStorage.setItem('_cap_userLang', l), lang);
+            await page.reload();
+            await page.waitForSelector('.adhkar-card');
+            await expect(page.locator('html')).toHaveAttribute('lang', lang);
+            for (const width of [320, 360, 393]) {
+                await page.setViewportSize({width, height: 700});
+                const row = await page.evaluate(() => {
+                    const box = (e) => e.getBoundingClientRect();
+                    const btn = document.getElementById('bigCardBtn');
+                    const knob = box(document.getElementById('kidsToggle').nextElementSibling);
+                    const words = box(document.querySelector('[data-i18n="kids_mode"]'));
+                    const full = box(btn);
+                    const gap = (a, b) => Math.max(a.left - b.right, b.left - a.right);
+                    const line = box(btn.parentElement);
+                    return {
+                        toggleToWords: gap(knob, words), wordsToButton: gap(words, full), height: line.height,
+                        inside: Math.min(knob.left, full.left) >= 0 && Math.max(knob.right, full.right) <= innerWidth,
+                        name: btn.innerText.trim().length,
+                    };
+                });
+                const where = `${lang} ${width}`;
+                expect(row.toggleToWords, where).toBeGreaterThanOrEqual(0);
+                expect(row.toggleToWords, where).toBeLessThanOrEqual(12);
+                expect(row.wordsToButton, where).toBeGreaterThanOrEqual(12);
+                expect(row.height, where).toBeLessThan(36);
+                expect(row.inside, where).toBe(true);
+                expect(row.name, where).toBeGreaterThan(2); // the words stay for screen readers
+            }
+        }
+        await page.locator('[data-i18n="kids_mode"]').click();
+        await expect(page.locator('#kidsToggle')).toBeChecked();
+    });
+
+    // Dec 2026: the link carried no language and opened the list of the hour, often without the shared dhikr.
+    test('137. A shared link opens in the sender\'s language, on the list with that dhikr, and keeps the reader\'s own language', async ({page}) => {
+        const lang = () => page.evaluate(() => sessionStorage.getItem('_cap_userLang'));
+        await asAndroidAppWithShare(page);
+        for (const l of ['ar', 'fr', 'en']) {
+            await page.goto(`/?lang=${l}&category=sleep`);
+            await page.waitForSelector('.adhkar-card');
+            await page.locator('[data-id="sleep-0"]').first().locator('xpath=ancestor::*[contains(@class,"adhkar-card")]').locator('.btn-share').click();
+            await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+            expect((await page.evaluate(() => window.__shared[0].text)).split('\n').pop()).toBe(`https://wird.open-waqf.org/?adhkar=sleep-0&lang=${l}`);
+        }
+        for (const [id, cat] of [['shukr-morning', 'morning'], ['shukr-evening', 'evening'], ['sleep-0', 'sleep'], ['waking-1', 'waking']]) {
+            await page.evaluate(() => sessionStorage.setItem('_cap_userLang', 'fr'));
+            await page.goto(`/?adhkar=${id}&lang=ar`);
+            await page.waitForSelector('.adhkar-card');
+            await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+            await expect(page.locator(`#btn-${cat}`)).toHaveClass(/bg-emerald-700/);
+            await expect(page.locator(`.adhkar-card:has([data-id="${id}"])`)).toBeInViewport();
+            expect(await lang(), id).toBe('fr');
+        }
+        await page.goto('/?adhkar=shukr-evening'); // a link sent by an older version
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+        await expect(page.locator('.adhkar-card:has([data-id="shukr-evening"])')).toBeInViewport();
+        await page.goto('/?adhkar=no-such-card&lang=ar'); // unknown: the usual list, no crash
+        await page.waitForSelector('.adhkar-card');
+    });
+
+    test('138. IslamHouse texts carry the book or translator and a link, on the card, in the big card and when shared', async ({page}) => {
+        const data = await page.evaluate(async () => (await fetch('data.json')).json());
+        expect(data.filter((x) => x.islamhouse).map((x) => [x.id, Object.keys(x.islamhouse).sort().join()])).toEqual([['shukr-morning', 'es,it'], ['shukr-evening', 'es']]);
+        await asAndroidAppWithShare(page);
+        for (const [lang, by] of [['es', 'Muhammad Isa García'], ['it', 'La fortezza del Musulmano']]) {
+            await page.goto(`/?lang=${lang}&category=morning`);
+            await page.waitForSelector('.adhkar-card');
+            const card = page.locator('.adhkar-card:has([data-id="shukr-morning"])');
+            await expect(card.locator('.translation-link')).toHaveText(`${by} · IslamHouse.com`);
+            const url = data.find((x) => x.id === 'shukr-morning').islamhouse[lang].url;
+            await expect(card.locator('.translation-link')).toHaveAttribute('href', url);
+            await card.locator('.btn-share').click();
+            await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
+            expect(await page.evaluate(() => window.__shared[0].text)).toContain(`${by} · IslamHouse.com: ${url}`);
+        }
+        await page.goto('/?lang=fr&category=morning'); // the French text is not theirs
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('.translation-link')).toHaveCount(0);
+        await openBig(page, '/?lang=es&category=morning');
+        for (let i = 0; i < 40 && !(await page.locator('#bigCardArabic').innerText()).startsWith('اللَّهُمَّ مَا أَصْبَحَ'); i++) await page.locator('#bigCardNext').click();
+        await expect(page.locator('#bigCardTranslationLink')).toHaveText('Muhammad Isa García · IslamHouse.com');
+    });
+
+    // Dec 2026 check: on the website no count ever vibrated (the plugin was returned from an async function).
+    test('139. On the website a count makes the phone vibrate', async ({page}) => {
+        await page.addInitScript(() => {
+            window.__vibrated = [];
+            navigator.vibrate = (ms) => { window.__vibrated.push(ms); return true; };
+        });
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await page.locator('.adhkar-card .counter-display').nth(1).click();
+        await expect.poll(() => page.evaluate(() => window.__vibrated.length)).toBeGreaterThan(0);
+    });
+
+    test('140. "One big card" switched on during a search or on an empty list waits for the next list', async ({page}) => {
+        const switchOn = async () => {
+            await page.evaluate(() => document.getElementById('settingsBtn').click());
+            await page.waitForSelector('#settingsModal:not(.hidden)');
+            await page.evaluate(() => document.getElementById('bigCardToggle').click());
+            await page.waitForTimeout(300);
+            await expect(page.locator('#bigCard')).toBeHidden();
+            await expect(page.locator('#settingsModal')).toBeVisible();
+            expect(await page.evaluate(() => sessionStorage.getItem('_cap_wird_big_card'))).toBe('true');
+            await page.evaluate(() => document.getElementById('bigCardToggle').click()); // off again
+        };
+        await page.goto('/?lang=en&category=favorites'); // no favourites yet
+        await page.waitForSelector('#btn-favorites');
+        await switchOn();
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await page.locator('#searchToggleBtn').click();
+        await page.locator('#searchInput').fill('allah');
+        await page.waitForTimeout(400);
+        await switchOn();
+    });
+
+    test('141. The translation source link hides with the translation; Telegram gets the link once; a damaged font size is ignored', async ({page}) => {
+        await page.goto('/?lang=es&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        const card = page.locator('.adhkar-card:has([data-id="shukr-morning"])');
+        await expect(card.locator('.translation-link')).toBeVisible();
+        await card.locator('.toggle-btn').click();
+        await expect(card.locator('.translation-link')).toBeHidden();
+        await card.locator('.toggle-btn').click();
+        await expect(card.locator('.translation-link')).toBeVisible();
+        await page.evaluate(() => sessionStorage.setItem('_cap_showDetails', 'false'));
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect(card.locator('.translation-link')).toBeHidden();
+
+        await page.evaluate(() => { navigator.share = undefined; });
+        await card.locator('.btn-share').click();
+        const telegram = await page.locator('.share-menu a[href^="https://t.me/"]').getAttribute('href');
+        expect(decodeURIComponent(telegram).split('adhkar=shukr-morning').length - 1).toBe(1);
+        const whatsapp = await page.locator('.share-menu a[href^="https://wa.me/"]').getAttribute('href');
+        expect(decodeURIComponent(whatsapp)).toContain('?adhkar=shukr-morning&lang=es');
+
+        for (const [saved, shown] of [['abc', '1'], ['9', '1'], ['1.3', '1.3']]) {
+            await page.evaluate((v) => sessionStorage.setItem('_cap_fontScale', v), saved);
+            await page.reload();
+            await page.waitForSelector('.adhkar-card');
+            expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--arabic-scale'))).toBe(shown);
+        }
     });
 });

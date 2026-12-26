@@ -123,6 +123,7 @@ export function wireGlobalListeners(getDeps) {
                     App.currentCategory = pendingCategory;
                     UI.updateCategoryUI();
                     UI.render(true);
+                    getDeps().BigCard.openIfWanted();
 
                     // 3. Start Fade In
                     wrapper.classList.remove("fade-out-left");

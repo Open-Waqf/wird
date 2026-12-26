@@ -5,12 +5,15 @@
 const BACKUP_VERSION = 2;
 const DAY_KEY = /^wird_data_\d{4}-\d{1,2}-\d{1,2}$/;
 const HISTORY_DATE = /^\d{4}-\d{2}-\d{2}$/;
-// Settings saved in a backup. "wird_reminders_enabled" is left out on purpose: a new
-// device has no notification permission yet, so it would show "on" but never fire.
+// Settings saved in a backup. "wird_reminders_enabled" is not one of them: a new device has
+// no notification permission yet, so it would show "on" but never fire. The backup says
+// "reminders: true" instead, and the start after the import turns them on the normal way,
+// asking for the permission if needed (REMINDERS_WANTED, read in reminders.js).
 const SETTING_KEYS = [
-    "userLang", "darkMode", "oledMode", "followSystemTheme", "fontScale", "showDetails", "isKidsMode", "isHapticEnabled",
+    "userLang", "darkMode", "oledMode", "followSystemTheme", "accentColour", "wird_big_card", "wird_big_card_next", "fontScale", "showDetails", "isKidsMode", "isHapticEnabled",
     "wird_tts_speed", "wird_show_decorations", "wird_reminder_morning_time", "wird_reminder_evening_time",
 ];
+export const REMINDERS_WANTED = "wird_reminders_wanted";
 const STREAK_KEYS = ["wird_streak", "wird_last_active_date", "wird_active_dates"];
 // Version 1 backups (before 1.74) used short names for a few settings.
 const V1_SETTINGS = {
@@ -59,6 +62,7 @@ export function createBackup(getDeps) {
                 favorites: App.favorites,
                 settings: pick(SETTING_KEYS),
                 streak: pick(STREAK_KEYS),
+                reminders: Prefs.get("wird_reminders_enabled") === "true",
                 // For app versions before 1.74, which only read today's progress from here.
                 state: Storage.getSavedState(),
             };
@@ -110,6 +114,8 @@ export function createBackup(getDeps) {
                 STREAK_KEYS.forEach((k) => setString(k, streak[k]));
             }
 
+            if (data.reminders === true) out[REMINDERS_WANTED] = "true";
+
             // A backup from before "follow the phone" holds the theme the user chose: keep it.
             if (out.darkMode !== undefined && out.followSystemTheme === undefined) out.followSystemTheme = "false";
 
@@ -129,6 +135,23 @@ export function createBackup(getDeps) {
             // --- NATIVE ANDROID/IOS FLOW ---
             const cap = window.Capacitor;
             if (cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
+                // Android's "save" window: the user picks a folder. The share sheet below lists only
+                // apps; it stays for a phone that has no such window.
+                const SaveFile = cap.Plugins.SaveFile;
+                if (typeof SaveFile?.save === "function") {
+                    try {
+                        const {saved} = await SaveFile.save({name: fileName, data: jsonStr, mimeType: "application/json"});
+                        if (saved) UI.toast(App.uiStrings[App.currentLang]?.backup_saved || "Backup saved.", "success");
+                        return;
+                    } catch (e) {
+                        if (e?.code !== "UNAVAILABLE") {
+                            console.error("Backup save error:", e);
+                            UI.toast(App.uiStrings[App.currentLang]?.copy_error || "Export failed.", "error");
+                            return;
+                        }
+                    }
+                }
+
                 const Filesystem = cap.Plugins.Filesystem;
                 const Share = cap.Plugins.Share;
 

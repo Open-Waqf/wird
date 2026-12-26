@@ -5,6 +5,8 @@
 // (A single repeating reminder cannot skip a day: the plugin's "at + repeats" turns the
 // interval into "time until the first reminder", so it drifted earlier every day.)
 // ==========================================
+import { REMINDERS_WANTED } from './backup.js';
+
 const DAYS_AHEAD = 30;
 const REMINDERS = [
     {category: "morning", idBase: 1000, timeKey: "wird_reminder_morning_time", defaultTime: "07:00",
@@ -67,11 +69,21 @@ export function createReminders(getDeps) {
                 this.onResume().catch((e) => console.warn("Reminder refresh failed", e));
             });
 
+            // A backup with reminders on was just imported: turn them on here too. The times came
+            // with the settings. Asks for the permission if this phone has not given it.
+            if (Prefs.get(REMINDERS_WANTED) === "true") {
+                await Prefs.remove(REMINDERS_WANTED); // once, also if the user refuses
+                if (LN && !isEnabled) {
+                    this.toggleEl.checked = true;
+                    this.handleToggle(true).catch((e) => console.warn("Reminders after import failed", e));
+                }
+            }
+
             // 5. Handle Deep Linking (App opens via Notification Tap)
             if (LN) {
                 try {
                     LN.addListener('localNotificationActionPerformed', (notificationAction) => {
-                        const { App, UI } = getDeps();
+                        const { App, UI, BigCard } = getDeps();
                         const payload = notificationAction.notification.extra;
                         if (payload && payload.category) {
                             App.currentCategory = payload.category;
@@ -81,6 +93,8 @@ export function createReminders(getDeps) {
                                 UI.updateCategoryUI();
                                 UI.render(true);
                                 UI.scrollToActiveCategory();
+                                if (BigCard.isOpen()) BigCard.refresh();
+                                else BigCard.openIfWanted();
                             }, 500);
                         }
                     });

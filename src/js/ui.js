@@ -1,7 +1,7 @@
 // ==========================================
 // UI — Rendering, interactions, dialogs, audio, translations
 // ==========================================
-import { countsForCompletion, translationCredit } from './utils.js';
+import { countsForCompletion, translationAttribution, translationCredit, translationLink } from './utils.js';
 
 export function createUI(getDeps) {
     const el = (id) => document.getElementById(id);
@@ -10,7 +10,7 @@ export function createUI(getDeps) {
     return {
         scrollToActiveCategory() {
             const container = el('category-nav-container');
-            const activeBtn = container?.querySelector('.bg-emerald-100, .dark\\:bg-emerald-900');
+            const activeBtn = container?.querySelector(`#btn-${getDeps().App.currentCategory}`);
 
             if (activeBtn && container) {
                 // Move by the distance between the button's centre and the bar's centre. This
@@ -104,7 +104,9 @@ export function createUI(getDeps) {
             const { Prefs } = getDeps();
             const slider = el("fontSizeSlider");
             const label = el("fontSizeLabel");
-            const savedScale = Prefs.get("fontScale") || "1";
+            // Only a size the slider can give: a damaged value would break the Arabic text size.
+            const saved = parseFloat(Prefs.get("fontScale"));
+            const savedScale = saved >= 0.8 && saved <= 2 ? String(saved) : "1";
 
             document.documentElement.style.setProperty("--arabic-scale", savedScale);
             if (slider) {
@@ -133,6 +135,34 @@ export function createUI(getDeps) {
                     if (label) label.innerText = val + "x";
                     await Prefs.set("wird_tts_speed", val);
                 };
+            }
+        },
+
+        // The count always comes from saved progress, never from the text on screen
+        // (text can be stale, e.g. after the 3 AM day change, or not a plain number).
+        savedCount(item) {
+            const { Storage } = getDeps();
+            const key = Storage.getStorageKeyForCategory(Storage.getProgressCategoryForItem(item), item.id);
+            const state = Storage.getSavedState();
+            if (state.completedIds.includes(key)) return item.repeat;
+            return Math.min(Number(state.cardCounts[key]) || 0, item.repeat);
+        },
+
+        // One count, for a card in the list and for "One big card". `show` paints the new
+        // number at once, before anything is saved. Does nothing when the count is full.
+        async countItem(item, show) {
+            const { App, Storage } = getDeps();
+            const category = Storage.getProgressCategoryForItem(item);
+            const val = this.savedCount(item) + 1;
+            if (val > item.repeat) return;
+            const saving = Storage.saveCardCountForCategory(category, item.id, val);
+            show(val);
+            this.smartHapticForCounter(val, item.repeat);
+            this.announceMilestone(val, item.repeat);
+            await saving;
+            if (val === item.repeat) {
+                await Storage.saveCardCompleteForCategory(category, item.id);
+                await this.checkCategoryCompletion(App.currentCategory);
             }
         },
 
@@ -171,9 +201,8 @@ export function createUI(getDeps) {
             const categories = ["favorites", ...MAIN_CATEGORIES];
             const state = Storage.getSavedState();
 
-            const activeClass = ["bg-emerald-100", "text-emerald-700", "shadow-sm", "dark:bg-emerald-900", "dark:text-emerald-300", "border-emerald-200", "dark:border-emerald-700", "border"];
+            const activeClass = ["bg-emerald-700", "text-white", "shadow-sm"];
             const inactiveClass = ["bg-slate-200", "text-slate-500", "hover:bg-slate-300", "dark:bg-slate-700", "dark:text-slate-400", "dark:hover:bg-slate-600"];
-            const completedClass = ["ring-2", "ring-emerald-500", "ring-offset-1", "dark:ring-offset-slate-900"];
 
             categories.forEach((cat) => {
                 const btn = el(`btn-${cat}`);
@@ -188,8 +217,9 @@ export function createUI(getDeps) {
                 const isComplete = isCategoryCompleteDynamic(state, cat);
 
                 if (isComplete && cat !== "favorites") {
-                    btn.innerHTML = `<span class="inline-block text-emerald-500">✓</span> ${label}`;
-                    btn.classList.add(...completedClass);
+                    // Only a check mark: the selected category must stay the one that stands out.
+                    const tick = App.currentCategory === cat ? "text-white" : "text-emerald-600 dark:text-emerald-400";
+                    btn.innerHTML = `<span class="inline-block ${tick}">✓</span> ${label}`;
                 } else {
                     if (cat === "favorites") btn.innerHTML = `❤️ ${label}`;
                     else btn.innerHTML = label;
@@ -475,6 +505,16 @@ export function createUI(getDeps) {
             const transliterationRow = document.getElementById("transliterationToggle")?.closest(".flex.justify-between");
             if (transliterationRow) transliterationRow.style.display = isAr ? "none" : "";
 
+            // The Qur'an translation in use, on QuranEnc.com, with its notes and verse numbers
+            // (a card has no place for them). Not on the card itself: people tap there to count.
+            const quranLink = el("quranEncLink");
+            const tr = App.adhkarData?.find((x) => x.translation_credit)?.translation_credit[App.currentLang];
+            quranLink?.classList.toggle("hidden", isAr || !tr);
+            if (quranLink && tr) {
+                quranLink.href = `https://quranenc.com/${App.currentLang}/browse/${tr.key}`;
+                el("quranEncBy").textContent = tr.by;
+            }
+
             this.updateMetaTags();
         },
 
@@ -582,8 +622,8 @@ export function createUI(getDeps) {
         },
 
         buildShareUrl(item) {
-            const { projectUrl } = getDeps();
-            return `${projectUrl()}/?adhkar=${encodeURIComponent(item.id)}`;
+            const { App, projectUrl } = getDeps();
+            return `${projectUrl()}/?adhkar=${encodeURIComponent(item.id)}&lang=${App.currentLang}`;
         },
 
         buildVerifyUrl(item) {
@@ -606,21 +646,19 @@ export function createUI(getDeps) {
             return true;
         },
 
-        buildShareText(item) {
+        // Arabic, then (outside Arabic) transliteration, translation and where it comes from.
+        // Used by Copy and by Share, so both give the same text.
+        buildItemText(item) {
             const { App } = getDeps();
-            const parts = [];
+            const parts = [item.arabic];
+            if (App.currentLang !== "ar") {
+                parts.push(item.transliteration, item.translation?.[App.currentLang] || item.translation?.en, translationAttribution(item));
+            }
+            return parts.filter((p) => p && p.trim()).join("\n\n");
+        },
 
-            if (item.arabic) parts.push(item.arabic);
-            if (item.transliteration) parts.push(item.transliteration);
-
-            const t = item.translation?.[App.currentLang] || item.translation?.en || "";
-            if (t) parts.push(t);
-            const credit = translationCredit(item);
-            if (t && credit) parts.push(credit);
-
-            parts.push(this.buildShareUrl(item));
-
-            return parts.join("\n\n");
+        buildShareText(item) {
+            return `${this.buildItemText(item)}\n\n${this.buildShareUrl(item)}`;
         },
 
         toggleShareMenu(button, data) {
@@ -732,7 +770,8 @@ export function createUI(getDeps) {
 
             menu.appendChild(
                 mkLink(
-                    `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+                    // Telegram adds the link itself: leave it out of the text, or it shows twice
+                    `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text.replace(url, "").trim())}`,
                     t("share_telegram", "Telegram")
                 )
             );
@@ -977,6 +1016,7 @@ export function createUI(getDeps) {
             const displayTransliteration = highlightText(item.transliteration, App.searchQuery);
             const displayTranslation = highlightText(item.translation?.[App.currentLang] || item.translation?.en || "", App.searchQuery);
             const displayCredit = translationCredit(item);
+            const sourceLink = isAr ? null : translationLink(item);
 
             const detailsHtml = !isAr ? `
                 <div class="details-content ${App.showDetails ? "open" : ""}">
@@ -1040,6 +1080,7 @@ export function createUI(getDeps) {
                      data-i18n-title="title_verify">
                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   </a>
+                  ${sourceLink ? `<a href="${escapeHTML(sourceLink.url)}" target="_blank" rel="noopener" class="translation-link ${App.showDetails ? "" : "hidden"} text-[10px] tracking-wide text-emerald-700 dark:text-emerald-400 underline p-2">${escapeHTML(sourceLink.name)}</a>` : ""}
                 </div>
                 ${readLinksHtml}
                 ${detailsHtml}
@@ -1059,7 +1100,7 @@ export function createUI(getDeps) {
             });
 
             if (isNativeCapacitor()) {
-                card.querySelectorAll(".read-link").forEach((link) => link.addEventListener("click", (e) => {
+                card.querySelectorAll(".read-link, .translation-link").forEach((link) => link.addEventListener("click", (e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     openExternal(link.href);
@@ -1075,13 +1116,6 @@ export function createUI(getDeps) {
                 });
             }
 
-            // The count always comes from saved progress, never from the text on screen
-            // (text can be stale, e.g. after the 3 AM day change, or not a plain number).
-            const savedCount = () => {
-                const state = Storage.getSavedState();
-                if (state.completedIds.includes(storageKey)) return item.repeat;
-                return Math.min(Number(state.cardCounts[storageKey]) || 0, item.repeat);
-            };
             // Show a count on the card: number, progress bar and "done" look.
             const counterBtn = card.querySelector(".counter-display");
             const paint = (val) => {
@@ -1104,27 +1138,15 @@ export function createUI(getDeps) {
             // One count: shared by a tap on the card and by the counter button.
             const countOnce = async () => {
                 if (isGuidance) return;
-                let val = savedCount();
-
-                if (val < item.repeat) {
+                await this.countItem(item, (val) => {
                     card.classList.add("card-pressed");
                     setTimeout(() => card.classList.remove("card-pressed"), 100);
-
-                    val++;
                     paint(val);
-
-                    this.smartHapticForCounter(val, item.repeat);
-                    this.announceMilestone(val, item.repeat);
-                    await Storage.saveCardCountForCategory(progressCategory, item.id, val);
-
                     if (val === item.repeat) {
                         card.classList.add("card-done");
-                        const bar = card.querySelector('.card-progress-bar');
-                        if (bar) bar.classList.add('bar-completion-pulse');
-                        await Storage.saveCardCompleteForCategory(progressCategory, item.id);
-                        await this.checkCategoryCompletion(App.currentCategory);
+                        card.querySelector('.card-progress-bar')?.classList.add('bar-completion-pulse');
                     }
-                }
+                });
             };
 
             // Main card tap increment
@@ -1167,13 +1189,7 @@ export function createUI(getDeps) {
                 copyBtn.onclick = async (e) => {
                     e.stopPropagation();
 
-                    // Arabic, then (outside Arabic) transliteration and translation,
-                    // one blank line apart.
-                    const parts = [item.arabic];
-                    if (App.currentLang !== "ar") {
-                        parts.push(item.transliteration, item.translation?.[App.currentLang] || item.translation?.en || "", translationCredit(item));
-                    }
-                    const textToCopy = parts.filter((p) => p && p.trim()).join("\n\n");
+                    const textToCopy = this.buildItemText(item);
 
                     const ok = await this.copyToClipboard(textToCopy);
                     if (ok) {
@@ -1240,6 +1256,8 @@ export function createUI(getDeps) {
                         e.stopPropagation();
                         const details = card.querySelector(".details-content");
                         details?.classList.toggle("open");
+                        // The source of the translation shows only with the translation.
+                        card.querySelector(".translation-link")?.classList.toggle("hidden", !details?.classList.contains("open"));
                         e.target.innerText = e.target.innerText === App.uiStrings[App.currentLang].show_details
                             ? App.uiStrings[App.currentLang].hide_details
                             : App.uiStrings[App.currentLang].show_details;
@@ -1251,7 +1269,7 @@ export function createUI(getDeps) {
             if (focusBtn) {
                 focusBtn.onclick = (e) => {
                     e.stopPropagation();
-                    const currentVal = savedCount();
+                    const currentVal = this.savedCount(item);
                     paint(currentVal);
                     if (currentVal < item.repeat) Focus.open(item, currentVal);
                 };
@@ -1293,6 +1311,7 @@ export function createUI(getDeps) {
                 this.updateStickyTitle();
 
                 const {filtered, displayed, isAr} = this.getFilteredData();
+                el("bigCardBtn")?.classList.toggle("hidden", !!App.searchQuery || !filtered.some(countsForCompletion));
 
                 // 1. Handle Empty States
                 if (App.searchQuery && displayed.length === 0) {

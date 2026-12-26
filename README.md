@@ -17,7 +17,8 @@ features deep accessibility support.
 * 🌍 **Multilingual:** Fully translated UI with Arabic, English, French, Spanish, and Italian support (including
   transliterations and translations for every Dua). On first launch it opens in your phone's language, or in the
   next supported language from your phone's list (English if none).
-  The menus are also in Indonesian and Turkish; there the translation under each Dua is in English for now.
+  The menus are also in Indonesian and Turkish; there the translation is given for the Qur'an
+  cards and for the Duas that HadeethEnc.com has published, and is in English for the others.
 * 📵 **100% Offline & Private:** Works in Airplane mode. No analytics and no servers: nothing is ever sent to us.
   Your progress stays on your device. On Android, it is included in your own Google backup if you have turned
   that on, so it comes back on a new phone.
@@ -28,6 +29,9 @@ features deep accessibility support.
 * 🔔 **Local Reminders:** Set custom daily push notifications for Morning and Evening Adhkar (fully offline via
   Capacitor).
 * 🎯 **Focus Mode:** A distraction-free, full-screen Tasbih counter featuring smart haptic vibration feedback.
+* 📖 **One Big Card:** Read a list full screen, one dhikr at a time. Tap anywhere to count; swipe to go back. When the
+  count is full it waits for your tap, or goes on by itself (your choice in Settings).
+* 🎨 **Main Colour:** Green, blue, violet or copper.
 * 🌙 **Appearance:** follows your phone's light or dark setting, or pick Light, Dark, or Black (true black for OLED
   screens and battery saving).
 * ♿ **Highly Accessible:** Built for everyone. Includes keyboard navigation, per-count `aria-live` screen-reader
@@ -39,7 +43,7 @@ features deep accessibility support.
 
 ## 📱 How to Install (Standard Users)
 
-1. **Android:** Download from [Google Play](https://play.google.com/store/apps/details?id=org.openwaqf.wird).
+1. **Android:** Download from [Google Play](https://play.google.com/store/apps/details?id=org.openwaqf.wird). Needs Android 8 or newer.
 2. **iOS / iPhone:** Open the website in Safari, tap the Share icon ⍗, and select **Add to Home Screen ⊞**.
 3. **Desktop:** Click the "Install App" icon in the address bar of Chrome, Edge, or Brave.
 
@@ -51,8 +55,8 @@ If you want to contribute to the code, run the tests, or build your own APK, fol
 
 ### Prerequisites
 
-* **Node.js** (v22+, required by the Capacitor 8 CLI)
-* **Android SDK** (Platform 36 + Build-Tools; e.g. via Android Studio or the command-line tools)
+* **Node.js** (v24+, required by the Capacitor 9 CLI)
+* **Android SDK** (Platform 37 + Build-Tools; e.g. via Android Studio or the command-line tools)
 * **JDK 17 or 21** (Android Studio bundles one; a standalone Temurin JDK also works)
 
 ### 1. Clone & Install Dependencies
@@ -242,7 +246,15 @@ Each Dhikr in `www/data.json` has a `source` list. The app shows it in the user'
   Company (Indonesian). The text is copied as it is; only the verse numbers and the footnote marks are left out.
   `translation_credit` holds the translator, the QuranEnc key and the version for each language, and the card
   shows them under the translation. Never edit these texts by hand: run `node scripts/quran-translations.mjs`,
-  which fetches the latest version and rewrites them.
+  which fetches the latest version and rewrites them. Settings links to the translation on QuranEnc.com, where the
+  notes and verse numbers are.
+* Some Indonesian and Turkish translations come from [HadeethEnc.com](https://hadeethenc.com): only the words of the
+  dhikr, unchanged. `hadeethenc` holds the hadith number for each language, and the card links to that hadith. Never
+  edit these texts by hand: run `node scripts/hadeethenc-translations.mjs`.
+* The Spanish text of the thanks dhikr (Hisn al-Muslim 81), and its Italian text in the morning, come from books on
+  [IslamHouse.com](https://islamhouse.com), word for word. `islamhouse` holds the translator or book and the link for
+  each language; the card and a shared text show both. IslamHouse asks that its texts are not changed. The Italian
+  evening text is not theirs: the book gives only its first words.
 * Cards show in the order of `www/data.json`: Qur'an, tawhid, protection, du'as, then the long counts. Sleep
   follows the order of Hisn al-Muslim (chapter "Adhkar an-nawm"), with Surat al-Kafirun last ("then sleep at its
   end", Abu Dawud 5055). A card in several categories has one place in the file, so move shared cards with care.

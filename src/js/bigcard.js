@@ -1,0 +1,238 @@
+// ==========================================
+// ONE BIG CARD: the open list full screen, one dhikr at a time.
+// A tap anywhere counts. When the count is full, the next tap opens the next unfinished
+// dhikr, or the app goes on by itself (Settings, "wird_big_card_next").
+// Counting goes through UI.countItem, the same code as a tap on a card in the list.
+// ==========================================
+import { countsForCompletion, formatSource, translationLink } from './utils.js';
+
+const FULL_PAUSE_MS = 500; // taps right after the last count are ignored: fast counting must not skip
+const AUTO_NEXT_MS = 700;
+const SWIPE_PX = 60;
+
+export function createBigCard(getDeps) {
+    const byId = (id) => document.getElementById(id);
+    let items = [];
+    let index = 0;
+    let ended = false;
+    let lockedUntil = 0;
+    let autoTimer = null;
+    let lastFocus = null;
+    let start = null;
+    let wired = false;
+
+    const t = (key, fallback) => {
+        const { App } = getDeps();
+        return App.uiStrings?.[App.currentLang]?.[key] ?? App.uiStrings?.en?.[key] ?? fallback;
+    };
+    const isRtl = () => document.documentElement.dir === "rtl";
+    const isFull = (item) => getDeps().UI.savedCount(item) >= item.repeat;
+    const goesOnByItself = () => getDeps().Prefs.get("wird_big_card_next") === "auto";
+    const list = () => getDeps().UI.getFilteredData().filtered.filter(countsForCompletion);
+
+    const api = {
+        isOpen: () => byId("bigCard")?.classList.contains("hidden") === false,
+
+        // Opens at the first unfinished dhikr, or at the start of a finished list.
+        open() {
+            const modal = byId("bigCard");
+            items = list();
+            if (!modal || items.length === 0) return;
+            this.wire(modal);
+            const wasOpen = this.isOpen();
+            clearTimeout(autoTimer);
+            index = Math.max(0, items.findIndex((item) => !isFull(item)));
+            ended = false;
+            lockedUntil = 0;
+            if (!wasOpen) lastFocus = document.activeElement;
+            modal.classList.remove("hidden");
+            document.body.classList.add("modal-open");
+            this.draw(true);
+            modal.focus();
+        },
+
+        // For "One big card" in Settings: a list that is already finished stays a list.
+        openIfWanted() {
+            const { App, Prefs } = getDeps();
+            if (Prefs.get("wird_big_card") !== "true" || App.searchQuery) return;
+            if (list().some((item) => !isFull(item))) this.open();
+        },
+
+        // The list under the card changed (new day, reminder tapped).
+        refresh() {
+            if (this.isOpen()) this.open();
+        },
+
+        close() {
+            const { UI } = getDeps();
+            clearTimeout(autoTimer);
+            byId("bigCard")?.classList.add("hidden");
+            document.body.classList.remove("modal-open");
+            UI.updateCategoryUI();
+            UI.render(false); // the list shows the new counts
+            if (lastFocus?.isConnected) lastFocus.focus();
+        },
+
+        draw(moved = false) {
+            const { App } = getDeps();
+            const modal = byId("bigCard");
+            const isAr = App.currentLang === "ar";
+            const category = t(App.currentCategory, App.currentCategory);
+            const done = items.filter(isFull).length;
+            const item = items[index];
+            const count = getDeps().UI.savedCount(item);
+            const full = count >= item.repeat;
+            const show = (id, text) => {
+                byId(id).textContent = text;
+                byId(id).classList.toggle("hidden", !text);
+            };
+
+            modal.classList.toggle("is-full", ended || full);
+            modal.classList.toggle("is-ended", ended);
+            byId("bigCardTitle").textContent = ended ? category : `${category} · ${index + 1} / ${items.length}`;
+            byId("bigCardProgress").style.width = `${(done / items.length) * 100}%`;
+            byId("bigCardPrev").disabled = ended || index === 0;
+            byId("bigCardNext").disabled = ended || index === items.length - 1;
+
+            show("bigCardPre", ended ? "" : item.pre_text || "");
+            show("bigCardArabic", ended ? "" : item.arabic);
+            const details = !ended && !isAr && App.showDetails;
+            show("bigCardTranslit", details ? item.transliteration || "" : "");
+            show("bigCardTranslation", details ? item.translation?.[App.currentLang] || item.translation?.en || "" : "");
+            show("bigCardSource", ended ? "" : formatSource(item));
+            const from = details ? translationLink(item) : null;
+            const link = byId("bigCardTranslationLink");
+            link.classList.toggle("hidden", !from);
+            if (from) {
+                link.href = from.url;
+                link.textContent = from.name;
+            }
+
+            byId("bigCardCount").textContent = ended ? "✓" : String(count);
+            byId("bigCardTarget").textContent = ended ? "" : `/ ${item.repeat}`;
+            byId("bigCardTap").setAttribute("aria-label", ended ? t("big_card_close", "Tap to close")
+                : t("aria_count", "Count, {current} of {total}").replace("{current}", count).replace("{total}", item.repeat));
+            byId("bigCardHint").textContent = ended ? t("big_card_close", "Tap to close")
+                : !full ? t("tap_anywhere", "Tap Anywhere")
+                    : goesOnByItself() ? "✓" : t("big_card_tap_next", "Tap for the next dhikr");
+
+            if (moved) {
+                byId("bigCardBody").scrollTop = 0;
+                const content = byId("bigCardContent");
+                content.classList.remove("big-card-in");
+                void content.offsetWidth; // restart the animation
+                content.classList.add("big-card-in");
+            }
+        },
+
+        // The next unfinished dhikr, also one skipped before. None left: the end screen.
+        next() {
+            clearTimeout(autoTimer);
+            for (let step = 1; step <= items.length; step++) {
+                const at = (index + step) % items.length;
+                if (!isFull(items[at])) {
+                    index = at;
+                    this.draw(true);
+                    return;
+                }
+            }
+            ended = true;
+            this.draw(true);
+        },
+
+        // Moves without counting. Nothing is ever uncounted by moving.
+        go(step) {
+            const at = index + step;
+            if (ended || at < 0 || at >= items.length) return;
+            clearTimeout(autoTimer);
+            index = at;
+            lockedUntil = 0;
+            this.draw(true);
+        },
+
+        async tap() {
+            if (ended) {
+                this.close();
+                return;
+            }
+            if (performance.now() < lockedUntil) return;
+            const item = items[index];
+            if (isFull(item)) {
+                this.next();
+                return;
+            }
+            await getDeps().UI.countItem(item, (count) => {
+                if (count >= item.repeat) {
+                    lockedUntil = performance.now() + FULL_PAUSE_MS;
+                    if (goesOnByItself()) {
+                        lockedUntil = performance.now() + AUTO_NEXT_MS + FULL_PAUSE_MS;
+                        autoTimer = setTimeout(() => {
+                            lockedUntil = 0;
+                            if (this.isOpen()) this.next();
+                        }, AUTO_NEXT_MS);
+                    }
+                }
+                this.draw();
+            });
+        },
+
+        wire(modal) {
+            if (wired) return;
+            wired = true;
+            byId("bigCardClose").onclick = () => this.close();
+            byId("bigCardPrev").onclick = () => this.go(-1);
+            byId("bigCardNext").onclick = () => this.go(1);
+            byId("bigCardTranslationLink").onclick = (e) => {
+                const { isNativeCapacitor, openExternal } = getDeps();
+                if (!isNativeCapacitor()) return;
+                e.preventDefault();
+                openExternal(e.currentTarget.href);
+            };
+
+            modal.addEventListener("pointerdown", (e) => {
+                start = {x: e.clientX, y: e.clientY};
+            });
+            // A browser sends no click after a scroll, so reading a long text never counts.
+            modal.addEventListener("click", (e) => {
+                const from = start;
+                start = null;
+                if (e.target.closest("a, .big-card-top button")) return;
+                const dx = from && e.detail ? e.clientX - from.x : 0;
+                const dy = from && e.detail ? e.clientY - from.y : 0;
+                if (Math.hypot(dx, dy) < 12) this.tap();
+            });
+            modal.addEventListener("pointerup", (e) => {
+                if (!start) return;
+                const dx = e.clientX - start.x;
+                const dy = e.clientY - start.y;
+                if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) this.go((dx < 0) === isRtl() ? -1 : 1);
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (!this.isOpen()) return;
+                const body = byId("bigCardBody");
+                const actions = {
+                    Escape: () => this.close(),
+                    ArrowLeft: () => this.go(isRtl() ? 1 : -1),
+                    ArrowRight: () => this.go(isRtl() ? -1 : 1),
+                    ArrowUp: () => body.scrollBy({top: -120}),
+                    ArrowDown: () => body.scrollBy({top: 120}),
+                };
+                if (e.key === "Tab") {
+                    const stops = [...modal.querySelectorAll("button, a[href]")].filter((n) => !n.disabled && n.offsetParent !== null);
+                    const at = stops.indexOf(document.activeElement);
+                    e.preventDefault();
+                    stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+                } else if ((e.key === "Enter" || e.key === " ") && document.activeElement === modal) {
+                    e.preventDefault();
+                    if (!e.repeat) this.tap();
+                } else if (actions[e.key]) {
+                    e.preventDefault();
+                    actions[e.key]();
+                } else return;
+                e.stopPropagation();
+            }, true);
+        },
+    };
+    return api;
+}

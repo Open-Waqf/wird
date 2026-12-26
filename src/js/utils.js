@@ -110,6 +110,29 @@ export function translationCredit(item, lang = App.currentLang) {
     return pattern.replace("{by}", credit.by).replace("{version}", credit.version);
 }
 
+// The full hadith on HadeethEnc.com, for a translation taken from there. HadeethEnc asks for
+// its name and this link wherever the text is shown. Empty for every other card.
+export function hadeethEncUrl(item, lang = App.currentLang) {
+    const shown = translationLang(item, lang);
+    const id = item?.hadeethenc?.[shown];
+    return id ? `https://hadeethenc.com/${shown}/browse/hadith/${id}` : "";
+}
+
+// Where a translation taken from HadeethEnc.com or IslamHouse.com can be read: {name, url}.
+// Both ask for their name and a link, IslamHouse also for the translator or the book. Null for every other card.
+export function translationLink(item, lang = App.currentLang) {
+    const hadeethEnc = hadeethEncUrl(item, lang);
+    if (hadeethEnc) return {name: "HadeethEnc.com", url: hadeethEnc};
+    const book = item?.islamhouse?.[translationLang(item, lang)];
+    return book ? {name: `${book.by} · IslamHouse.com`, url: book.url} : null;
+}
+
+// The line that goes with a translation when it is copied or shared.
+export function translationAttribution(item, lang = App.currentLang) {
+    const link = translationLink(item, lang);
+    return link ? `${link.name}: ${link.url}` : translationCredit(item, lang);
+}
+
 export function formatSource(item, lang = App.currentLang) {
     const sources = Array.isArray(item?.source) ? item.source : [];
     if (sources.length === 0) return item?.reference || "";

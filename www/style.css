@@ -1,3 +1,118 @@
+/* Main colour of the app (Settings > Main colour). Green is the default. Tailwind's emerald
+   classes and the --accent-* values below change together; gold stays the colour of "done". */
+:root {
+    --accent-50: #ecfdf5;
+    --accent-100: #d1fae5;
+    --accent-200: #a7f3d0;
+    --accent-300: #6ee7b7;
+    --accent-400: #34d399;
+    --accent-500: #10b981;
+    --accent-600: #059669;
+    --accent-700: #047857;
+    --accent-800: #065f46;
+    --accent-900: #064e3b;
+    --accent-200-rgb: 167, 243, 208;
+    --accent-400-rgb: 52, 211, 153;
+    --accent-500-rgb: 16, 185, 129;
+    --accent-900-rgb: 6, 78, 59;
+    --accent-deep-1: #0b3b33;
+    --accent-deep-2: #04211d;
+    --accent-deep-3: #021512;
+}
+
+:root[data-accent="blue"] {
+    --accent-50: #eff6ff;
+    --color-emerald-50: #eff6ff;
+    --accent-100: #dbeafe;
+    --color-emerald-100: #dbeafe;
+    --accent-200: #bfdbfe;
+    --color-emerald-200: #bfdbfe;
+    --accent-300: #93c5fd;
+    --color-emerald-300: #93c5fd;
+    --accent-400: #60a5fa;
+    --color-emerald-400: #60a5fa;
+    --accent-500: #3b82f6;
+    --color-emerald-500: #3b82f6;
+    --accent-600: #2563eb;
+    --color-emerald-600: #2563eb;
+    --accent-700: #1d4ed8;
+    --color-emerald-700: #1d4ed8;
+    --accent-800: #1e40af;
+    --color-emerald-800: #1e40af;
+    --accent-900: #1e3a8a;
+    --color-emerald-900: #1e3a8a;
+    --color-emerald-950: #172554;
+    --accent-200-rgb: 191, 219, 254;
+    --accent-400-rgb: 96, 165, 250;
+    --accent-500-rgb: 59, 130, 246;
+    --accent-900-rgb: 30, 58, 138;
+    --accent-deep-1: #14305f;
+    --accent-deep-2: #0a1a38;
+    --accent-deep-3: #050e20;
+}
+
+:root[data-accent="violet"] {
+    --accent-50: #f5f3ff;
+    --color-emerald-50: #f5f3ff;
+    --accent-100: #ede9fe;
+    --color-emerald-100: #ede9fe;
+    --accent-200: #ddd6fe;
+    --color-emerald-200: #ddd6fe;
+    --accent-300: #c4b5fd;
+    --color-emerald-300: #c4b5fd;
+    --accent-400: #a78bfa;
+    --color-emerald-400: #a78bfa;
+    --accent-500: #8b5cf6;
+    --color-emerald-500: #8b5cf6;
+    --accent-600: #7c3aed;
+    --color-emerald-600: #7c3aed;
+    --accent-700: #6d28d9;
+    --color-emerald-700: #6d28d9;
+    --accent-800: #5b21b6;
+    --color-emerald-800: #5b21b6;
+    --accent-900: #4c1d95;
+    --color-emerald-900: #4c1d95;
+    --color-emerald-950: #2e1065;
+    --accent-200-rgb: 221, 214, 254;
+    --accent-400-rgb: 167, 139, 250;
+    --accent-500-rgb: 139, 92, 246;
+    --accent-900-rgb: 76, 29, 149;
+    --accent-deep-1: #35206b;
+    --accent-deep-2: #1c1040;
+    --accent-deep-3: #0f0824;
+}
+
+:root[data-accent="copper"] {
+    --accent-50: #fff7ed;
+    --color-emerald-50: #fff7ed;
+    --accent-100: #ffedd5;
+    --color-emerald-100: #ffedd5;
+    --accent-200: #fed7aa;
+    --color-emerald-200: #fed7aa;
+    --accent-300: #fdba74;
+    --color-emerald-300: #fdba74;
+    --accent-400: #fb923c;
+    --color-emerald-400: #fb923c;
+    --accent-500: #f97316;
+    --color-emerald-500: #f97316;
+    --accent-600: #c2410c;
+    --color-emerald-600: #c2410c;
+    --accent-700: #9a3412;
+    --color-emerald-700: #9a3412;
+    --accent-800: #7c2d12;
+    --color-emerald-800: #7c2d12;
+    --accent-900: #6b2710;
+    --color-emerald-900: #6b2710;
+    --color-emerald-950: #431407;
+    --accent-200-rgb: 254, 215, 170;
+    --accent-400-rgb: 251, 146, 60;
+    --accent-500-rgb: 249, 115, 22;
+    --accent-900-rgb: 107, 39, 16;
+    --accent-deep-1: #4d2412;
+    --accent-deep-2: #2a1209;
+    --accent-deep-3: #170904;
+}
+
 /* amiri-regular - arabic_latin */
 @font-face {
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
@@ -127,7 +242,7 @@ body.dark .adhkar-card {
 
 .card-pressed {
     transform: scale(0.98);
-    border-color: #10b981 !important;
+    border-color: var(--accent-500) !important;
 }
 
 .arabic-text {
@@ -140,25 +255,25 @@ body.dark .adhkar-card {
 
 /* --- COUNTER BOX --- */
 .counter-box {
-    background-color: #ecfdf5;
-    color: #065f46;
-    border: 1px solid #d1fae5;
+    background-color: var(--accent-50);
+    color: var(--accent-800);
+    border: 1px solid var(--accent-100);
 }
 
 body.dark .counter-box {
-    background-color: rgba(16, 185, 129, 0.1);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.2);
+    background-color: rgba(var(--accent-500-rgb), 0.1);
+    color: var(--accent-400);
+    border: 1px solid rgba(var(--accent-500-rgb), 0.2);
 }
 
 .card-done {
-    border-color: #10b981 !important;
+    border-color: var(--accent-500) !important;
     background-color: #f0fdf4 !important;
 }
 
 body.dark .card-done {
-    background-color: #064e3b !important;
-    border-color: #059669 !important;
+    background-color: var(--accent-900) !important;
+    border-color: var(--accent-600) !important;
 }
 
 
@@ -234,7 +349,7 @@ body.dark .details-content.open {
 }
 
 #scrollTopBtn {
-    background-color: #10b981; /* Emerald-500 */
+    background-color: var(--accent-500); /* Emerald-500 */
     color: white;
 }
 
@@ -261,8 +376,8 @@ body.dark .details-content.open {
     align-items: center;
     justify-content: center;
     gap: 0.1rem;
-    color: #ecfdf5;
-    background: linear-gradient(0deg, #021512, #0b3b33 55%, #04211d);
+    color: var(--accent-50);
+    background: linear-gradient(0deg, var(--accent-deep-3), var(--accent-deep-1) 55%, var(--accent-deep-2));
 }
 
 body.oled .widget-preview {
@@ -281,7 +396,7 @@ body.oled .widget-preview {
 }
 
 .widget-preview-count span {
-    color: #6ee7b7;
+    color: var(--accent-300);
     font-weight: 400;
 }
 
@@ -291,13 +406,13 @@ body.oled .widget-preview {
     bottom: 0;
     height: 3px;
     width: 36%;
-    background: #34d399;
+    background: var(--accent-400);
 }
 
 .widget-preview-streak {
     font-weight: 700;
     font-size: 0.7rem;
-    color: #d1fae5;
+    color: var(--accent-100);
 }
 
 .widget-preview-streak b {
@@ -320,8 +435,8 @@ body.oled .widget-preview {
     gap: 0.35rem;
     padding: 0.6rem 0.5rem;
     border-radius: 0.75rem;
-    border: 1.5px solid #10b981;
-    color: #059669;
+    border: 1.5px solid var(--accent-500);
+    color: var(--accent-600);
     font-weight: 700;
     font-size: 0.8rem;
     transition: transform 0.1s;
@@ -332,7 +447,7 @@ body.oled .widget-preview {
 }
 
 body.dark .widget-add-btn {
-    color: #34d399;
+    color: var(--accent-400);
 }
 
 /* Read aloud is shown only where it can work: a dhikr with a recording, or a device
@@ -349,7 +464,7 @@ body:not(.tts-ready) #voiceSpeedRow {
 
 /* --- Focus mode: ring counter (deep green, Arabic only) --- */
 .focus-modal {
-    background: radial-gradient(circle at 50% 58%, #0b3b33 0%, #04211d 55%, #021512 100%);
+    background: radial-gradient(circle at 50% 58%, var(--accent-deep-1) 0%, var(--accent-deep-2) 55%, var(--accent-deep-3) 100%);
     color: #fff;
     padding: calc(5rem + env(safe-area-inset-top)) 1.5rem calc(1.75rem + env(safe-area-inset-bottom));
 }
@@ -359,7 +474,7 @@ body:not(.tts-ready) #voiceSpeedRow {
     font-size: calc(1.5rem * var(--arabic-scale));
     line-height: 1.9;
     text-align: center;
-    color: #ecfdf5;
+    color: var(--accent-50);
     max-width: 32rem;
     max-height: 38vh; /* very long text or a large font scale: scroll instead of pushing the ring away */
     overflow-y: auto;
@@ -392,18 +507,18 @@ body:not(.tts-ready) #voiceSpeedRow {
 }
 
 .focus-ring-fill {
-    stroke: #34d399;
+    stroke: var(--accent-400);
     stroke-linecap: round;
     stroke-dasharray: 603.19; /* 2 * PI * r(96) */
     stroke-dashoffset: 603.19;
     transition: stroke-dashoffset 0.25s ease-out, stroke 0.4s;
-    filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.5));
+    filter: drop-shadow(0 0 6px rgba(var(--accent-400-rgb), 0.5));
 }
 
 /* The "bead" at the tip of the ring: moves forward and flashes on each tap */
 .focus-bead {
-    fill: #ecfdf5;
-    filter: drop-shadow(0 0 6px #6ee7b7);
+    fill: var(--accent-50);
+    filter: drop-shadow(0 0 6px var(--accent-300));
     transition: cx 0.25s ease-out, cy 0.25s ease-out;
 }
 
@@ -441,14 +556,14 @@ body:not(.tts-ready) #voiceSpeedRow {
 }
 
 .focus-target {
-    color: #6ee7b7;
+    color: var(--accent-300);
     opacity: 0.7;
     font: 0.875rem ui-monospace, SFMono-Regular, Menlo, monospace;
     margin-top: 0.375rem;
 }
 
 .focus-hint {
-    color: rgba(167, 243, 208, 0.45);
+    color: rgba(var(--accent-200-rgb), 0.45);
     font-size: 0.6875rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -617,15 +732,15 @@ body.oled #settingsModal .dark\:bg-slate-800 {
 /* The actual moving bar */
 .card-progress-bar {
     height: 100%;
-    background: #10b981; /* Emerald 500 */
+    background: var(--accent-500); /* Emerald 500 */
     width: 0%;
     transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* When the card is done, make the bar glow */
 .card-done .card-progress-bar {
-    background: #059669;
-    box-shadow: 0 -2px 10px rgba(16, 185, 129, 0.5);
+    background: var(--accent-600);
+    box-shadow: 0 -2px 10px rgba(var(--accent-500-rgb), 0.5);
 }
 
 #card-wrapper {
@@ -687,22 +802,22 @@ body.dark .skeleton-card {
 .bar-completion-pulse {
     /* Runs once for 0.6 seconds when the class is added */
     animation: bar-pulse 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    background-color: #10b981 !important;
+    background-color: var(--accent-500) !important;
 }
 
 /* Animation for finishing ONE category (Green Glow) */
 @keyframes nav-category-glow {
     0% {
-        border-bottom-color: #10b981;
-        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+        border-bottom-color: var(--accent-500);
+        box-shadow: 0 0 0 rgba(var(--accent-500-rgb), 0);
     }
     50% {
-        border-bottom-color: #34d399;
-        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        border-bottom-color: var(--accent-400);
+        box-shadow: 0 4px 15px rgba(var(--accent-500-rgb), 0.4);
     }
     100% {
         border-bottom-color: #e2e8f0;
-        box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+        box-shadow: 0 0 0 rgba(var(--accent-500-rgb), 0);
     }
 }
 
@@ -721,7 +836,7 @@ body.dark .skeleton-card {
 }
 
 .nav-reward-all-done {
-    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), rgba(16, 185, 129, 0.1), transparent);
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.1), rgba(var(--accent-500-rgb), 0.1), transparent);
     background-size: 200% 100%;
     animation: nav-all-done-shimmer 3s infinite linear;
     border-bottom: 2px solid #fbbf24 !important;
@@ -803,7 +918,7 @@ body.dark .toast {
 }
 
 .toast.success {
-    border: 1px solid rgba(16, 185, 129, .6);
+    border: 1px solid rgba(var(--accent-500-rgb), .6);
 }
 
 .toast.error {
@@ -866,7 +981,7 @@ body.dark .dialog {
 }
 
 .dialog-btn.ok {
-    background: #10b981;
+    background: var(--accent-500);
     color: #fff;
 }
 
@@ -875,7 +990,7 @@ body.dark .dialog-btn.cancel {
 }
 
 .dialog-btn:focus {
-    outline: 3px solid rgba(16, 185, 129, .45);
+    outline: 3px solid rgba(var(--accent-500-rgb), .45);
     outline-offset: 2px;
 }
 
@@ -887,7 +1002,7 @@ body.modal-open {
 }
 
 :focus-visible {
-    outline: 3px solid rgba(16, 185, 129, .45);
+    outline: 3px solid rgba(var(--accent-500-rgb), .45);
     outline-offset: 2px;
 }
 
@@ -938,7 +1053,7 @@ input[type="search"]::-webkit-search-results-decoration {
 
 /* 2. Style the highlighted search text */
 mark.search-highlight {
-    background-color: #a7f3d0; /* emerald-200 */
+    background-color: var(--accent-200); /* emerald-200 */
     color: inherit;
     border-radius: 0.25rem;
     padding: 0 0.25rem;
@@ -946,11 +1061,11 @@ mark.search-highlight {
 }
 
 body.dark mark.search-highlight {
-    background-color: rgba(6, 78, 59, 0.6); /* emerald-800 with opacity */
+    background-color: rgba(var(--accent-900-rgb), 0.6); /* emerald-800 with opacity */
 }
 
 body.oled mark.search-highlight {
-    background-color: rgba(6, 78, 59, 0.9);
+    background-color: rgba(var(--accent-900-rgb), 0.9);
 }
 
 /* 3. Ensure the Nav doesn't collapse during the morphing animation */
@@ -967,7 +1082,7 @@ nav {
     position: absolute;
     top: -100px;
     left: 1rem;
-    background: #10b981;
+    background: var(--accent-500);
     color: white;
     padding: 0.75rem 1.5rem;
     border-radius: 0.75rem;
@@ -979,7 +1094,7 @@ nav {
 
 .skip-link:focus {
     top: 1rem;
-    outline: 3px solid #047857;
+    outline: 3px solid var(--accent-700);
 }
 
 /* Screen Reader Only (visually hidden but readable by VoiceOver/TalkBack) */
@@ -997,7 +1112,7 @@ nav {
 
 /* Enhanced Focus Outlines for Keyboard Users */
 :focus-visible {
-    outline: 3px solid rgba(16, 185, 129, 0.6) !important;
+    outline: 3px solid rgba(var(--accent-500-rgb), 0.6) !important;
     outline-offset: 3px !important;
     border-radius: 4px;
 }
@@ -1005,8 +1120,8 @@ nav {
 /* Make focus rings pop in Dark & OLED Modes */
 body.dark :focus-visible,
 body.oled :focus-visible {
-    outline: 3px solid #34d399 !important;
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+    outline: 3px solid var(--accent-400) !important;
+    box-shadow: 0 0 10px rgba(var(--accent-400-rgb), 0.3);
 }
 
 /* Override focus on the category tabs to wrap around their rounded corners */
@@ -1269,11 +1384,11 @@ body:not(.fest-ramadan):not(.fest-eid-fitr):not(.fest-eid-adha):not(.fest-hajj) 
 }
 
 .btn-heart.active svg, .btn-speak.active svg {
-    filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.4));
+    filter: drop-shadow(0 0 2px rgba(var(--accent-500-rgb), 0.4));
 }
 
 .btn-speak.active {
-    color: #10b981 !important;
+    color: var(--accent-500) !important;
 }
 
 #settingsCloseBtn {
@@ -1332,15 +1447,251 @@ body:not(.fest-ramadan):not(.fest-eid-fitr):not(.fest-eid-adha):not(.fest-hajj) 
 /* --- APPEARANCE PICKER --- */
 .theme-opt[aria-checked="true"] {
     background-color: #ffffff;
-    color: #047857;
+    color: var(--accent-700);
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 
 body.dark .theme-opt[aria-checked="true"] {
     background-color: #0f172a;
-    color: #34d399;
+    color: var(--accent-400);
 }
 
 body.oled .theme-opt[aria-checked="true"] {
     background-color: #000000;
+}
+
+.accent-dot {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0 auto 0.25rem;
+    border-radius: 999px;
+}
+
+/* --- One big card: the open list full screen, one dhikr at a time (src/js/bigcard.js) --- */
+.big-card {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #0f172a;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+}
+
+/* Up and down scrolls; sideways is our swipe. On every part: Android looks only as far up as
+   the part that scrolls, so the text needs it too, or the swipe is cancelled. */
+.big-card,
+.big-card * {
+    touch-action: pan-y;
+}
+
+.big-card.hidden {
+    display: none;
+}
+
+.big-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.5rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.big-card-top button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 1.2rem;
+}
+
+.big-card-top button:disabled {
+    opacity: 0.35;
+}
+
+.big-card-progress {
+    height: 4px;
+    margin: 0 1rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    flex: none;
+}
+
+.big-card-progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent-500);
+    transition: width 0.3s;
+}
+
+.big-card-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    padding: 1.25rem 1.5rem;
+}
+
+#bigCardContent {
+    margin: auto;
+    width: 100%;
+    max-width: 36rem;
+    text-align: center;
+}
+
+.big-card-in {
+    animation: big-card-in 0.2s ease-out;
+}
+
+@keyframes big-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.big-card-pre {
+    font-family: 'Amiri', serif;
+    font-size: 1.125rem;
+    color: var(--accent-700);
+    margin-bottom: 0.5rem;
+}
+
+.big-card-arabic {
+    font-family: 'Amiri', serif;
+    font-size: calc(1.875rem * var(--arabic-scale));
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.big-card-translit {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--accent-700);
+}
+
+.big-card-translation {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #475569;
+    white-space: pre-line;
+}
+
+.big-card-source {
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: #64748b;
+}
+
+.big-card-source a {
+    padding: 0.5rem;
+    text-decoration: underline;
+    color: var(--accent-700);
+}
+
+.big-card-count {
+    flex: none;
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid #e2e8f0;
+    color: var(--accent-700);
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.big-card-count small {
+    font-size: 1.1rem;
+    opacity: 0.75;
+}
+
+.big-card-hint {
+    display: block;
+    min-height: 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Count full: gold, like the ring of Focus mode */
+.big-card.is-full .big-card-count {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.big-card.is-full .big-card-hint {
+    color: #92400e;
+}
+
+.big-card.is-ended .big-card-body {
+    display: none;
+}
+
+.big-card.is-ended .big-card-count {
+    flex: 1;
+}
+
+body.dark .big-card {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark .big-card-top {
+    color: #cbd5e1;
+}
+
+body.dark .big-card-top button {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark .big-card-progress {
+    background: #1e293b;
+}
+
+body.dark .big-card-pre,
+body.dark .big-card-translit,
+body.dark .big-card-source a,
+body.dark .big-card-count {
+    color: var(--accent-400);
+}
+
+body.dark .big-card-translation {
+    color: #cbd5e1;
+}
+
+body.dark .big-card-source,
+body.dark .big-card-hint {
+    color: #94a3b8;
+}
+
+body.dark .big-card-count {
+    border-color: #1e293b;
+}
+
+body.dark .big-card.is-full .big-card-count {
+    background: #422006;
+    color: #fbbf24;
+}
+
+body.dark .big-card.is-full .big-card-hint {
+    color: #fde68a;
+}
+
+body.oled .big-card {
+    background: #000;
 }

@@ -23,16 +23,18 @@ export function createHapticsEngine(isHapticEnabledFn) {
     async function init() {
         if (initPromise) return initPromise;
 
+        // The plugin is wrapped in {plugin}: a Capacitor plugin answers every name, also "then",
+        // so a promise that resolves with the plugin itself never settles (no vibration on the web).
         initPromise = (async () => {
             const global = getGlobalCapHaptics();
-            if (global) return global;
+            if (global) return {plugin: global};
 
             // Optional: if you bundle with Vite/Webpack, this works; otherwise it safely rejects
             try {
                 const mod = await import("@capacitor/haptics");
-                return mod?.Haptics || null;
+                return {plugin: mod?.Haptics || null};
             } catch {
-                return null;
+                return {plugin: null};
             }
         })();
 
@@ -42,7 +44,7 @@ export function createHapticsEngine(isHapticEnabledFn) {
     async function impact(styleCandidates, webFallbackMs) {
         if (!isHapticEnabledFn()) return;
 
-        const h = await init();
+        const h = (await init()).plugin;
         if (h?.impact) {
             for (const style of styleCandidates) {
                 try {
@@ -61,7 +63,7 @@ export function createHapticsEngine(isHapticEnabledFn) {
     async function pulse(ms) {
         if (!isHapticEnabledFn()) return;
 
-        const h = await init();
+        const h = (await init()).plugin;
         if (h?.vibrate) {
             try {
                 await h.vibrate({duration: ms});
