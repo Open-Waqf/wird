@@ -2793,4 +2793,13 @@ test.describe('Wird App E2E Tests', () => {
             expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--arabic-scale'))).toBe(shown);
         }
     });
+
+    // Dec 2026: the icon was the character U+26F6, which most fonts do not have (an empty box in Firefox on Linux).
+    test('142. The Full screen button has a drawn icon, not a rare text character', async ({page}) => {
+        const btn = page.locator('#bigCardBtn');
+        await expect(btn.locator('svg')).toBeVisible();
+        expect(await btn.innerText()).toMatch(/^[\p{L} ]+$/u);
+        const box = await btn.locator('svg').boundingBox();
+        expect(box.width).toBeGreaterThan(10);
+    });
 });
