@@ -328,7 +328,9 @@
       "en": "In Your Name, my Lord, I lie down and in Your Name I rise. If You take my soul, have mercy on it; and if You release it, protect it as You protect Your righteous servants.",
       "fr": "C’est en Ton Nom, Seigneur, que je me couche et c’est en Ton Nom que je me relève. Si Tu retiens mon âme, fais-lui miséricorde ; et si Tu la relâches, protège-la comme Tu protèges Tes serviteurs vertueux.",
       "it": "Nel Tuo Nome, Signore, mi corico e nel Tuo Nome mi rialzo. Se trattieni la mia anima, abbi misericordia di lei; e se la rilasci, proteggila come proteggi i Tuoi servi devoti.",
-      "es": "En Tu Nombre, Señor mío, me acuesto y en Tu Nombre me levanto. Si tomas mi alma, ten misericordia de ella; y si la devuelves, protégela como proteges a Tus siervos justos."
+      "es": "En Tu Nombre, Señor mío, me acuesto y en Tu Nombre me levanto. Si tomas mi alma, ten misericordia de ella; y si la devuelves, protégela como proteges a Tus siervos justos.",
+      "id": "Dengan nama-Mu, wahai Tuhanku, aku rebahkan tubuhku dan dengan nama-Mu aku mengangkatnya. Jika Engkau renggut nyawaku, maka kasihanilah ia. Jika Engkau melepaskannya, maka jagalah ia sebagaimana Engkau menjaga hamba-hamba-Mu yang saleh.",
+      "tr": "Rabbim senin adınla yatağıma yattım, yine senin isminle yatağımdan kalkarım. Eğer uykuda canımı alırsan, ona merhamet et! Şayet hayatta bırakırsan, salih kullarını koruduğun gibi, onu da kötülüklerden koru!"
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim (Before sleeping)",
@@ -350,6 +352,10 @@
       "ar": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "id": 6034,
+      "tr": 6034
     }
   },
   {
@@ -463,7 +469,8 @@
       "en": "Glory be to Allah.",
       "fr": "Gloire à Allah.",
       "it": "Gloria ad Allah.",
-      "es": "Glorificado sea Allah."
+      "es": "Glorificado sea Allah.",
+      "id": "Mahasuci Allah"
     },
     "repeat": 33,
     "reference": "Al-Bukhari; Muslim",
@@ -485,6 +492,9 @@
       "fr": "Lorsque Fāṭimah (qu’Allah l’agrée) se plaignit de la fatigue, le Prophète ﷺ lui enseigna ce rappel et dit : Cela est meilleur pour vous qu’un serviteur.",
       "it": "Quando Fatima (che Allah sia soddisfatto di lei) si lamentò della stanchezza, il Profeta ﷺ le insegnò questo ricordo e disse: È meglio per voi di un servo.",
       "es": "Cuando Fátima (que Allah esté complacido con ella) se quejó del cansancio, el Profeta ﷺ le enseñó este recuerdo y dijo: Es mejor para vosotros que un sirviente."
+    },
+    "hadeethenc": {
+      "id": 5475
     }
   },
   {
@@ -499,7 +509,8 @@
       "en": "All praise is to Allah.",
       "fr": "Louange à Allah.",
       "it": "Lode ad Allah.",
-      "es": "Alabado sea Allah."
+      "es": "Alabado sea Allah.",
+      "id": "segala puji bagi Allah"
     },
     "repeat": 33,
     "reference": "Al-Bukhari; Muslim",
@@ -521,6 +532,9 @@
       "fr": "Lorsque Fāṭimah (qu’Allah l’agrée) se plaignit de la fatigue, le Prophète ﷺ lui enseigna ce rappel et dit : Cela est meilleur pour vous qu’un serviteur.",
       "it": "Quando Fatima (che Allah sia soddisfatto di lei) si lamentò della stanchezza, il Profeta ﷺ le insegnò questo ricordo e disse: È meglio per voi di un servo.",
       "es": "Cuando Fátima (que Allah esté complacido con ella) se quejó del cansancio, el Profeta ﷺ le enseñó este recuerdo y dijo: Es mejor para vosotros que un sirviente."
+    },
+    "hadeethenc": {
+      "id": 5475
     }
   },
   {
@@ -535,7 +549,8 @@
       "en": "Allah is the Greatest.",
       "fr": "Allah est le Plus Grand.",
       "it": "Allah è il Più Grande.",
-      "es": "Allah es el Más Grande."
+      "es": "Allah es el Más Grande.",
+      "id": "Allah Mahabesar"
     },
     "repeat": 34,
     "reference": "Al-Bukhari; Muslim",
@@ -557,6 +572,9 @@
       "fr": "Lorsque Fāṭimah (qu’Allah l’agrée) se plaignit de la fatigue, le Prophète ﷺ lui enseigna ce rappel et dit : Cela est meilleur pour vous qu’un serviteur.",
       "it": "Quando Fatima (che Allah sia soddisfatto di lei) si lamentò della stanchezza, il Profeta ﷺ le insegnò questo ricordo e disse: È meglio per voi di un servo.",
       "es": "Cuando Fátima (que Allah esté complacido con ella) se quejó del cansancio, el Profeta ﷺ le enseñó este recuerdo y dijo: Es mejor para vosotros que un sirviente."
+    },
+    "hadeethenc": {
+      "id": 5475
     }
   },
   {
@@ -571,7 +589,8 @@
       "en": "O Allah, Lord of the heavens, Lord of the earth and Lord of the Mighty Throne, our Lord and Lord of all things, Splitter of the grain and the date-stone, Revealer of the Torah, the Gospel and the Criterion (the Qur’an): I seek refuge in You from the evil of everything whose forelock You hold. O Allah, You are the First, there is nothing before You; You are the Last, there is nothing after You; You are the Manifest, there is nothing above You; You are the Hidden, there is nothing beyond You. Settle our debt for us and free us from poverty.",
       "fr": "Ô Allah, Seigneur des cieux, Seigneur de la terre et Seigneur du Trône immense, notre Seigneur et Seigneur de toute chose, Celui qui fend la graine et le noyau, Celui qui a révélé la Torah, l’Évangile et le Discernement (le Coran) : je cherche refuge auprès de Toi contre le mal de toute chose que Tu tiens par le toupet. Ô Allah, Tu es le Premier, rien n’est avant Toi ; Tu es le Dernier, rien n’est après Toi ; Tu es l’Apparent, rien n’est au-dessus de Toi ; Tu es le Caché, rien n’est au-delà de Toi. Acquitte pour nous la dette et préserve-nous de la pauvreté.",
       "it": "O Allah, Signore dei cieli, Signore della terra e Signore del Trono Immenso, Signore nostro e Signore di ogni cosa, Colui che fende il seme e il nocciolo, Colui che ha rivelato la Torah, il Vangelo e il Discrimine (il Corano): mi rifugio in Te dal male di ogni cosa che Tu tieni per il ciuffo. O Allah, Tu sei il Primo, nulla è prima di Te; Tu sei l'Ultimo, nulla è dopo di Te; Tu sei il Manifesto, nulla è sopra di Te; Tu sei il Nascosto, nulla è al di là di Te. Estingui per noi il debito e liberaci dalla povertà.",
-      "es": "Oh Allah, Señor de los cielos, Señor de la tierra y Señor del Trono Inmenso, Señor nuestro y Señor de todas las cosas, Quien parte la semilla y el hueso del dátil, Quien reveló la Torá, el Evangelio y el Criterio (el Corán): me refugio en Ti del mal de todo aquello que Tú tienes asido por el copete. Oh Allah, Tú eres el Primero, no hay nada antes de Ti; Tú eres el Último, no hay nada después de Ti; Tú eres el Manifiesto, no hay nada por encima de Ti; Tú eres el Oculto, no hay nada más allá de Ti. Salda nuestras deudas y líbranos de la pobreza."
+      "es": "Oh Allah, Señor de los cielos, Señor de la tierra y Señor del Trono Inmenso, Señor nuestro y Señor de todas las cosas, Quien parte la semilla y el hueso del dátil, Quien reveló la Torá, el Evangelio y el Criterio (el Corán): me refugio en Ti del mal de todo aquello que Tú tienes asido por el copete. Oh Allah, Tú eres el Primero, no hay nada antes de Ti; Tú eres el Último, no hay nada después de Ti; Tú eres el Manifiesto, no hay nada por encima de Ti; Tú eres el Oculto, no hay nada más allá de Ti. Salda nuestras deudas y líbranos de la pobreza.",
+      "id": "Ya Allah! Tuhan langit dan bumi, Tuhan yang menguasai 'arasy yang agung, Tuhan kami dan Tuhan segala sesuatu, Tuhan yang membelah biji-bijian dan menumbuhkan benih, Tuhan yang menurunkan kitab Taurat, Injil dan Al-Qur`ān. Aku berlindung kepada-Mu dari kejahatan segala sesuatu yang Engkau pegang ubun-ubunnya. Ya Allah! Engkaulah Al-Awwal, maka tidak ada sesuatu pun yang mendahului-Mu. Ya Allah! Engkaulah Al-Ākhir, maka tidak ada sesuatu setelah-Mu. Ya Allah! Engkaulah Aẓ-Ẓāhir, maka tidak sesuatupun di atas-Mu. Ya Allah! Engkaulah Al-Bāṭin, maka tidak sesuatupun yang tersembunyi bagi-Mu. Ya Allah! Lunaskanlah hutang-hutang kami dan bebaskanlah kami dari kefakiran."
     },
     "repeat": 1,
     "reference": "Muslim 2713",
@@ -589,6 +608,9 @@
       "fr": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "id": 6335
     }
   },
   {
@@ -603,7 +625,9 @@
       "en": "Praise is due to Allah Who fed us, provided us drink, sufficed us and provided us with shelter. For many a people there is none to suffice and none to provide shelter.",
       "fr": "Louange à Allah qui nous a nourris, abreuvés, suffi et abrités. Combien de gens n’ont ni de quoi leur suffire ni de refuge.",
       "it": "Lode ad Allah che ci ha nutriti, dissetati, bastati e dato rifugio. Quante persone non hanno nessuno che basti loro né dia loro rifugio.",
-      "es": "Alabado sea Allah que nos alimentó, nos dio de beber, nos bastó y nos dio refugio. Cuántas personas hay que no tienen quien les baste ni quien les dé refugio."
+      "es": "Alabado sea Allah que nos alimentó, nos dio de beber, nos bastó y nos dio refugio. Cuántas personas hay que no tienen quien les baste ni quien les dé refugio.",
+      "id": "Segala puji bagi Allah yang telah memberi kami makan, minum, kecukupan dan perlindungan. Betapa banyak orang yang tidak memiliki kecukupan dan perlindungan.",
+      "tr": "Bize yedirip içiren, koruyup barındıran Allah’a hamd olsun. Koruyup barındıranı bulunmayan nice kimseler var."
     },
     "repeat": 1,
     "reference": "Sahih Muslim 2715",
@@ -621,6 +645,10 @@
       "ar": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "id": 5882,
+      "tr": 5882
     }
   },
   {
@@ -853,7 +881,9 @@
       "en": "O Allah, You are my Lord; there is no deity except You. You created me and I am Your servant, and I am upon Your covenant and promise as much as I am able. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me, and I acknowledge my sin, so forgive me, for none forgives sins except You.",
       "fr": "Ô Allah, Tu es mon Seigneur ; il n’y a pas de divinité en dehors de Toi. Tu m’as créé et je suis Ton serviteur, et je demeure fidèle à Ton pacte et à Ta promesse autant que je le puis. Je cherche protection auprès de Toi contre le mal de ce que j’ai fait. Je reconnais Tes bienfaits sur moi et je reconnais mon péché ; pardonne-moi donc, car nul autre que Toi ne pardonne les péchés.",
       "it": "O Allah, Tu sei il mio Signore, non c'è dio all'infuori di Te. Mi hai creato e io sono Tuo servo, e mantengo il Tuo patto e la Tua promessa per quanto posso. Mi rifugio in Te dal male che ho commesso. Riconosco la Tua grazia su di me e riconosco il mio peccato; perdonami dunque, poiché nessuno perdona i peccati se non Tu.",
-      "es": "Oh Allah, Tú eres mi Señor, no hay más dios que Tú. Me creaste y soy Tu siervo, y me mantengo fiel a Tu pacto y Tu promesa tanto como puedo. Me refugio en Ti del mal que he hecho. Reconozco Tu favor sobre mí y reconozco mi pecado; perdóname, pues, porque nadie perdona los pecados sino Tú."
+      "es": "Oh Allah, Tú eres mi Señor, no hay más dios que Tú. Me creaste y soy Tu siervo, y me mantengo fiel a Tu pacto y Tu promesa tanto como puedo. Me refugio en Ti del mal que he hecho. Reconozco Tu favor sobre mí y reconozco mi pecado; perdóname, pues, porque nadie perdona los pecados sino Tú.",
+      "id": "Ya Allah! Engkau adalah Tuhanku, tidak ada Tuhan yang berhak disembah kecuali Engkau. Engkau yang menciptakanku, aku adalah hamba-Mu. Aku menetapi perjanjian dan janjiku kepada-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu atas diriku dan aku mengakui dosaku. Maka ampunilah aku, karena sesungguhnya tiada yang mengampuni dosa selain Engkau",
+      "tr": "Allah’ım! Sen benim Rabbimsin. Senden başka ibadete layık (hak) ilah yoktur. Beni sen yarattın ve ben senin kulunum. Ezelde sana verdiğim sözümde ve vaadimde hâlâ gücüm yettiğince durmaktayım. İşlediğim kusurların şerrinden sana sığınırım. Bana lütfettiğin nimetleri itiraf ediyorum. Günahlarımı itiraf ediyorum. Beni affet, şüphe yok ki günahları senden başka affedecek yoktur."
     },
     "repeat": 1,
     "reference": "Al-Bukhari 6306",
@@ -871,6 +901,10 @@
       "fr": "Celui qui la prononce le jour avec conviction puis meurt entrera au Paradis, et celui qui la prononce la nuit avec conviction puis meurt entrera au Paradis.",
       "it": "Chiunque la reciti di giorno con certezza e muore, entrerà in Paradiso; e chiunque la reciti di notte con certezza e muore, entrerà in Paradiso.",
       "es": "Quien lo diga durante el día con certeza y luego muera, entrará en el Paraíso; y quien lo diga por la noche con certeza y luego muera, entrará en el Paraíso."
+    },
+    "hadeethenc": {
+      "id": 5503,
+      "tr": 5503
     }
   },
   {
@@ -990,7 +1024,8 @@
       "en": "There is no deity except Allah alone, without partner. His is the dominion and His is the praise, and He is capable of all things.",
       "fr": "Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.",
       "it": "Non c'è divinità all'infuori di Allah, Unico senza associati. Suo è il dominio e Sua è la lode, ed Egli è capace di tutto.",
-      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas."
+      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas.",
+      "tr": "Allah'tan başka hak ilâh yoktur. O, tektir ve hiçbir ortağı yoktur. Mülk O'nundur ve hamt O'nadır. O'nun her şeye gücü yeter."
     },
     "repeat": 1,
     "reference": "Abu Dawud 5077",
@@ -1008,6 +1043,9 @@
       "fr": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "tr": 65905
     }
   },
   {
@@ -1089,8 +1127,18 @@
     "translation": {
       "en": "O Allah, whatever blessing I or any of Your creation have this morning is from You alone, without partner. Yours is the praise and Yours is the thanks.",
       "fr": "Ô Allah, tout bienfait dont je jouis ce matin, ou dont jouit l’une de Tes créatures, vient de Toi seul, sans associé. À Toi la louange et à Toi la gratitude.",
-      "it": "O Allah, ogni grazia di cui godo questa mattina, io o una qualunque delle Tue creature, viene da Te solo, senza associati. A Te la lode e a Te la gratitudine.",
-      "es": "Oh Allah, toda bendición con la que he amanecido, yo o cualquiera de Tus criaturas, proviene de Ti, Único, sin copartícipes. Tuya es la alabanza y Tuyo el agradecimiento."
+      "it": "O Allāh! Tutti i favori di cui sono circondato arrivato al mattino e tutti i favori di cui è circondata ogni altra creatura al mattino provengono unicamente da Te, dunque a Te spetta la lode e a Te la gratitudine.",
+      "es": "¡Oh Allah! Toda la gracia que poseo o posea alguien de Tu creación, proviene de Ti, único sin asociados, para Ti es la alabanza y el agradecimiento."
+    },
+    "islamhouse": {
+      "it": {
+        "by": "La fortezza del Musulmano",
+        "url": "https://islamhouse.com/read/it/la-fortezza-del-musulmano-raccolta-di-invocazioni-tratte-dal-qur-an-e-dalla-sunnahh-2829400"
+      },
+      "es": {
+        "by": "Muhammad Isa García",
+        "url": "https://d1.islamhouse.com/data/es/ih_books/single/es_Muslim_bastion.pdf"
+      }
     },
     "repeat": 1,
     "reference": "Abu Dawud 5073; Hisn al-Muslim 81",
@@ -1126,7 +1174,13 @@
       "en": "O Allah, whatever blessing I or any of Your creation have this evening is from You alone, without partner. Yours is the praise and Yours is the thanks.",
       "fr": "Ô Allah, tout bienfait dont je jouis ce soir, ou dont jouit l’une de Tes créatures, vient de Toi seul, sans associé. À Toi la louange et à Toi la gratitude.",
       "it": "O Allah, ogni grazia di cui godo questa sera, io o una qualunque delle Tue creature, viene da Te solo, senza associati. A Te la lode e a Te la gratitudine.",
-      "es": "Oh Allah, toda bendición con la que he anochecido, yo o cualquiera de Tus criaturas, proviene de Ti, Único, sin copartícipes. Tuya es la alabanza y Tuyo el agradecimiento."
+      "es": "¡Oh Allah! Toda la gracia que poseo o posea alguien de Tu creación, proviene de Ti, único sin asociados, para Ti es la alabanza y el agradecimiento."
+    },
+    "islamhouse": {
+      "es": {
+        "by": "Muhammad Isa García",
+        "url": "https://d1.islamhouse.com/data/es/ih_books/single/es_Muslim_bastion.pdf"
+      }
     },
     "repeat": 1,
     "reference": "Abu Dawud 5073; Hisn al-Muslim 81",
@@ -1163,7 +1217,9 @@
       "en": "In the Name of Allah, with Whose Name nothing can harm on earth nor in the heaven, and He is the All-Hearing, the All-Knowing.",
       "fr": "Au nom d’Allah, par le Nom duquel rien ne peut nuire sur la terre ni dans le ciel, et Il est l’Audient, l’Omniscient.",
       "it": "Nel nome di Allah, col Nome del Quale nulla può nuocere sulla terra né nel cielo, ed Egli è l'Audiente, il Sapiente.",
-      "es": "En el nombre de Allah, con Cuyo Nombre nada puede dañar en la tierra ni en el cielo, y Él es el Oyente, el Omnisciente."
+      "es": "En el nombre de Allah, con Cuyo Nombre nada puede dañar en la tierra ni en el cielo, y Él es el Oyente, el Omnisciente.",
+      "id": "Dengan nama Allah yang tidak akan berbahaya sesuatu pun di bumi dan di langit bersama nama-Nya, dan Dia Maha Mendengar lagi Maha Mengetahui",
+      "tr": "Yerde de gökte de O’nun ismiyle birlikte hiçbir şeyin zarar veremeyeceği Allah’ın adıyla. O, her şeyi işiten ve bilendir."
     },
     "repeat": 3,
     "reference": "Abu Dawud 5088",
@@ -1185,6 +1241,10 @@
       "fr": "Aucun malheur soudain ne l’atteindra.",
       "it": "Nessuna calamità improvvisa lo colpirà.",
       "es": "Ninguna calamidad repentina le afligirá."
+    },
+    "hadeethenc": {
+      "id": 6093,
+      "tr": 6093
     }
   },
   {
@@ -1199,7 +1259,9 @@
       "en": "I seek refuge in the Perfect Words of Allah from the evil of what He has created.",
       "fr": "Je cherche protection auprès des paroles parfaites d’Allah contre le mal de ce qu’Il a créé.",
       "it": "Mi rifugio nelle parole perfette di Allah dal male di ciò che ha creato.",
-      "es": "Me refugio en las palabras perfectas de Allah del mal de lo que Él ha creado."
+      "es": "Me refugio en las palabras perfectas de Allah del mal de lo que Él ha creado.",
+      "id": "Aku berlindung pada kalimat-kalimat Allah yang sempurna dari kejahatan semua mahluk yang Dia ciptakan",
+      "tr": "Allah’ın yarattığı mahlukatın şerrinden, Allah’ın eksiksiz tam kelimelerine sığınırım."
     },
     "repeat": 3,
     "reference": "Muslim 2709; At-Tirmidhi (as in Hisn al-Muslim)",
@@ -1221,6 +1283,10 @@
       "fr": "Aucune piqûre ni morsure ne lui nuira cette nuit-là.",
       "it": "Nessuna puntura o morso gli nuocerà quella notte.",
       "es": "Ninguna picadura o mordedura le dañará esa noche."
+    },
+    "hadeethenc": {
+      "id": 5932,
+      "tr": 5932
     }
   },
   {
@@ -1274,7 +1340,9 @@
       "en": "O Allah, I ask You for well-being in this world and in the Hereafter. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family, and my wealth. O Allah, conceal my faults and calm my fears. O Allah, protect me from before me and from behind me, from my right and from my left, and from above me; and I seek refuge in Your majesty from being taken by surprise from beneath me.",
       "fr": "Ô Allah, je Te demande le bien-être ici-bas et dans l’au-delà. Ô Allah, je Te demande le pardon et le bien-être dans ma religion, dans ma vie d’ici-bas, dans ma famille et dans mes biens. Ô Allah, voile mes défauts et apaise mes frayeurs. Ô Allah, protège-moi de devant moi et de derrière moi, de ma droite et de ma gauche, et au-dessus de moi ; et je cherche protection auprès de Ta Majesté contre le fait d’être atteint par surprise par en dessous.",
       "it": "O Allah, Ti chiedo il benessere in questo mondo e nell'Aldilà. O Allah, Ti chiedo il perdono e il benessere nella mia religione, nella mia vita terrena, nella mia famiglia e nei miei beni. O Allah, copri i miei difetti e calma le mie paure. O Allah, proteggimi da davanti e da dietro, dalla mia destra e dalla mia sinistra, e dall'alto; e mi rifugio nella Tua grandezza dall'essere colpito a tradimento dal basso.",
-      "es": "Oh Allah, Te pido bienestar en este mundo y en el Más Allá. Oh Allah, Te pido el perdón y el bienestar en mi religión, mis asuntos mundanos, mi familia y mis bienes. Oh Allah, oculta mis defectos y calma mis temores. Oh Allah, protégeme por delante y por detrás, por mi derecha y por mi izquierda, y por encima de mí; y me refugio en Tu grandeza de ser atacado por sorpresa desde abajo."
+      "es": "Oh Allah, Te pido bienestar en este mundo y en el Más Allá. Oh Allah, Te pido el perdón y el bienestar en mi religión, mis asuntos mundanos, mi familia y mis bienes. Oh Allah, oculta mis defectos y calma mis temores. Oh Allah, protégeme por delante y por detrás, por mi derecha y por mi izquierda, y por encima de mí; y me refugio en Tu grandeza de ser atacado por sorpresa desde abajo.",
+      "id": "Ya Allah! Aku memohon kepada-Mu keselamatan di dunia dan akhirat. Ya Allah! Aku memohon kepada-Mu ampunan dan keselamatan dalam agamaku, duniaku, keluargaku, dan hartaku. Ya Allah! Tutuplah auratku, berilah rasa aman terhadap ketakutanku. Ya Allah! Jagalah aku dari depanku, dari belakangku, dari kananku, dari kiriku, dan dari atasku. Aku juga berlindung dengan keagungan-Mu dari dibinasakan secara tiba-tiba dari bawahku.",
+      "tr": "Allah'ım! Senden dünya ve ahirette afiyet diliyorum. Allah'ım! Dinim, dünyam, ehlim ve malım hakkında senden af ve afiyet isterim. Allah'ım! Ayıbımı -ya da ayıplarımı- ört. Korktuğum şeylerden beni emin kıl. Allah'ım! Önümden, arkamdan, sağımdan, solumdan ve üstümden (gelecek belalardan) beni koru. Altımdan gelecek ani afet ve beladan senin azametine sığınırım."
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 84; Abu Dawud 5074",
@@ -1295,6 +1363,10 @@
       "fr": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "id": 5485,
+      "tr": 5485
     }
   },
   {
@@ -1311,7 +1383,8 @@
       "en": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the earth, Lord of everything and its Sovereign. I bear witness that there is no deity except You. I seek refuge in You from the evil of my soul, and from the evil of Satan and his shirk, and from bringing evil upon myself or dragging it onto a Muslim.",
       "fr": "Ô Allah, Connaisseur de l’invisible et du visible, Créateur des cieux et de la terre, Seigneur de toute chose et Souverain de toute chose. J’atteste qu’il n’y a pas de divinité en dehors de Toi. Je cherche refuge auprès de Toi contre le mal de mon âme, contre le mal de Satan et de son shirk, et contre le fait de commettre un mal contre moi-même ou de l’entraîner sur un musulman.",
       "it": "O Allah, Conoscitore dell'invisibile e del visibile, Creatore dei cieli e della terra, Signore e Sovrano di ogni cosa. Testimonio che non c'è dio all'infuori di Te. Mi rifugio in Te dal male della mia anima, e dal male di Satana e del suo shirk (politeismo), e dal commettere male contro me stesso o trascinarlo su un musulmano.",
-      "es": "Oh Allah, Conocedor de lo oculto y lo manifiesto, Creador de los cielos y la tierra, Señor y Soberano de todo. Atestiguo que no hay más dios que Tú. Me refugio en Ti del mal de mi alma, y del mal de Satanás y su shirk, y de cometer un mal contra mí mismo o arrastrarlo hacia un musulmán."
+      "es": "Oh Allah, Conocedor de lo oculto y lo manifiesto, Creador de los cielos y la tierra, Señor y Soberano de todo. Atestiguo que no hay más dios que Tú. Me refugio en Ti del mal de mi alma, y del mal de Satanás y su shirk, y de cometer un mal contra mí mismo o arrastrarlo hacia un musulmán.",
+      "id": "ya Allah Pencipta langit dan bumi, Yang Maha Mengetahui alam gaib dan yang tampak, Rabb segala sesuatu dan pemiliknya. Aku bersaksi bahwa tiada Ilah yang berhak disembah selain Engkau. Aku berlindung kepada-Mu dari kejelekan jiwaku dan kejelekan setan dan sekutunya, dan (aku berlindung supaya tidak) mendatangkan keburukan kepada diriku sendiri atau menganiaya orang muslim lainnya."
     },
     "repeat": 1,
     "reference": "Hisn al-Muslim 109; Abu Dawud; At-Tirmidhi",
@@ -1336,6 +1409,9 @@
       "fr": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "id": 3006
     }
   },
   {
@@ -1461,7 +1537,9 @@
       "en": "O Allah, by You we have entered the morning, and by You we have entered the evening; by You we live and by You we die; and to You is the resurrection.",
       "fr": "Ô Allah, c’est par Toi que nous sommes entrés au matin, et c’est par Toi que nous sommes entrés au soir ; c’est par Toi que nous vivons, et c’est par Toi que nous mourons ; et vers Toi est la résurrection.",
       "it": "O Allah, per Te siamo entrati nel mattino e per Te siamo entrati nella sera; per Te viviamo e per Te moriamo, e a Te è la resurrezione.",
-      "es": "Oh Allah, por Ti entramos en la mañana, y por Ti entramos en la tarde; por Ti vivimos y por Ti morimos, y a Ti es la resurrección."
+      "es": "Oh Allah, por Ti entramos en la mañana, y por Ti entramos en la tarde; por Ti vivimos y por Ti morimos, y a Ti es la resurrección.",
+      "id": "Ya Allah! Dengan pertolongan dan rahmat-Mu kami memasuki pagi hari, dengan pertolongan dan rahmat-Mu kami memasuki sore hari, dengan pertolongan dan rahmat-Mu kami hidup, dengan pertolongan dan rahmat-Mu kami mati, dan hanya kepada-Mu kebangkitan semua makhluk",
+      "tr": "Allah'ım! Senin lütfunla sabaha ulaştık, senin lütfunla akşama erdik. Sen isteyince dirilir, sen isteyince ölürüz. Yeniden diriltip huzurunda toplayacak olan da Sensin."
     },
     "repeat": 1,
     "reference": "Al-Adab al-Mufrad 1199",
@@ -1482,6 +1560,10 @@
       "fr": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "id": 5490,
+      "tr": 5490
     }
   },
   {
@@ -1761,7 +1843,9 @@
       "en": "Glory is to Allah and praise is to Him: as many as His creation, by His Pleasure, as heavy as His Throne, and as vast as the ink of His Words.",
       "fr": "Gloire et louange à Allah : autant que le nombre de Ses créatures, selon Sa satisfaction, du poids de Son Trône, et à la mesure de l’encre de Ses paroles.",
       "it": "Gloria e lode ad Allah: tanto quanto il numero della Sua creazione, secondo il Suo piacimento, quanto il peso del Suo Trono e quanto l'inchiostro delle Sue Parole.",
-      "es": "Gloria y alabanza a Allah: tanto como el número de Su creación, conforme a Su complacencia, tan pesado como Su Trono y tan extenso como la tinta de Sus Palabras."
+      "es": "Gloria y alabanza a Allah: tanto como el número de Su creación, conforme a Su complacencia, tan pesado como Su Trono y tan extenso como la tinta de Sus Palabras.",
+      "id": "Mahasuci Allah, dan aku memuji-Nya sejumlah bilangan makhluk-Nya, sejauh rida jiwa-Nya, seberat Arasy-Nya, dan sebanyak tinta tulisan kalimat-Nya",
+      "tr": "Allah’ı; yarattıklarının sayısı, kendisinin hoşnutluğu, Arş’ının ağırlığı ve kelimelerinin mürekkebi miktarınca hamd ile tenzih ederim (tesbih ederim)."
     },
     "repeat": 3,
     "reference": "Muslim 2726",
@@ -1778,6 +1862,10 @@
       "fr": "",
       "it": "",
       "es": ""
+    },
+    "hadeethenc": {
+      "id": 5508,
+      "tr": 5508
     }
   },
   {
@@ -1825,7 +1913,8 @@
       "en": "Glory is to Allah and praise is to Him.",
       "fr": "Gloire et louange à Allah.",
       "it": "Gloria e lode ad Allah.",
-      "es": "Gloria y alabanza a Allah."
+      "es": "Gloria y alabanza a Allah.",
+      "tr": "Allah'a hamt ederek O'nu tüm noksanlıklardan tenzih ederim"
     },
     "repeat": 100,
     "reference": "Hisn al-Muslim 91; Al-Bukhari (as cited there)",
@@ -1847,6 +1936,9 @@
       "fr": "Nul ne viendra, au Jour de la Résurrection, avec quelque chose de meilleur que ce qu’il aura accompli, sauf celui qui aura dit la même chose ou davantage.",
       "it": "Nessuno verrà nel Giorno della Resurrezione con qualcosa di meglio di ciò che ha portato, eccetto qualcuno che ha detto lo stesso o ha aggiunto ad esso.",
       "es": "Nadie vendrá el Día de la Resurrección con algo mejor de lo que trajo, excepto alguien que haya dicho lo mismo o haya añadido a ello."
+    },
+    "hadeethenc": {
+      "tr": 5516
     }
   },
   {
@@ -1896,7 +1988,8 @@
       "en": "There is no deity except Allah alone, without partner. His is the dominion and His is the praise, and He is capable of all things.",
       "fr": "Il n’y a de divinité qu’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.",
       "it": "Non c'è divinità all'infuori di Allah, Unico senza associati. Suo è il dominio e Sua è la lode, ed Egli è capace di tutto.",
-      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas."
+      "es": "No hay más dios que Allah, Único, sin copartícipes. Suyo es el dominio y Suya es la alabanza, y Él tiene poder sobre todas las cosas.",
+      "tr": "Allah'tan başka hak ilâh yoktur. O, tektir ve hiçbir ortağı yoktur. Mülk O'nundur ve hamt O'nadır. O'nun her şeye gücü yeter."
     },
     "repeat": 100,
     "reference": "Hisn al-Muslim 93; Al-Bukhari; Muslim",
@@ -1918,6 +2011,9 @@
       "fr": "Elle sera pour lui une protection contre Satan ce jour-là, jusqu’au soir.",
       "it": "Sarà per lui una protezione da Satana quel giorno, fino alla sera.",
       "es": "Será para él una protección contra Satanás ese día, hasta la tarde."
+    },
+    "hadeethenc": {
+      "tr": 65905
     }
   },
   {

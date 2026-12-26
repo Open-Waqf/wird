@@ -10,14 +10,14 @@
     <title>Wird - Daily Adhkar, Dua & Tasbih (Multilingual) | وِرد</title>
 
     <meta name="description"
-          content="Free, offline, ad-free Islamic Adhkar & Tasbih app. Available in English, Arabic, French (Français), Spanish (Español), and Italian (Italiano). Daily morning & evening supplications.">
+          content="Free, offline, ad-free Islamic Adhkar & Tasbih app. Available in English, Arabic, French (Français), Spanish (Español), Italian (Italiano), Indonesian (Bahasa Indonesia), and Turkish (Türkçe). Daily morning & evening supplications.">
 
     <meta name="keywords"
           content="Wird, Dhikr, Zikr, Azkar, Adhkar, Tasbih, Dua, Supplication, Ruqyah, Hisn al Muslim, Morning Adhkar, Evening Adhkar, Islam, Muslim App, Offline, No Ads, English, French, Spanish, Italian, ورد, أذكار, تسبيح, دعاء, حصن المسلم, رقية">
 
-    <meta property="og:title" content="Wird: Daily Adhkar & Tasbih (5 Languages, No Ads)">
+    <meta property="og:title" content="Wird: Daily Adhkar & Tasbih (7 Languages, No Ads)">
     <meta property="og:description"
-          content="Read your daily Wird in English, Arabic, French, Spanish, or Italian. 100% Free, Offline & Open Source.">
+          content="Read your daily Wird in English, Arabic, French, Spanish, Italian, Indonesian, or Turkish. 100% Free, Offline & No Ads.">
     <meta property="og:image" content="https://wird.open-waqf.org/img/og-image.jpg">
 
     <meta property="og:image:alt" content="Wird app preview">
@@ -28,7 +28,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Wird - Multilingual Adhkar App">
-    <meta name="twitter:description" content="Morning/Evening Adhkar in 5 Languages. No Ads. No Tracking.">
+    <meta name="twitter:description" content="Morning/Evening Adhkar in 7 Languages. No Ads. No Tracking.">
     <meta name="twitter:image" content="https://wird.open-waqf.org/img/og-image.jpg">
 
 
@@ -57,7 +57,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 transition-colors duration-300">
 <script>
-(function(){try{var f=localStorage.getItem('followSystemTheme')==='true',d=f?!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches):localStorage.getItem('darkMode')==='true',o=d&&!f&&localStorage.getItem('oledMode')==='true';if(d||o){document.body.classList.add('no-transition');if(d)document.body.classList.add('dark');if(o)document.body.classList.add('oled');requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.remove('no-transition');});});}}catch(e){}})();
+(function(){try{var c=localStorage.getItem('accentColour');if(/^(blue|violet|copper)$/.test(c))document.documentElement.dataset.accent=c;var f=localStorage.getItem('followSystemTheme')==='true',d=f?!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches):localStorage.getItem('darkMode')==='true',o=d&&!f&&localStorage.getItem('oledMode')==='true';if(d||o){document.body.classList.add('no-transition');if(d)document.body.classList.add('dark');if(o)document.body.classList.add('oled');requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.remove('no-transition');});});}}catch(e){}})();
 </script>
 <a href="#adhkar-container" class="skip-link" data-i18n="skip_link">Skip to content</a>
 <div id="a11y-announcer" aria-live="polite" class="sr-only"></div>
@@ -163,14 +163,17 @@
             </button>
         </div>
 
-        <div class="flex justify-between items-center px-2">
-            <span class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                <span data-i18n="kids_mode">Kids Mode</span>
-            </span>
-            <label class="relative inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="kidsToggle" class="sr-only peer">
-                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+        <div class="flex flex-wrap justify-between items-center gap-x-3 gap-y-2 px-2">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+                <span class="relative inline-flex flex-none">
+                    <input type="checkbox" id="kidsToggle" class="sr-only peer">
+                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                </span>
+                <span class="text-sm font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap" data-i18n="kids_mode">Kids Mode</span>
             </label>
+            <button id="bigCardBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                <span aria-hidden="true">⛶</span> <span class="max-[359px]:sr-only" data-i18n="big_card_open">Full screen</span>
+            </button>
         </div>
     </div>
 
@@ -277,6 +280,36 @@
                         <button type="button" role="radio" aria-checked="false" data-theme="light" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_light">Light</button>
                         <button type="button" role="radio" aria-checked="false" data-theme="dark" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_dark">Dark</button>
                         <button type="button" role="radio" aria-checked="false" data-theme="black" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_black">Black</button>
+                    </div>
+                </div>
+
+                <div class="px-2">
+                    <span id="accentPickerLabel" class="text-sm font-bold text-slate-600 dark:text-slate-300" data-i18n="main_colour">Main colour</span>
+                    <div id="accentPicker" role="radiogroup" aria-labelledby="accentPickerLabel"
+                         class="grid grid-cols-4 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
+                        <button type="button" role="radio" aria-checked="false" data-accent-choice="green" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#059669" aria-hidden="true"></span><span data-i18n="accent_green">Green</span></button>
+                        <button type="button" role="radio" aria-checked="false" data-accent-choice="blue" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#2563eb" aria-hidden="true"></span><span data-i18n="accent_blue">Blue</span></button>
+                        <button type="button" role="radio" aria-checked="false" data-accent-choice="violet" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#7c3aed" aria-hidden="true"></span><span data-i18n="accent_violet">Violet</span></button>
+                        <button type="button" role="radio" aria-checked="false" data-accent-choice="copper" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#c2410c" aria-hidden="true"></span><span data-i18n="accent_copper">Copper</span></button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <div id="bigCardLabel" class="text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="big_card">One big card</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="big_card_desc">Open every list full screen, one dhikr at a time.</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="bigCardToggle" class="sr-only peer" aria-labelledby="bigCardLabel">
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+                    <div id="bigCardNextLabel" class="mt-4 text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_next">When the count is full</div>
+                    <div id="bigCardNextPicker" role="radiogroup" aria-labelledby="bigCardNextLabel"
+                         class="grid grid-cols-2 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
+                        <button type="button" role="radio" aria-checked="true" data-next="tap" class="theme-opt py-1.5 px-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_wait">Wait for my tap</button>
+                        <button type="button" role="radio" aria-checked="false" data-next="auto" class="theme-opt py-1.5 px-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_auto">Go on by itself</button>
                     </div>
                 </div>
 
@@ -409,6 +442,13 @@
                     </div>
                 </div>
 
+                <a id="quranEncLink" href="https://quranenc.com" target="_blank" rel="noopener"
+                   class="hidden block bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl">
+                    <span class="block text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="quran_translation">Qur'an translation</span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400"><span id="quranEncBy"></span> · <span class="underline text-emerald-700 dark:text-emerald-400">QuranEnc.com ↗</span></span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400" data-i18n="quran_translation_desc">With the notes and verse numbers.</span>
+                </a>
+
                 <div class="mt-8 text-center">
                     <p id="appVersion" class="mt-4 text-xs text-slate-300 dark:text-slate-600 font-mono select-all">
                         v...
@@ -418,6 +458,31 @@
             </div>
         </div>
     </div>
+</div>
+
+<div id="bigCard" role="dialog" aria-modal="true" aria-labelledby="bigCardTitle" tabindex="-1" class="big-card hidden">
+    <div class="big-card-top">
+        <button id="bigCardClose" type="button" aria-label="Close" data-i18n-aria="aria_big_card_close">✕</button>
+        <span id="bigCardTitle" aria-live="polite"></span>
+        <span class="big-card-arrows">
+            <button id="bigCardPrev" type="button" aria-label="Previous dhikr" data-i18n-aria="aria_big_card_prev"><span aria-hidden="true">‹</span></button>
+            <button id="bigCardNext" type="button" aria-label="Next dhikr" data-i18n-aria="aria_big_card_next"><span aria-hidden="true">›</span></button>
+        </span>
+    </div>
+    <div class="big-card-progress"><i id="bigCardProgress"></i></div>
+    <div id="bigCardBody" class="big-card-body">
+        <div id="bigCardContent">
+            <p id="bigCardPre" class="big-card-pre" dir="rtl" lang="ar"></p>
+            <p id="bigCardArabic" class="big-card-arabic" dir="rtl" lang="ar"></p>
+            <p id="bigCardTranslit" class="big-card-translit" dir="ltr"></p>
+            <p id="bigCardTranslation" class="big-card-translation"></p>
+            <p class="big-card-source"><span id="bigCardSource"></span> <a id="bigCardTranslationLink" class="hidden" target="_blank" rel="noopener"></a></p>
+        </div>
+    </div>
+    <button id="bigCardTap" type="button" class="big-card-count">
+        <span dir="ltr"><span id="bigCardCount">0</span> <small id="bigCardTarget"></small></span>
+        <span id="bigCardHint" class="big-card-hint"></span>
+    </button>
 </div>
 
 <div id="focusModal"
@@ -527,7 +592,7 @@
             "price": "0",
             "priceCurrency": "USD"
         },
-        "description": "An open-source, privacy-focused Progressive Web App for daily Islamic Adhkar and Dua. Supports multiple languages including English, Arabic, French, and Spanish.",
+        "description": "A free, privacy-focused Progressive Web App for daily Islamic Adhkar and Dua. Supports multiple languages including English, Arabic, French, and Spanish.",
         "featureList": "Offline access, No Ads, Dark Mode, OLED Mode, Multi-language support, Tasbih Counter",
         "screenshot": "https://wird.open-waqf.org/img/pwa_screenshots/01-morning-en.png",
         "author": {
@@ -545,7 +610,7 @@
             "tr"
         ],
         "isAccessibleForFree": true,
-        "softwareVersion": "1.79"
+        "softwareVersion": "1.80"
     }
 </script>
 </body>
