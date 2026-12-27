@@ -2802,4 +2802,50 @@ test.describe('Wird App E2E Tests', () => {
         const box = await btn.locator('svg').boundingBox();
         expect(box.width).toBeGreaterThan(10);
     });
+
+    // Dec 2026: the hide timer of the old close hid the window opened after it, and the page stayed locked.
+    test('143. Settings opened again right after closing stay open, and the page scrolls after the last close', async ({page}) => {
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        await page.evaluate(async () => {
+            document.getElementById('settingsBtn').click();
+            await new Promise((r) => setTimeout(r, 50));
+            document.getElementById('settingsCloseBtn').click();
+            await new Promise((r) => setTimeout(r, 100));
+            document.getElementById('settingsBtn').click();
+        });
+        await page.waitForTimeout(500);
+        await expect(page.locator('#settingsModal')).toBeVisible();
+        await page.locator('#settingsCloseBtn').click();
+        await expect(page.locator('#settingsModal')).toBeHidden();
+        await expect(page.locator('body')).not.toHaveClass(/modal-open/);
+    });
+
+    test('144. The end screen of the big card closes by itself, and never closes a card opened after it', async ({page}) => {
+        const finishSleep = async () => {
+            await page.evaluate(async () => {
+                const data = await (await fetch('/data.json')).json();
+                const ids = data.filter((it) => [].concat(it.category).includes('sleep') && it.type !== 'guidance').map((it) => it.id);
+                const d = new Date();
+                d.setHours(d.getHours() - 3);
+                sessionStorage.setItem(`_cap_wird_data_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`,
+                    JSON.stringify({completedIds: ids.slice(0, -1).map((id) => `sleep_${id}`), categoriesDone: {}, cardCounts: {}}));
+            });
+            await openBig(page, '/?lang=en&category=sleep');
+            await tapBig(page);
+            await page.waitForTimeout(550);
+            await tapBig(page);
+            await expect(bigCount(page)).toHaveText('✓');
+        };
+        await finishSleep();
+        await expect(page.locator('#bigCard')).toBeHidden({timeout: 3000});
+        await expect(page.locator('body')).not.toHaveClass(/modal-open/);
+
+        await finishSleep();
+        await page.locator('#bigCardClose').click();
+        await page.locator('#btn-morning').click();
+        await page.locator('#bigCardBtn').click();
+        await page.waitForTimeout(2300);
+        await expect(page.locator('#bigCard')).toBeVisible();
+    });
 });

@@ -21,6 +21,7 @@ export function initSettingsUI() {
 
     let lastFocus = null;
     let isOpen = false;
+    let hideTimer = null;
 
     const getFocusable = () => {
         if (!panel) return [];
@@ -32,6 +33,7 @@ export function initSettingsUI() {
         if (!modal || !panel) return;
         lastFocus = document.activeElement;
         isOpen = true;
+        clearTimeout(hideTimer); // a close just before must not hide this window
 
         document.body.classList.add("modal-open");
         panel.setAttribute("aria-hidden", "false");
@@ -66,7 +68,7 @@ export function initSettingsUI() {
         panel.classList.add("scale-95");
         document.body.classList.remove("modal-open");
 
-        setTimeout(() => {
+        hideTimer = setTimeout(() => {
             modal.classList.add("hidden");
         }, 300);
     };

@@ -8,6 +8,7 @@ import { countsForCompletion, formatSource, translationLink } from './utils.js';
 
 const FULL_PAUSE_MS = 500; // taps right after the last count are ignored: fast counting must not skip
 const AUTO_NEXT_MS = 700;
+const END_CLOSE_MS = 2000; // the end screen closes by itself; a tap closes it sooner
 const SWIPE_PX = 60;
 
 export function createBigCard(getDeps) {
@@ -138,6 +139,9 @@ export function createBigCard(getDeps) {
             }
             ended = true;
             this.draw(true);
+            autoTimer = setTimeout(() => {
+                if (this.isOpen() && ended) this.close();
+            }, END_CLOSE_MS);
         },
 
         // Moves without counting. Nothing is ever uncounted by moving.
