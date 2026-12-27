@@ -2529,7 +2529,7 @@ test.describe('Wird App E2E Tests', () => {
     });
 
     // ==========================================
-    // KIDS MODE: SWITCHING, REMINDERS (145-148)
+    // KIDS MODE: SWITCHING, REMINDERS, BIG CARD (145-150)
     // ==========================================
     const DAY_KEY = '_cap_wird_data_2026-2-24';
     const savedDay = (page) => page.evaluate((k) => JSON.parse(sessionStorage.getItem(k) || '{}'), DAY_KEY);
@@ -2604,5 +2604,43 @@ test.describe('Wird App E2E Tests', () => {
         await expect.poll(async () => (await savedDay(page)).categoriesDone.evening).toBe(true);
         await page.waitForTimeout(300);
         expect(await page.evaluate(() => window.__scheduled.length)).toBe(0);
+    });
+
+    test('149. Big card in Kids Mode: one star per dhikr, gold when that dhikr is done; a long list and the normal mode keep the bar', async ({page}) => {
+        const stars = page.locator('#bigCardStars svg');
+        const gold = () => stars.evaluateAll((els) => els.flatMap((e, i) => (e.classList.contains('is-on') ? [i] : [])));
+        await page.evaluate(() => sessionStorage.setItem('_cap_isKidsMode', 'true'));
+        await openBig(page, '/?lang=en&category=evening');
+        await expect(stars).toHaveCount(9);
+        await expect(page.locator('.big-card-progress')).toBeHidden();
+        expect(await gold()).toEqual([]);
+        await page.locator('#bigCardNext').click(); // skip the first: the gold star is the second one
+        for (let i = 0; i < 3; i++) await tapBig(page);
+        await expect.poll(gold).toEqual([1]);
+        await page.locator('#bigCardClose').click();
+
+        await switchKids(page);
+        await page.locator('#bigCardBtn').click();
+        await expect(page.locator('#bigCardStars')).toBeHidden();
+        await expect(page.locator('.big-card-progress')).toBeVisible();
+
+        await page.evaluate(async () => { // 11 favorites
+            const data = await (await fetch('/data.json')).json();
+            sessionStorage.setItem('_cap_isKidsMode', 'true');
+            sessionStorage.setItem('_cap_wird_favorites', JSON.stringify(data.filter((it) => it.type !== 'guidance').slice(0, 11).map((it) => it.id)));
+        });
+        await openBig(page, '/?lang=en&category=favorites');
+        await expect(page.locator('#bigCardStars')).toBeHidden();
+        await expect(page.locator('.big-card-progress')).toBeVisible();
+    });
+
+    test('150. After the last count of the list the end screen comes without another tap', async ({page}) => {
+        await page.evaluate(() => sessionStorage.setItem('_cap_isKidsMode', 'true'));
+        await openBig(page, '/?lang=en&category=waking'); // Kids Mode: one card, once
+        await tapBig(page);
+        await expect(bigCount(page)).toHaveText('1');
+        await expect(page.locator('#bigCardHint')).toHaveText('✓');
+        await expect(page.locator('#bigCard')).toHaveClass(/is-ended/, {timeout: 1500});
+        await expect(page.locator('#bigCard')).toBeHidden({timeout: 3000});
     });
 });

@@ -1,7 +1,8 @@
 // ==========================================
 // ONE BIG CARD: the open list full screen, one dhikr at a time.
 // A tap anywhere counts. When the count is full, the next tap opens the next unfinished
-// dhikr, or the app goes on by itself (Settings, "wird_big_card_next").
+// dhikr, or the app goes on by itself (Settings, "wird_big_card_next"). The end screen always
+// comes by itself.
 // Counting goes through UI.countItem, the same code as a tap on a card in the list.
 // ==========================================
 import { countsForCompletion, formatSource, translationLink } from './utils.js';
@@ -10,6 +11,8 @@ const FULL_PAUSE_MS = 500; // taps right after the last count are ignored: fast 
 const AUTO_NEXT_MS = 700;
 const END_CLOSE_MS = 2000; // the end screen closes by itself; a tap closes it sooner
 const SWIPE_PX = 60;
+const MAX_STARS = 10; // Kids Mode: one star per dhikr; a longer list (Favorites) keeps the bar
+const STAR = '<svg viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
 
 export function createBigCard(getDeps) {
     const byId = (id) => document.getElementById(id);
@@ -28,7 +31,8 @@ export function createBigCard(getDeps) {
     };
     const isRtl = () => document.documentElement.dir === "rtl";
     const isFull = (item) => getDeps().UI.savedCount(item) >= item.repeat;
-    const goesOnByItself = () => getDeps().Prefs.get("wird_big_card_next") === "auto";
+    // Also after the last count of the list: the end screen needs no extra tap.
+    const goesOnByItself = () => getDeps().Prefs.get("wird_big_card_next") === "auto" || items.every(isFull);
     const list = () => getDeps().UI.getFilteredData().filtered.filter(countsForCompletion);
 
     const api = {
@@ -92,6 +96,7 @@ export function createBigCard(getDeps) {
             modal.classList.toggle("is-ended", ended);
             byId("bigCardTitle").textContent = ended ? category : `${category} · ${index + 1} / ${items.length}`;
             byId("bigCardProgress").style.width = `${(done / items.length) * 100}%`;
+            this.drawStars(App.isKidsMode && items.length <= MAX_STARS);
             byId("bigCardPrev").disabled = ended || index === 0;
             byId("bigCardNext").disabled = ended || index === items.length - 1;
 
@@ -124,6 +129,19 @@ export function createBigCard(getDeps) {
                 void content.offsetWidth; // restart the animation
                 content.classList.add("big-card-in");
             }
+        },
+
+        // Kids Mode: a star turns gold when its dhikr is done.
+        drawStars(wanted) {
+            const stars = byId("bigCardStars");
+            stars.classList.toggle("hidden", !wanted);
+            byId("bigCard").classList.toggle("has-stars", wanted);
+            if (!wanted) return;
+            if (stars.children.length !== items.length) stars.innerHTML = STAR.repeat(items.length);
+            [...stars.children].forEach((star, i) => {
+                star.classList.toggle("is-on", isFull(items[i]));
+                star.classList.toggle("is-now", !ended && i === index);
+            });
         },
 
         // The next unfinished dhikr, also one skipped before. None left: the end screen.

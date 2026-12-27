@@ -1695,3 +1695,94 @@ body.dark .big-card.is-full .big-card-hint {
 body.oled .big-card {
     background: #000;
 }
+
+/* Kids Mode: the colours of the kids list, and a star per dhikr in place of the bar */
+body.theme-kids .big-card {
+    --kids-page: #fff;
+    background: radial-gradient(circle at 15% 8%, rgba(14, 165, 233, .16), transparent 45%),
+    radial-gradient(circle at 90% 25%, rgba(251, 191, 36, .14), transparent 45%), var(--kids-page);
+}
+
+body.dark.theme-kids .big-card {
+    --kids-page: #0f172a;
+}
+
+body.oled.theme-kids .big-card {
+    --kids-page: #000;
+}
+
+body.theme-kids .big-card-progress {
+    height: 8px;
+}
+
+body.theme-kids .big-card-progress i {
+    background: linear-gradient(90deg, #0ea5e9, #fbbf24, #34d399);
+}
+
+body.theme-kids .big-card-body {
+    margin: 0.9rem 1rem;
+    border: 2px solid rgba(251, 191, 36, .7);
+    border-radius: 2rem;
+    background: rgba(255, 255, 255, .75);
+}
+
+body.dark.theme-kids .big-card-body {
+    background: rgba(30, 41, 59, .6);
+}
+
+body.theme-kids .big-card.is-full .big-card-body {
+    border-color: #34d399;
+}
+
+body.theme-kids .big-card-count {
+    color: #0369a1;
+}
+
+body.dark.theme-kids .big-card-count {
+    color: #7dd3fc;
+}
+
+.big-card.has-stars .big-card-progress,
+.big-card-stars.hidden {
+    display: none;
+}
+
+.big-card-stars {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.15rem 1rem 0;
+    flex: none;
+}
+
+.big-card-stars svg {
+    flex: 0 1 1.7rem;
+    min-width: 0;
+    height: 1.7rem;
+    fill: #e2e8f0;
+    stroke: #cbd5e1;
+}
+
+body.dark .big-card-stars svg {
+    fill: #1e293b;
+    stroke: #475569;
+}
+
+body .big-card .big-card-stars svg.is-on {
+    fill: #fbbf24;
+    stroke: #d97706;
+}
+
+body .big-card .big-card-stars svg.is-now {
+    stroke: #0ea5e9;
+    stroke-width: 2;
+}
+
+.big-card.is-ended .big-card-stars {
+    padding: 1.25rem 1rem 1.5rem;
+}
+
+.big-card.is-ended .big-card-stars svg {
+    flex-basis: 2.1rem;
+    height: 2.1rem;
+}
