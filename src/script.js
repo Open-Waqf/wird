@@ -131,7 +131,7 @@ import { wireGlobalListeners } from './js/listeners.js';
     // 3. STORAGE (behavior-preserving)
     // ==========================================
     const Storage = createStorage(() => ({
-        App, Prefs, MAIN_CATEGORIES, UI, Streak, Reminders, HapticsEngine, syncNavEffects
+        App, Prefs, MAIN_CATEGORIES, UI, Streak, Reminders, HapticsEngine, syncNavEffects, isCategoryCompleteDynamic
     }));
 
     // Wire Storage into utils — MUST happen before init() runs,
@@ -396,6 +396,7 @@ import { wireGlobalListeners } from './js/listeners.js';
                     if (App.isKidsMode && !it.is_kids) {
                         App.isKidsMode = false;
                         await Prefs.set("isKidsMode", "false");
+                        await Storage.kidsModeChanged();
                         UI.toast(App.uiStrings[App.currentLang]?.kids_mode_disabled_link || "Kids Mode was turned off to show this link.", "info", 3500);
                     }
 

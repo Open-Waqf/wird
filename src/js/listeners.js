@@ -150,6 +150,7 @@ export function wireGlobalListeners(getDeps) {
             await Prefs.set("isKidsMode", String(App.isKidsMode));
             // ADDED: Toggle the CSS class for visual changes
             document.body.classList.toggle('theme-kids', App.isKidsMode);
+            await Storage.kidsModeChanged();
             UI.render();
         };
     }

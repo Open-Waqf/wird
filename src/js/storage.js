@@ -124,7 +124,8 @@ export function createStorage(getDeps) {
                 ? App.adhkarData.filter((item) => (App.favorites || []).includes(item.id))
                 : App.adhkarData.filter((item) => {
                     const cats = Array.isArray(item.category) ? item.category : [item.category];
-                    return cats.includes(App.currentCategory);
+                    // Kids Mode: a hidden card keeps its count
+                    return cats.includes(App.currentCategory) && !(App.isKidsMode && !item.is_kids);
                 });
 
             targetCards.forEach((item) => {
@@ -142,6 +143,21 @@ export function createStorage(getDeps) {
             syncNavEffects();
             UI.toast(App.uiStrings[App.currentLang]?.toast_reset_done || "Progress reset.", "success");
             UI.vibrate(40);
+        },
+
+        // Kids Mode was switched: a list finished with the kids cards alone is not finished
+        // with all its cards. The counts stay; today's reminder is booked again.
+        async kidsModeChanged() {
+            const { Prefs, UI, Reminders, syncNavEffects, isCategoryCompleteDynamic } = getDeps();
+            const state = this.getSavedState();
+            const stale = Object.keys(state.categoriesDone).filter((cat) => !isCategoryCompleteDynamic(state, cat));
+            if (stale.length) {
+                stale.forEach((cat) => delete state.categoriesDone[cat]);
+                await this.saveState(state);
+                if (Prefs.get("wird_reminders_enabled") === "true") await Reminders.scheduleAll();
+            }
+            UI.updateCategoryUI();
+            syncNavEffects();
         },
 
         async saveCategoryComplete(category) {

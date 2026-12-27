@@ -2527,4 +2527,82 @@ test.describe('Wird App E2E Tests', () => {
         await page.waitForTimeout(2300);
         await expect(page.locator('#bigCard')).toBeVisible();
     });
+
+    // ==========================================
+    // KIDS MODE: SWITCHING, REMINDERS (145-148)
+    // ==========================================
+    const DAY_KEY = '_cap_wird_data_2026-2-24';
+    const savedDay = (page) => page.evaluate((k) => JSON.parse(sessionStorage.getItem(k) || '{}'), DAY_KEY);
+    // Every kids card of these lists is read; the rest of each list is not.
+    const kidsCardsRead = async (page, categories, extra = {}) => {
+        await page.evaluate(async ([key, cats, more]) => {
+            const data = await (await fetch('/data.json')).json();
+            const completedIds = cats.flatMap((c) => data
+                .filter((it) => it.is_kids && [].concat(it.category).includes(c)).map((it) => `${c}_${it.id}`));
+            sessionStorage.setItem(key, JSON.stringify({completedIds, cardCounts: {},
+                categoriesDone: Object.fromEntries(cats.map((c) => [c, true]))}));
+            sessionStorage.setItem('_cap_isKidsMode', 'true');
+            for (const [k, v] of Object.entries(more)) sessionStorage.setItem(`_cap_${k}`, v);
+        }, [DAY_KEY, categories, extra]);
+    };
+    const switchKids = (page) => page.evaluate(() => document.getElementById('kidsToggle').click());
+
+    test('145. A list finished in Kids Mode is not finished for the full list: the check mark goes, and today\'s reminder comes back', async ({page}) => {
+        await mockNotifications(page);
+        await kidsCardsRead(page, ['evening'], {wird_reminders_enabled: 'true'});
+        await page.goto('/?lang=en&category=evening');
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('#btn-evening')).toContainText('✓');
+        const evening = () => page.evaluate(() => window.__pending.filter((n) => n.id >= 2000 && n.id < 3000).length);
+        await expect.poll(evening).toBe(29); // done today: skipped
+
+        await switchKids(page);
+        await expect(page.locator('#btn-evening')).not.toContainText('✓');
+        await expect.poll(evening).toBe(30);
+        const day = await savedDay(page);
+        expect(day.categoriesDone.evening).toBeUndefined();
+        expect(day.completedIds).toHaveLength(9); // what was read stays read
+
+        await switchKids(page);
+        await expect(page.locator('#btn-evening')).toContainText('✓');
+        await expect.poll(evening).toBe(29);
+    });
+
+    test('146. Reset in Kids Mode clears the cards on screen and keeps the counts of the hidden ones', async ({page}) => {
+        await page.evaluate((key) => {
+            sessionStorage.setItem('_cap_isKidsMode', 'true');
+            sessionStorage.setItem(key, JSON.stringify({completedIds: ['waking_waking-1', 'waking_waking-2'],
+                categoriesDone: {waking: true}, cardCounts: {'waking_waking-1': 1, 'waking_waking-2': 1}}));
+        }, DAY_KEY);
+        await page.goto('/?lang=en&category=waking');
+        await page.waitForSelector('.adhkar-card');
+        await page.evaluate(() => document.getElementById('resetFabBtn').click());
+        await page.waitForSelector('.dialog-btn.ok');
+        await page.evaluate(() => document.querySelector('.dialog-btn.ok').click());
+        await expect(page.locator('.adhkar-card').first().locator('.counter')).toHaveText('0');
+        expect(await savedDay(page)).toEqual({completedIds: ['waking_waking-2'], categoriesDone: {}, cardCounts: {'waking_waking-2': 1}});
+    });
+
+    test('147. A shared link that turns Kids Mode off also takes back the lists finished in Kids Mode', async ({page}) => {
+        await kidsCardsRead(page, ['waking', 'morning', 'evening', 'sleep']);
+        await page.goto('/?adhkar=sleep-3&lang=en');
+        await page.waitForSelector('.adhkar-card');
+        await expect(page.locator('#kidsToggle')).not.toBeChecked();
+        await expect.poll(async () => (await savedDay(page)).categoriesDone).toEqual({});
+        await expect(page.locator('nav').first()).not.toHaveClass(/nav-reward-all-done/);
+    });
+
+    test('148. Finishing a list books no reminder when reminders are off', async ({page}) => {
+        await mockNotifications(page);
+        await kidsCardsRead(page, ['evening'], {wird_reminders_enabled: 'false'});
+        await page.evaluate((key) => { // read, but not marked finished yet: opening the list does it
+            const day = JSON.parse(sessionStorage.getItem(key));
+            sessionStorage.setItem(key, JSON.stringify({...day, categoriesDone: {}}));
+        }, DAY_KEY);
+        await page.goto('/?lang=en&category=evening');
+        await page.waitForSelector('.adhkar-card');
+        await expect.poll(async () => (await savedDay(page)).categoriesDone.evening).toBe(true);
+        await page.waitForTimeout(300);
+        expect(await page.evaluate(() => window.__scheduled.length)).toBe(0);
+    });
 });

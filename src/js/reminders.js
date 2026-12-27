@@ -238,6 +238,8 @@ export function createReminders(getDeps) {
 
             // Clear old schedules first (including the old repeating ones, ids 1 and 2)
             await this.cancelAll();
+            // Finishing a list also comes here: with reminders off, nothing is booked
+            if (Prefs.get("wird_reminders_enabled") !== "true") return;
 
             const t = (key, fallback) => App.uiStrings[App.currentLang]?.[key] || fallback;
             const RTL_LANGS = new Set(["ar"]);
