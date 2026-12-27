@@ -1,0 +1,8 @@
+• New: full screen, one dhikr at a time. Use the button, or keep it always on in Settings
+• New: choose the main colour: green, blue, violet or copper
+• Kids Mode: a star for each dhikr, and the three short tasbih before sleep
+• Thanks dhikr: published translation, with its source
+• Backup: save the file where you want. Reminders come back after a restore
+• Shared links open the right dhikr, in your language
+• Fixed: the page could stop scrolling after Settings
+• Needs Android 8 or newer
