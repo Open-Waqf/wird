@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.1",
-    "@playwright/test": "1.64.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/cli": "^4.3.5",
     "esbuild": "^0.28.2"
   },
@@ -48,11 +48,5 @@
   "bugs": {
     "url": "https://github.com/open-waqf/wird/issues"
   },
-  "homepage": "https://github.com/open-waqf/wird#readme",
-  "overrides": {
-    "@capacitor/cli": {
-      "tar": "^8.1.1",
-      "rimraf": "^6.1.4"
-    }
-  }
+  "homepage": "https://github.com/open-waqf/wird#readme"
 }
