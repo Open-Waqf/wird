@@ -462,7 +462,7 @@
     "category": [
       "sleep"
     ],
-    "is_kids": false,
+    "is_kids": true,
     "arabic": "سُبْحَانَ اللهِ",
     "transliteration": "Subḥānallāh.",
     "translation": {
@@ -502,7 +502,7 @@
     "category": [
       "sleep"
     ],
-    "is_kids": false,
+    "is_kids": true,
     "arabic": "الْحَمْدُ لِلَّهِ",
     "transliteration": "Al-ḥamdu lillāh.",
     "translation": {
@@ -542,7 +542,7 @@
     "category": [
       "sleep"
     ],
-    "is_kids": false,
+    "is_kids": true,
     "arabic": "اللهُ أَكْبَرُ",
     "transliteration": "Allāhu akbar.",
     "translation": {
@@ -587,9 +587,9 @@
     "transliteration": "Allāhumma rabbas-samāwāti wa rabbal-arḍi wa rabbal-`arshil-`aẓīm, rabbanā wa rabba kulli shay’, fāliqal-ḥabbi wan-nawā, wa munzilat-tawrāti wal-injīli wal-furqān, a`ūdhu bika min sharri kulli shay’in anta ākhidhun bināṣiyatih. Allāhumma antal-awwalu falaysa qablaka shay’, wa antal-ākhiru falaysa ba`daka shay’, wa antaẓ-ẓāhiru falaysa fawqaka shay’, wa antal-bāṭinu falaysa dūnaka shay’, iqḍi `annad-dayna wa aghninā minal-faqr.",
     "translation": {
       "en": "O Allah, Lord of the heavens, Lord of the earth and Lord of the Mighty Throne, our Lord and Lord of all things, Splitter of the grain and the date-stone, Revealer of the Torah, the Gospel and the Criterion (the Qur’an): I seek refuge in You from the evil of everything whose forelock You hold. O Allah, You are the First, there is nothing before You; You are the Last, there is nothing after You; You are the Manifest, there is nothing above You; You are the Hidden, there is nothing beyond You. Settle our debt for us and free us from poverty.",
-      "fr": "Ô Allah, Seigneur des cieux, Seigneur de la terre et Seigneur du Trône immense, notre Seigneur et Seigneur de toute chose, Celui qui fend la graine et le noyau, Celui qui a révélé la Torah, l’Évangile et le Discernement (le Coran) : je cherche refuge auprès de Toi contre le mal de toute chose que Tu tiens par le toupet. Ô Allah, Tu es le Premier, rien n’est avant Toi ; Tu es le Dernier, rien n’est après Toi ; Tu es l’Apparent, rien n’est au-dessus de Toi ; Tu es le Caché, rien n’est au-delà de Toi. Acquitte pour nous la dette et préserve-nous de la pauvreté.",
-      "it": "O Allah, Signore dei cieli, Signore della terra e Signore del Trono Immenso, Signore nostro e Signore di ogni cosa, Colui che fende il seme e il nocciolo, Colui che ha rivelato la Torah, il Vangelo e il Discrimine (il Corano): mi rifugio in Te dal male di ogni cosa che Tu tieni per il ciuffo. O Allah, Tu sei il Primo, nulla è prima di Te; Tu sei l'Ultimo, nulla è dopo di Te; Tu sei il Manifesto, nulla è sopra di Te; Tu sei il Nascosto, nulla è al di là di Te. Estingui per noi il debito e liberaci dalla povertà.",
-      "es": "Oh Allah, Señor de los cielos, Señor de la tierra y Señor del Trono Inmenso, Señor nuestro y Señor de todas las cosas, Quien parte la semilla y el hueso del dátil, Quien reveló la Torá, el Evangelio y el Criterio (el Corán): me refugio en Ti del mal de todo aquello que Tú tienes asido por el copete. Oh Allah, Tú eres el Primero, no hay nada antes de Ti; Tú eres el Último, no hay nada después de Ti; Tú eres el Manifiesto, no hay nada por encima de Ti; Tú eres el Oculto, no hay nada más allá de Ti. Salda nuestras deudas y líbranos de la pobreza.",
+      "fr": "Ô Allah, Seigneur des cieux, Seigneur de la terre et Seigneur du Trône immense, notre Seigneur et Seigneur de toute chose, Celui qui fend la graine et le noyau, Celui qui a révélé la Torah, l’Évangile et le Discernement (le Coran) : je cherche refuge auprès de Toi contre le mal de toute chose que Tu tiens par le toupet. Ô Allah, Tu es le Premier, rien n’est avant Toi ; Tu es le Dernier, rien n’est après Toi ; Tu es l’Apparent, rien n’est au-dessus de Toi ; Tu es le Caché, rien n’est en deçà de Toi. Acquitte pour nous la dette et préserve-nous de la pauvreté.",
+      "it": "O Allah, Signore dei cieli, Signore della terra e Signore del Trono Immenso, Signore nostro e Signore di ogni cosa, Colui che fende il seme e il nocciolo, Colui che ha rivelato la Torah, il Vangelo e il Discrimine (il Corano): mi rifugio in Te dal male di ogni cosa che Tu tieni per il ciuffo. O Allah, Tu sei il Primo, nulla è prima di Te; Tu sei l'Ultimo, nulla è dopo di Te; Tu sei il Manifesto, nulla è sopra di Te; Tu sei il Nascosto, nulla è più vicino di Te. Estingui per noi il debito e liberaci dalla povertà.",
+      "es": "Oh Allah, Señor de los cielos, Señor de la tierra y Señor del Trono Inmenso, Señor nuestro y Señor de todas las cosas, Quien parte la semilla y el hueso del dátil, Quien reveló la Torá, el Evangelio y el Criterio (el Corán): me refugio en Ti del mal de todo aquello que Tú tienes asido por el copete. Oh Allah, Tú eres el Primero, no hay nada antes de Ti; Tú eres el Último, no hay nada después de Ti; Tú eres el Manifiesto, no hay nada por encima de Ti; Tú eres el Oculto, no hay nada más cercano que Tú. Salda nuestras deudas y líbranos de la pobreza.",
       "id": "Ya Allah! Tuhan langit dan bumi, Tuhan yang menguasai 'arasy yang agung, Tuhan kami dan Tuhan segala sesuatu, Tuhan yang membelah biji-bijian dan menumbuhkan benih, Tuhan yang menurunkan kitab Taurat, Injil dan Al-Qur`ān. Aku berlindung kepada-Mu dari kejahatan segala sesuatu yang Engkau pegang ubun-ubunnya. Ya Allah! Engkaulah Al-Awwal, maka tidak ada sesuatu pun yang mendahului-Mu. Ya Allah! Engkaulah Al-Ākhir, maka tidak ada sesuatu setelah-Mu. Ya Allah! Engkaulah Aẓ-Ẓāhir, maka tidak sesuatupun di atas-Mu. Ya Allah! Engkaulah Al-Bāṭin, maka tidak sesuatupun yang tersembunyi bagi-Mu. Ya Allah! Lunaskanlah hutang-hutang kami dan bebaskanlah kami dari kefakiran."
     },
     "repeat": 1,
@@ -1125,12 +1125,20 @@
     "arabic": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
     "transliteration": "Allāhumma mā aṣbaḥa bī min ni`matin aw bi-aḥadin min khalqik, fa-minka waḥdaka lā sharīka lak, fa-lakal-ḥamdu wa lakash-shukr.",
     "translation": {
-      "en": "O Allah, whatever blessing I or any of Your creation have this morning is from You alone, without partner. Yours is the praise and Yours is the thanks.",
-      "fr": "Ô Allah, tout bienfait dont je jouis ce matin, ou dont jouit l’une de Tes créatures, vient de Toi seul, sans associé. À Toi la louange et à Toi la gratitude.",
+      "en": "O Allah, whatever blessing I or any of Your creation have in this morning, it is from You alone, without any partner; so, to You belongs all praise, and unto You is all thanks.",
+      "fr": "Ô Allah ! Tout bienfait dont je jouis ce matin, ou dont jouit l’une de Tes créatures, provient de Toi Seul, sans associé. À Toi donc la louange et à Toi la reconnaissance.",
       "it": "O Allāh! Tutti i favori di cui sono circondato arrivato al mattino e tutti i favori di cui è circondata ogni altra creatura al mattino provengono unicamente da Te, dunque a Te spetta la lode e a Te la gratitudine.",
       "es": "¡Oh Allah! Toda la gracia que poseo o posea alguien de Tu creación, proviene de Ti, único sin asociados, para Ti es la alabanza y el agradecimiento."
     },
     "islamhouse": {
+      "en": {
+        "by": "Hisn Al-Muslim",
+        "url": "https://d1.islamhouse.com/data/en/ih_books/single/risala_en_hisnulmuslim.pdf"
+      },
+      "fr": {
+        "by": "La Citadelle du Musulman",
+        "url": "https://d1.islamhouse.com/data/fr/ih_books/single/risala_fr_hisnul_muslim.pdf"
+      },
       "it": {
         "by": "La fortezza del Musulmano",
         "url": "https://islamhouse.com/read/it/la-fortezza-del-musulmano-raccolta-di-invocazioni-tratte-dal-qur-an-e-dalla-sunnahh-2829400"
@@ -1171,12 +1179,20 @@
     "arabic": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
     "transliteration": "Allāhumma mā amsā bī min ni`matin aw bi-aḥadin min khalqik, fa-minka waḥdaka lā sharīka lak, fa-lakal-ḥamdu wa lakash-shukr.",
     "translation": {
-      "en": "O Allah, whatever blessing I or any of Your creation have this evening is from You alone, without partner. Yours is the praise and Yours is the thanks.",
-      "fr": "Ô Allah, tout bienfait dont je jouis ce soir, ou dont jouit l’une de Tes créatures, vient de Toi seul, sans associé. À Toi la louange et à Toi la gratitude.",
+      "en": "O Allah, whatever blessing I or any of Your creation have in this evening, it is from You alone, without any partner; so, to You belongs all praise, and unto You is all thanks.",
+      "fr": "Ô Allah ! Tout bienfait dont je jouis ce soir, ou dont jouit l’une de Tes créatures, provient de Toi Seul, sans associé. À Toi donc la louange et à Toi la reconnaissance.",
       "it": "O Allah, ogni grazia di cui godo questa sera, io o una qualunque delle Tue creature, viene da Te solo, senza associati. A Te la lode e a Te la gratitudine.",
       "es": "¡Oh Allah! Toda la gracia que poseo o posea alguien de Tu creación, proviene de Ti, único sin asociados, para Ti es la alabanza y el agradecimiento."
     },
     "islamhouse": {
+      "en": {
+        "by": "Hisn Al-Muslim",
+        "url": "https://d1.islamhouse.com/data/en/ih_books/single/risala_en_hisnulmuslim.pdf"
+      },
+      "fr": {
+        "by": "La Citadelle du Musulman",
+        "url": "https://d1.islamhouse.com/data/fr/ih_books/single/risala_fr_hisnul_muslim.pdf"
+      },
       "es": {
         "by": "Muhammad Isa García",
         "url": "https://d1.islamhouse.com/data/es/ih_books/single/es_Muslim_bastion.pdf"
@@ -1879,7 +1895,7 @@
     "transliteration": "Allāhumma ṣalli wa sallim `alā nabiyyinā Muḥammad.",
     "translation": {
       "en": "O Allah, send prayers and peace upon our Prophet Muhammad.",
-      "fr": "Ô Allah, prie et salue sur notre Prophète Muhammad.",
+      "fr": "Ô Allah, prie sur notre Prophète Muhammad et salue-le.",
       "it": "O Allah, manda benedizioni e pace sul nostro Profeta Muhammad.",
       "es": "Oh Allah, envía bendiciones y paz sobre nuestro Profeta Muhammad."
     },
@@ -2109,8 +2125,8 @@
     "transliteration": "",
     "translation": {
       "en": "If one of you sees a dream he dislikes, let him spit to his left three times, seek refuge in Allah from Satan three times, and turn over from the side he was lying on.",
-      "fr": "Si l’un de vous voit un rêve qu’il déteste, qu’il crache à sa gauche trois fois, qu’il cherche refuge auprès d’Allah contre Satan trois fois, et qu’il se retourne du côté sur lequel il était couché.",
-      "it": "Se uno di voi fa un sogno che detesta, sputi alla sua sinistra tre volte, cerchi rifugio in Allah da Satana tre volte e si giri dal lato su cui era disteso.",
+      "fr": "Si l’un de vous voit un rêve qu’il déteste, qu’il crache à sa gauche trois fois, qu’il cherche refuge auprès d’Allah contre Satan trois fois, et qu’il se retourne sur l’autre côté.",
+      "it": "Se uno di voi fa un sogno che detesta, sputi alla sua sinistra tre volte, cerchi rifugio in Allah da Satana tre volte e cambi il lato su cui era disteso.",
       "es": "Si uno de vosotros tiene un sueño que le desagrada, que escupa a su izquierda tres veces, busque refugio en Allah de Satanás tres veces y se gire del lado sobre el que estaba acostado."
     },
     "repeat": 1,

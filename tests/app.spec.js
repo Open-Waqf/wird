@@ -1980,7 +1980,7 @@ test.describe('Wird App E2E Tests', () => {
         });
         await page.goto('/?lang=en&category=sleep'); // the app drops ?category from the address, so open it again
         await page.waitForSelector('.adhkar-card');
-        expect(await cardIds(page)).toEqual(['sleep-wipe-body', 'quran-1', 'sleep-qini-adhabaka', 'sleep-1']);
+        expect(await cardIds(page)).toEqual(['sleep-wipe-body', 'quran-1', 'sleep-qini-adhabaka', 'sleep-1', 'sleep-tasbih-1', 'sleep-tasbih-2', 'sleep-tasbih-3']);
         const qini = page.locator('.adhkar-card', {has: page.locator('[data-id="sleep-qini-adhabaka"]')});
         await expect(qini.locator('.counter')).toHaveText('2');
     });
@@ -2144,7 +2144,7 @@ test.describe('Wird App E2E Tests', () => {
             expect(item.translation.fr, item.id).not.toMatch(/divinité qu’en dehors/);
         }
         // "ṣalli ʿalā": pray upon the Prophet, not to him.
-        expect(byId['count-salawat'].translation.fr).toBe('Ô Allah, prie et salue sur notre Prophète Muhammad.');
+        expect(byId['count-salawat'].translation.fr).toBe('Ô Allah, prie sur notre Prophète Muhammad et salue-le.');
         // The help is the day's and the night's ("naṣrahu", "naṣrahā"), so no capital.
         expect(byId['dua-1'].translation.fr).toContain('sa victoire, son secours, sa lumière');
         expect(byId['dua-2'].translation.fr).toContain('sa victoire, son secours, sa lumière');
@@ -2155,6 +2155,12 @@ test.describe('Wird App E2E Tests', () => {
                 expect(item.translation[lang], `${item.id} ${lang}`).not.toContain(' / ');
             }
         }
+        // "dūnaka": nearer than You, not beyond You. The dream: change sides, not turn to the same side.
+        expect(byId['sleep-rabb-samawat'].translation.fr).toContain('rien n’est en deçà de Toi');
+        expect(byId['sleep-rabb-samawat'].translation.es).toContain('más cercano que Tú');
+        expect(byId['sleep-rabb-samawat'].translation.it).toContain('più vicino di Te');
+        expect(byId['sleep-bad-dream'].translation.fr).toContain('sur l’autre côté');
+        expect(byId['sleep-bad-dream'].translation.it).toContain('cambi il lato');
         expect(byId['count-istighfar'].translation.it).toBe('Chiedo perdono ad Allah e ritorno a Lui pentito.');
         expect(byId['count-1'].translation.en).toContain('by His Pleasure');
         expect(byId['quran-2'].transliteration).toContain('Allāhuṣ-ṣamad');
@@ -2549,7 +2555,8 @@ test.describe('Wird App E2E Tests', () => {
         await expect(card.locator('.translation-text')).toContainText('Engkau adalah Tuhanku');
         await page.goto('/?lang=en&category=morning'); // the English text is not theirs
         await page.waitForSelector('.adhkar-card');
-        await expect(page.locator('.translation-link')).toHaveCount(0);
+        await expect(card.locator('.translation-link')).toHaveCount(0);
+        await expect(page.locator('.translation-link[href*="hadeethenc.com"]')).toHaveCount(0);
 
         await openBig(page, '/?lang=id&category=morning');
         for (let i = 0; i < 40 && !(await page.locator('#bigCardArabic').innerText()).startsWith('اللَّهُمَّ أَنْتَ رَبِّي'); i++) await page.locator('#bigCardNext').click();
@@ -2710,9 +2717,9 @@ test.describe('Wird App E2E Tests', () => {
 
     test('138. IslamHouse texts carry the book or translator and a link, on the card, in the big card and when shared', async ({page}) => {
         const data = await page.evaluate(async () => (await fetch('data.json')).json());
-        expect(data.filter((x) => x.islamhouse).map((x) => [x.id, Object.keys(x.islamhouse).sort().join()])).toEqual([['shukr-morning', 'es,it'], ['shukr-evening', 'es']]);
+        expect(data.filter((x) => x.islamhouse).map((x) => [x.id, Object.keys(x.islamhouse).sort().join()])).toEqual([['shukr-morning', 'en,es,fr,it'], ['shukr-evening', 'en,es,fr']]);
         await asAndroidAppWithShare(page);
-        for (const [lang, by] of [['es', 'Muhammad Isa García'], ['it', 'La fortezza del Musulmano']]) {
+        for (const [lang, by] of [['es', 'Muhammad Isa García'], ['it', 'La fortezza del Musulmano'], ['en', 'Hisn Al-Muslim'], ['fr', 'La Citadelle du Musulman']]) {
             await page.goto(`/?lang=${lang}&category=morning`);
             await page.waitForSelector('.adhkar-card');
             const card = page.locator('.adhkar-card:has([data-id="shukr-morning"])');
@@ -2723,7 +2730,7 @@ test.describe('Wird App E2E Tests', () => {
             await expect.poll(() => page.evaluate(() => window.__shared.length)).toBe(1);
             expect(await page.evaluate(() => window.__shared[0].text)).toContain(`${by} · IslamHouse.com: ${url}`);
         }
-        await page.goto('/?lang=fr&category=morning'); // the French text is not theirs
+        await page.goto('/?lang=it&category=evening'); // the Italian evening text is not theirs
         await page.waitForSelector('.adhkar-card');
         await expect(page.locator('.translation-link')).toHaveCount(0);
         await openBig(page, '/?lang=es&category=morning');
