@@ -1,0 +1,4 @@
+• Full screen: each tap now shows a wave and fills the counter, so you see it count even without vibration
+• Full screen: short adhkar are written larger and use the space better
+• Reminders: no longer ring while you are reading that list, and leave your notifications once it is finished
+• Fixed: the Arabic text could change size when the app opened
