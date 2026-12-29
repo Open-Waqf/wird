@@ -2702,4 +2702,18 @@ test.describe('Wird App E2E Tests', () => {
         await page.waitForSelector('.adhkar-card');
         await expect.poll(() => page.evaluate(() => window.__shown.map((n) => n.id))).toEqual([1000]);
     });
+
+    // Dec 2026: the text of the big card showed in the phone's font first, then got smaller.
+    test('154. The Arabic text never shows in another font while its own is loading', async ({page}) => {
+        const order = [];
+        page.on('request', (r) => order.push(new URL(r.url()).pathname));
+        await page.goto('/?lang=en');
+        await page.waitForSelector('.adhkar-card');
+        const font = order.findIndex((u) => u.endsWith('arabic_latin-regular.woff2'));
+        expect(font).toBeGreaterThan(-1);
+        expect(font).toBeLessThan(order.indexOf('/data.json')); // asked for before any text exists
+        expect(order.filter((u) => u.endsWith('arabic_latin-regular.woff2'))).toHaveLength(1); // not loaded twice
+        const display = await page.evaluate(() => [...document.fonts].filter((f) => /Amiri/.test(f.family)).map((f) => f.display));
+        expect(display).toEqual(['block', 'block']);
+    });
 });

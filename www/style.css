@@ -115,7 +115,7 @@
 
 /* amiri-regular - arabic_latin */
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-display: block; /* swap showed the phone's own font first, in another size */
     font-family: 'Amiri';
     font-style: normal;
     font-weight: 400;
@@ -124,7 +124,7 @@
 
 /* amiri-700 - arabic_latin */
 @font-face {
-    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-display: block; /* swap showed the phone's own font first, in another size */
     font-family: 'Amiri';
     font-style: normal;
     font-weight: 700;
