@@ -2,12 +2,15 @@
 // REMINDERS — Capacitor LocalNotifications wrapper
 // Books one reminder per day for the next DAYS_AHEAD days (morning + evening), skipping
 // today's if that category is already done. Re-booked on every app open / resume.
+// Counting in a list moves its reminder away (postpone), so it never rings in the middle.
 // (A single repeating reminder cannot skip a day: the plugin's "at + repeats" turns the
 // interval into "time until the first reminder", so it drifted earlier every day.)
 // ==========================================
 import { REMINDERS_WANTED } from './backup.js';
 
 const DAYS_AHEAD = 30;
+const MINUTE = 60 * 1000;
+const MOVED = "wird_reminders_moved"; // {morning: time in ms, evening: ...}: today's moved reminders
 const REMINDERS = [
     {category: "morning", idBase: 1000, timeKey: "wird_reminder_morning_time", defaultTime: "07:00",
         titleKey: "reminder_morning_title", title: "🌅 Morning Adhkar",
@@ -18,6 +21,42 @@ const REMINDERS = [
 ];
 
 export function createReminders(getDeps) {
+    const movedTimes = () => {
+        try {
+            return JSON.parse(getDeps().Prefs.get(MOVED) || "{}") || {};
+        } catch {
+            return {};
+        }
+    };
+
+    // Today's reminder of a list: its set time, or the later time it was moved to.
+    const timeToday = (r, now) => {
+        const { Prefs, Storage } = getDeps();
+        const [hour, minute] = (Prefs.get(r.timeKey) || r.defaultTime).split(":").map(Number);
+        const at = new Date(now);
+        at.setHours(hour, minute, 0, 0);
+        const moved = new Date(Number(movedTimes()[r.category]) || 0);
+        const isMoved = moved > at && Storage.getDayKey(moved) === Storage.getDayKey(now);
+        return {at: isMoved ? moved : at, isMoved};
+    };
+
+    const notificationFor = (r, day, at) => {
+        const { App } = getDeps();
+        const t = (key, fallback) => App.uiStrings[App.currentLang]?.[key] || fallback;
+        const dir = (str) => App.currentLang === "ar" ? str : `\u200E${str}`;
+        return {
+            id: r.idBase + day,
+            title: dir(t(r.titleKey, r.title)),
+            body: dir(t(r.bodyKey, r.body)),
+            schedule: {at, allowWhileIdle: true},
+            // Not exact: an exact alarm makes Android open its "Alarms &
+            // reminders" settings screen on every booking when the phone does
+            // not allow them. A reminder may come a few minutes late instead.
+            isExactNotification: false,
+            extra: {category: r.category},
+        };
+    };
+
     return {
         async init() {
             this.toggleEl      = document.getElementById("remindersToggle");
@@ -225,6 +264,7 @@ export function createReminders(getDeps) {
             const { App, Prefs, UI } = getDeps();
             if (!timeVal) return;
             await Prefs.set(`wird_reminder_${type}_time`, timeVal);
+            await Prefs.set(MOVED, JSON.stringify({...movedTimes(), [type]: 0})); // the new time counts
             if (this.toggleEl.checked) {
                 await this.scheduleAll();
                 UI.toast(App.uiStrings[App.currentLang]?.toast_time_updated || "Time updated.", "success");
@@ -232,7 +272,7 @@ export function createReminders(getDeps) {
         },
 
         async scheduleAll() {
-            const { App, Prefs, Storage } = getDeps();
+            const { Prefs, Storage } = getDeps();
             const LN = window.Capacitor?.Plugins?.LocalNotifications;
             if (!LN) return;
 
@@ -241,9 +281,6 @@ export function createReminders(getDeps) {
             // Finishing a list also comes here: with reminders off, nothing is booked
             if (Prefs.get("wird_reminders_enabled") !== "true") return;
 
-            const t = (key, fallback) => App.uiStrings[App.currentLang]?.[key] || fallback;
-            const RTL_LANGS = new Set(["ar"]);
-            const dir = (str) => RTL_LANGS.has(App.currentLang) ? str : `\u200E${str}`;
             const state = Storage.getSavedState();
             const now = new Date();
             const notifications = [];
@@ -252,26 +289,18 @@ export function createReminders(getDeps) {
                 const [hour, minute] = (Prefs.get(r.timeKey) || r.defaultTime).split(":").map(Number);
                 if (isNaN(hour) || isNaN(minute)) continue;
                 const doneToday = state.categoriesDone?.[r.category] === true;
+                if (doneToday) this.removeShown(r).catch((e) => console.warn("Reminder not removed", e));
 
                 for (let day = 0; day < DAYS_AHEAD; day++) {
-                    const at = new Date(now);
+                    let at = new Date(now);
                     at.setDate(now.getDate() + day);
                     at.setHours(hour, minute, 0, 0);
+                    if (day === 0) at = timeToday(r, now).at;
                     if (at <= now) continue;
                     // Already done today (same 3 AM-adjusted day): no reminder for it
                     if (doneToday && Storage.getDayKey(at) === Storage.getTodayKey()) continue;
 
-                    notifications.push({
-                        id: r.idBase + day,
-                        title: dir(t(r.titleKey, r.title)),
-                        body: dir(t(r.bodyKey, r.body)),
-                        schedule: {at, allowWhileIdle: true},
-                        // Not exact: an exact alarm makes Android open its "Alarms &
-                        // reminders" settings screen on every booking when the phone does
-                        // not allow them. A reminder may come a few minutes late instead.
-                        isExactNotification: false,
-                        extra: {category: r.category},
-                    });
+                    notifications.push(notificationFor(r, day, at));
                 }
             }
 
@@ -282,6 +311,32 @@ export function createReminders(getDeps) {
                     console.error("Failed to schedule notifications", e);
                 }
             }
+        },
+
+        // Called on every count. A list that is under way gets its reminder an hour later; if
+        // it is still under way then, later again. Finishing the list cancels it (scheduleAll).
+        async postpone(category) {
+            const { Prefs } = getDeps();
+            const LN = window.Capacitor?.Plugins?.LocalNotifications;
+            const r = REMINDERS.find((it) => it.category === category);
+            if (!LN || !r || Prefs.get("wird_reminders_enabled") !== "true") return;
+            const now = new Date();
+            const {at, isMoved} = timeToday(r, now);
+            const left = at - now;
+            if (!(left > 0) || left >= (isMoved ? 30 : 60) * MINUTE) return; // rang already, or far away
+            const later = new Date(now.getTime() + 60 * MINUTE);
+            const saving = Prefs.set(MOVED, JSON.stringify({...movedTimes(), [category]: later.getTime()}));
+            await LN.schedule({notifications: [notificationFor(r, 0, later)]}); // same id: replaces today's
+            await saving;
+        },
+
+        // Takes a reminder of a finished list off the phone's notification screen.
+        async removeShown(r) {
+            const LN = window.Capacitor?.Plugins?.LocalNotifications;
+            if (!LN?.getDeliveredNotifications) return;
+            const { notifications } = await LN.getDeliveredNotifications();
+            const mine = (notifications || []).filter((n) => n.id >= r.idBase && n.id < r.idBase + DAYS_AHEAD);
+            if (mine.length) await LN.removeDeliveredNotifications({notifications: mine.map((n) => ({id: n.id}))});
         },
 
         // Cancels every pending reminder this app booked (the app books nothing else).

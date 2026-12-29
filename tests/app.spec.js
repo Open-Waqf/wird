@@ -2643,4 +2643,63 @@ test.describe('Wird App E2E Tests', () => {
         await expect(page.locator('#bigCard')).toHaveClass(/is-ended/, {timeout: 1500});
         await expect(page.locator('#bigCard')).toBeHidden({timeout: 3000});
     });
+
+    // Dec 2026: the reminder came while the user was in the middle of the list, and stayed on
+    // the phone after the list was finished. Test clock: 10:00.
+    const remindersInAnHour = async (page, time, saved = {}) => {
+        await mockNotifications(page);
+        await page.addInitScript(() => {
+            window.__shown = [{id: 1000}, {id: 2003}];
+            const LN = window.Capacitor.Plugins.LocalNotifications;
+            LN.getDeliveredNotifications = async () => ({notifications: window.__shown.slice()});
+            LN.removeDeliveredNotifications = async ({notifications}) => {
+                const ids = notifications.map((n) => n.id);
+                window.__shown = window.__shown.filter((n) => !ids.includes(n.id));
+            };
+        });
+        await page.evaluate(({time, saved}) => {
+            sessionStorage.setItem('_cap_wird_reminders_enabled', 'true');
+            sessionStorage.setItem('_cap_wird_reminder_evening_time', time);
+            for (const [k, v] of Object.entries(saved)) sessionStorage.setItem('_cap_' + k, v);
+        }, {time, saved});
+        await page.goto('/?lang=en&category=evening');
+        await page.waitForSelector('.adhkar-card');
+        await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(59);
+    };
+    // The last booking of today's evening reminder, as HH:MM.
+    const eveningToday = (page) => page.evaluate(() => {
+        const at = window.__scheduled.filter((n) => n.id === 2000).at(-1).schedule.at;
+        return new Date(at).toTimeString().slice(0, 5);
+    });
+
+    test('151. Starting a list moves its reminder one hour away, also after the app is opened again', async ({page}) => {
+        await remindersInAnHour(page, '10:05');
+        expect(await eveningToday(page)).toBe('10:05');
+        const count = page.locator('.adhkar-card .counter').first();
+        await page.locator('.adhkar-card').first().click();
+        await expect(count).toHaveText('1');
+        await expect.poll(() => eveningToday(page)).toBe('11:00');
+        await page.evaluate(() => window.__resume());
+        await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(119); // 59 + 1 moved + 59
+        expect(await eveningToday(page)).toBe('11:00');
+    });
+
+    test('152. A reminder that is still far away stays at its time when a list is started', async ({page}) => {
+        await remindersInAnHour(page, '17:00');
+        await page.locator('.adhkar-card').first().click();
+        await expect(page.locator('.adhkar-card .counter').first()).toHaveText('1');
+        await page.evaluate(() => window.__resume());
+        await expect.poll(() => page.evaluate(() => window.__scheduled.length)).toBe(118);
+        expect(await eveningToday(page)).toBe('17:00');
+    });
+
+    test('153. A finished list takes its reminder off the phone and leaves the other one', async ({page}) => {
+        const done = JSON.stringify({completedIds: [], categoriesDone: {evening: true}, cardCounts: {}});
+        await remindersInAnHour(page, '10:05');
+        expect(await page.evaluate(() => window.__shown.map((n) => n.id))).toEqual([1000, 2003]);
+        await page.evaluate((done) => window.Capacitor.Plugins.Preferences.set({key: 'wird_data_2026-2-24', value: done}), done);
+        await page.reload();
+        await page.waitForSelector('.adhkar-card');
+        await expect.poll(() => page.evaluate(() => window.__shown.map((n) => n.id))).toEqual([1000]);
+    });
 });

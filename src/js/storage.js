@@ -72,6 +72,7 @@ export function createStorage(getDeps) {
         },
 
         async saveCardCountForCategory(category, cardId, count) {
+            getDeps().Reminders.postpone(category).catch((e) => console.warn("Reminder not moved", e));
             const state = this.getSavedState();
             const key = this.getStorageKeyForCategory(category, cardId);
             state.cardCounts[key] = count;
