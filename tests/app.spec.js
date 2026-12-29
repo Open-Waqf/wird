@@ -2716,4 +2716,71 @@ test.describe('Wird App E2E Tests', () => {
         const display = await page.evaluate(() => [...document.fonts].filter((f) => /Amiri/.test(f.family)).map((f) => f.display));
         expect(display).toEqual(['block', 'block']);
     });
+
+    // Dec 2026: with the finger on the counter and vibration off, nothing showed that a tap counted.
+    test('155. Big card: every count shows a wave at the finger and fills the counter; less motion keeps the fill', async ({page}) => {
+        const filled = () => page.evaluate(() => {
+            const fill = document.getElementById('bigCardFill');
+            return Math.round(parseFloat(fill.style.width));
+        });
+        await openBig(page, '/?lang=en&category=morning');
+        await page.locator('#bigCardNext').click(); // the second one counts to 3
+        expect(await filled()).toBe(0);
+        await page.evaluate(() => {
+            window.__waves = [];
+            new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => {
+                if (n.classList?.contains('big-card-wave')) window.__waves.push([parseFloat(n.style.left), parseFloat(n.style.top)]);
+            }))).observe(document.getElementById('bigCard'), {childList: true});
+        });
+        await page.mouse.click(120, 300);
+        await expect(bigCount(page)).toHaveText('1');
+        expect(await filled()).toBe(33);
+        expect(await page.evaluate(() => window.__waves)).toEqual([[120, 300]]);
+        await expect(page.locator('.big-card-wave')).toHaveCount(0); // gone by itself
+        await page.locator('#bigCardNext').click();
+        await page.locator('#bigCardPrev').click();
+        expect(await page.evaluate(() => window.__waves.length)).toBe(1); // moving is not counting
+
+        await page.emulateMedia({reducedMotion: 'reduce'});
+        await page.mouse.click(120, 300);
+        await expect(bigCount(page)).toHaveText('2');
+        expect(await filled()).toBe(67);
+        expect(await page.evaluate(() => window.__waves.length)).toBe(1);
+    });
+
+    // Dec 2026: a dhikr of two lines stayed small in an empty card.
+    test('156. Big card: a short text grows a little, a long one keeps its size, and Settings always counts', async ({page}) => {
+        const sizes = {};
+        for (const [width, height] of [[320, 568], [412, 892]]) {
+            await page.setViewportSize({width, height});
+            for (const scale of [0.8, 1, 1.5]) {
+                await page.evaluate((v) => sessionStorage.setItem('_cap_fontScale', String(v)), scale);
+                await openBig(page, '/?lang=ar&category=morning');
+                const total = Number((await page.locator('#bigCardTitle').innerText()).split('/')[1]);
+                for (let i = 0; i < total; i++) {
+                    const it = await page.evaluate(() => {
+                        const body = document.getElementById('bigCardBody');
+                        const pad = parseFloat(getComputedStyle(body).paddingTop) * 2;
+                        return {
+                            px: parseFloat(getComputedStyle(document.getElementById('bigCardArabic')).fontSize),
+                            share: document.getElementById('bigCardContent').offsetHeight / (body.clientHeight - pad),
+                            text: document.getElementById('bigCardArabic').textContent,
+                        };
+                    });
+                    const base = 30 * scale;
+                    expect(it.px).toBeGreaterThanOrEqual(base);
+                    expect(it.px).toBeLessThanOrEqual(base * 1.35 + 0.1);
+                    if (it.px > base) expect(it.share).toBeLessThanOrEqual(0.705);
+                    if (it.text.length < 30) sizes[`${width} ${scale}`] = it.px;
+                    if (i < total - 1) await page.locator('#bigCardNext').click();
+                }
+            }
+        }
+        expect(sizes['320 1']).toBeGreaterThan(30);
+        expect(sizes['412 1']).toBeGreaterThan(38);
+        for (const w of [320, 412]) {
+            expect(sizes[`${w} 0.8`]).toBeLessThan(sizes[`${w} 1`]);
+            expect(sizes[`${w} 1`]).toBeLessThan(sizes[`${w} 1.5`]);
+        }
+    });
 });

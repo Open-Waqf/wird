@@ -1481,6 +1481,7 @@ body.oled .theme-opt[aria-checked="true"] {
     user-select: none;
     -webkit-user-select: none;
     outline: none;
+    overflow: hidden; /* the wave of a tap */
 }
 
 /* Up and down scrolls; sideways is our swipe. On every part: Android looks only as far up as
@@ -1573,6 +1574,7 @@ body.oled .theme-opt[aria-checked="true"] {
     font-size: calc(1.875rem * var(--arabic-scale));
     line-height: 2;
     white-space: pre-line;
+    text-wrap: balance; /* no last line of two words; older phones ignore it */
 }
 
 .big-card-translit {
@@ -1603,6 +1605,7 @@ body.oled .theme-opt[aria-checked="true"] {
 }
 
 .big-card-count {
+    position: relative;
     flex: none;
     display: block;
     width: 100%;
@@ -1625,6 +1628,63 @@ body.oled .theme-opt[aria-checked="true"] {
     font-size: 0.85rem;
     font-weight: 600;
     color: #64748b;
+}
+
+/* What shows that a tap counted: the counter fills up, the number jumps, a wave leaves the finger */
+.big-card {
+    --tap-rgb: var(--accent-500-rgb);
+}
+
+.big-card.is-full {
+    --tap-rgb: 245, 158, 11;
+}
+
+.big-card-count > span {
+    position: relative;
+}
+
+.big-card-fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 0;
+    background: rgba(var(--tap-rgb), 0.2);
+    transition: width 0.2s ease-out;
+}
+
+#bigCardCount {
+    display: inline-block;
+}
+
+#bigCardCount.bump {
+    animation: big-card-bump 0.18s ease-out;
+}
+
+@keyframes big-card-bump {
+    40% {
+        transform: scale(1.22);
+    }
+}
+
+.big-card-wave {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    margin: -40px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(var(--tap-rgb), 0.1) 0, rgba(var(--tap-rgb), 0.26) 68%, transparent 71%);
+    animation: big-card-wave 0.55s ease-out forwards;
+}
+
+@keyframes big-card-wave {
+    from {
+        transform: scale(0.4);
+    }
+    to {
+        transform: scale(9);
+        opacity: 0;
+    }
 }
 
 /* Count full: gold, like the ring of Focus mode */
@@ -1697,6 +1757,10 @@ body.oled .big-card {
 }
 
 /* Kids Mode: the colours of the kids list, and a star per dhikr in place of the bar */
+body.theme-kids .big-card:not(.is-full) {
+    --tap-rgb: 14, 165, 233;
+}
+
 body.theme-kids .big-card {
     --kids-page: #fff;
     background: radial-gradient(circle at 15% 8%, rgba(14, 165, 233, .16), transparent 45%),

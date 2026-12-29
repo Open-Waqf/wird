@@ -11,6 +11,9 @@ const FULL_PAUSE_MS = 500; // taps right after the last count are ignored: fast 
 const AUTO_NEXT_MS = 700;
 const END_CLOSE_MS = 2000; // the end screen closes by itself; a tap closes it sooner
 const SWIPE_PX = 60;
+const GROW = 1.35; // a short text grows up to this much over the size chosen in Settings
+const GROW_FROM_PX = 300; // less on a narrow phone: no growth at this width
+const FILL = 0.7; // and never past this part of the card
 const MAX_STARS = 10; // Kids Mode: one star per dhikr; a longer list (Favorites) keeps the bar
 const STAR = '<svg viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
 
@@ -114,6 +117,9 @@ export function createBigCard(getDeps) {
                 link.textContent = from.name;
             }
 
+            const fill = byId("bigCardFill");
+            fill.style.transition = moved ? "none" : ""; // another dhikr: no sliding back
+            fill.style.width = ended ? "0" : `${(count / item.repeat) * 100}%`;
             byId("bigCardCount").textContent = ended ? "✓" : String(count);
             byId("bigCardTarget").textContent = ended ? "" : `/ ${item.repeat}`;
             byId("bigCardTap").setAttribute("aria-label", ended ? t("big_card_close", "Tap to close")
@@ -123,12 +129,55 @@ export function createBigCard(getDeps) {
                     : goesOnByItself() ? "✓" : t("big_card_tap_next", "Tap for the next dhikr");
 
             if (moved) {
+                this.fitText();
                 byId("bigCardBody").scrollTop = 0;
                 const content = byId("bigCardContent");
                 content.classList.remove("big-card-in");
                 void content.offsetWidth; // restart the animation
                 content.classList.add("big-card-in");
             }
+        },
+
+        // A short text grows into the empty card. A long one keeps the size chosen in Settings
+        // and scrolls. Done before the first paint, so the size never jumps.
+        fitText() {
+            const body = byId("bigCardBody");
+            const content = byId("bigCardContent");
+            const arabic = byId("bigCardArabic");
+            arabic.style.fontSize = "";
+            if (ended) return;
+            const base = parseFloat(getComputedStyle(arabic).fontSize);
+            const room = (body.clientHeight - 2 * parseFloat(getComputedStyle(body).paddingTop)) * FILL;
+            const fits = (px) => {
+                arabic.style.fontSize = `${px}px`;
+                return content.offsetHeight <= room;
+            };
+            let low = base;
+            let high = base * Math.min(GROW, Math.max(1, body.clientWidth / GROW_FROM_PX));
+            if (content.offsetHeight > room || fits(high)) return;
+            for (let i = 0; i < 6; i++) {
+                const middle = (low + high) / 2;
+                if (fits(middle)) low = middle;
+                else high = middle;
+            }
+            arabic.style.fontSize = `${low}px`;
+        },
+
+        // A count that can be seen with the finger on the number and vibration off: a wave from
+        // the finger over the whole card. From the middle for a keyboard or a screen reader.
+        showTap(e) {
+            if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+            const modal = byId("bigCard");
+            const wave = document.createElement("i");
+            wave.className = "big-card-wave";
+            wave.style.left = `${e?.detail ? e.clientX : modal.clientWidth / 2}px`;
+            wave.style.top = `${e?.detail ? e.clientY : modal.clientHeight / 2}px`;
+            wave.onanimationend = () => wave.remove();
+            modal.append(wave);
+            const number = byId("bigCardCount");
+            number.classList.remove("bump");
+            void number.offsetWidth; // restart the animation
+            number.classList.add("bump");
         },
 
         // Kids Mode: a star turns gold when its dhikr is done.
@@ -172,7 +221,7 @@ export function createBigCard(getDeps) {
             this.draw(true);
         },
 
-        async tap() {
+        async tap(e) {
             if (ended) {
                 this.close();
                 return;
@@ -195,6 +244,7 @@ export function createBigCard(getDeps) {
                     }
                 }
                 this.draw();
+                this.showTap(e);
             });
         },
 
@@ -221,13 +271,17 @@ export function createBigCard(getDeps) {
                 if (e.target.closest("a, .big-card-top button")) return;
                 const dx = from && e.detail ? e.clientX - from.x : 0;
                 const dy = from && e.detail ? e.clientY - from.y : 0;
-                if (Math.hypot(dx, dy) < 12) this.tap();
+                if (Math.hypot(dx, dy) < 12) this.tap(e);
             });
             modal.addEventListener("pointerup", (e) => {
                 if (!start) return;
                 const dx = e.clientX - start.x;
                 const dy = e.clientY - start.y;
                 if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) this.go((dx < 0) === isRtl() ? -1 : 1);
+            });
+
+            window.addEventListener("resize", () => { // the phone was turned
+                if (this.isOpen()) this.fitText();
             });
 
             document.addEventListener("keydown", (e) => {
