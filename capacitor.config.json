@@ -4,7 +4,11 @@
   "bundledWebRuntime": false,
   "npmClient": "npm",
   "webDir": "www",
+  "server": {
+    "errorPath": "webview-too-old.html"
+  },
   "android": {
+    "minWebViewVersion": 111,
     "adjustMarginsForEdgeToEdge": "auto"
   },
   "plugins": {

@@ -90,6 +90,10 @@ Set up your phone (once):
 
 An emulator from Android Studio ▸ Device Manager also works.
 
+**Oldest WebView:** 111 (`android.minWebViewVersion` in `capacitor.config.json`). Below that, the app
+shows `www/webview-too-old.html`, which asks to update Android System WebView. To see it, run the app on
+an Android 10 emulator that was never updated (WebView 74).
+
 > After a live session, the installed app still loads from your computer. Run
 > `npm run android:run` once to install the normal build again.
 
