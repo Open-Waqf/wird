@@ -146,7 +146,7 @@ export function createBackup(getDeps) {
                     } catch (e) {
                         if (e?.code !== "UNAVAILABLE") {
                             console.error("Backup save error:", e);
-                            UI.toast(App.uiStrings[App.currentLang]?.copy_error || "Export failed.", "error");
+                            UI.toast(App.uiStrings[App.currentLang]?.backup_failed || "Backup not saved.", "error");
                             return;
                         }
                     }
@@ -168,7 +168,7 @@ export function createBackup(getDeps) {
                         });
                     } catch (e) {
                         console.error("Native export error:", e);
-                        UI.toast(App.uiStrings[App.currentLang]?.copy_error || "Export failed.", "error");
+                        UI.toast(App.uiStrings[App.currentLang]?.backup_failed || "Backup not saved.", "error");
                         return;
                     }
 

@@ -2236,9 +2236,9 @@ test.describe('Wird App E2E Tests', () => {
 
         await openBig(page, '/?lang=ar&category=evening');
         await swipe(120); // Arabic: forward is to the right
-        await expect(page.locator('#bigCardTitle')).toHaveText(/· 2 \//);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· \u20662 \//);
         await page.keyboard.press('ArrowLeft');
-        await expect(page.locator('#bigCardTitle')).toHaveText(/· 3 \//);
+        await expect(page.locator('#bigCardTitle')).toHaveText(/· \u20663 \//);
         await expect(page.locator('#bigCardTranslation')).toBeHidden();
     });
 
@@ -2818,7 +2818,7 @@ test.describe('Wird App E2E Tests', () => {
             for (const scale of [0.8, 1, 1.5]) {
                 await page.evaluate((v) => sessionStorage.setItem('_cap_fontScale', String(v)), scale);
                 await openBig(page, '/?lang=ar&category=morning');
-                const total = Number((await page.locator('#bigCardTitle').innerText()).split('/')[1]);
+                const total = Number((await page.locator('#bigCardTitle').innerText()).match(/\d+/g)[1]);
                 for (let i = 0; i < total; i++) {
                     const it = await page.evaluate(() => {
                         const body = document.getElementById('bigCardBody');
@@ -2927,7 +2927,7 @@ test.describe('Wird App E2E Tests', () => {
         });
         await page.setViewportSize({width: 412, height: 892});
         await openBig(page, '/?lang=ar&category=morning');
-        const total = Number((await page.locator('#bigCardTitle').innerText()).split('/')[1]);
+        const total = Number((await page.locator('#bigCardTitle').innerText()).match(/\d+/g)[1]);
         for (let i = 0; i < total; i++) {
             const px = await page.evaluate(() => window.__realSize(document.getElementById('bigCardArabic')));
             expect(px).toBeLessThanOrEqual(30 * 1.35 + 0.1);
@@ -2983,6 +2983,168 @@ test.describe('Wird App E2E Tests', () => {
                 end = b.x + b.width;
             }
             expect(end, lang).toBeLessThanOrEqual(360);
+        }
+    });
+
+    // Jan 2027: one tap on a card's reset lost the count, with no way back.
+    test('163. The reset of one card can be undone: the count, the done mark and the finished list come back', async ({page}) => {
+        await page.evaluate(async () => {
+            const data = await (await fetch('data.json')).json();
+            const ids = data.filter((x) => x.category.includes('sleep') && x.type !== 'guidance').map((x) => x.id);
+            sessionStorage.setItem('_cap_wird_data_2026-2-24', JSON.stringify({
+                completedIds: ids.map((id) => `sleep_${id}`), categoriesDone: {sleep: true}, cardCounts: {'morning_dua-1': 1},
+            }));
+        });
+        const saved = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('_cap_wird_data_2026-2-24')));
+        await page.goto('/?lang=en&category=sleep');
+        await page.waitForSelector('.adhkar-card');
+        const before = await saved();
+        const card = page.locator('.adhkar-card').first();
+        await card.locator('.reset-btn').click();
+        await expect(card.locator('.counter')).toHaveText('0');
+        expect((await saved()).categoriesDone.sleep).toBeFalsy();
+        await page.locator('.toast-action').click();
+        await expect(card.locator('.counter')).toHaveText('3');
+        await expect(page.locator('#btn-sleep')).toContainText('✓');
+        const after = await saved();
+        expect([...after.completedIds].sort()).toEqual([...before.completedIds].sort());
+        expect(after.categoriesDone).toEqual(before.categoriesDone);
+
+        await page.goto('/?lang=en&category=evening'); // a count in the middle
+        await page.waitForSelector('.adhkar-card');
+        const many = page.locator('.adhkar-card', {has: page.locator('.btn-focus')}).first();
+        for (let i = 0; i < 3; i++) await many.locator('.counter-display').click();
+        await expect(many.locator('.counter')).toHaveText('3');
+        await many.locator('.reset-btn').click();
+        await page.locator('.toast-action').click();
+        await expect(many.locator('.counter')).toHaveText('3');
+
+        await page.goto('/?lang=en&category=waking'); // nothing counted: nothing to undo
+        await page.waitForSelector('.adhkar-card');
+        await page.locator('.reset-btn').first().click();
+        await page.waitForTimeout(300);
+        await expect(page.locator('.toast-action')).toHaveCount(0);
+    });
+
+    test('164. Every switch and slider in Settings has a name; the sound bar off the screen is not read out', async ({page}) => {
+        await page.goto('/?lang=en');
+        await page.waitForSelector('.adhkar-card');
+        await page.locator('#settingsBtn').click();
+        for (const input of await page.locator('#settingsModal input:not([type=file])').all()) {
+            if (await input.getAttribute('type') === 'time') continue;
+            if (await input.evaluate((n) => !n.closest('label') && !n.offsetParent)) continue; // a hidden section has no name to read
+            await expect(input).toHaveAccessibleName(/\S{3,}/);
+        }
+        expect(await page.locator('#audioPlayerBar').evaluate((n) => n.inert)).toBe(true);
+    });
+
+    test('165. Narrow phone: the reset arrow stays beside the counter on every card, in every language', async ({page}) => {
+        await page.setViewportSize({width: 360, height: 640});
+        for (const lang of ['en', 'fr', 'es', 'it', 'id', 'tr', 'ar']) {
+            await page.goto(`/?lang=${lang}&category=morning`);
+            await page.waitForSelector('.adhkar-card');
+            const bad = await page.evaluate(() => [...document.querySelectorAll('.adhkar-card .reset-btn')].map((b) => b.parentElement).filter((n) => {
+                const [a, b] = [...n.children].map((c) => c.getBoundingClientRect());
+                const link = n.parentElement.querySelector('.toggle-btn');
+                return Math.abs((a.top + a.bottom) - (b.top + b.bottom)) > 4 || (link && link.getBoundingClientRect().height > 40)
+                    || n.getBoundingClientRect().right > window.innerWidth;
+            }).length);
+            expect(bad, lang).toBe(0);
+        }
+    });
+
+    test('166. Arabic: switches go on towards the left, the full screen number reads like the counter', async ({page}) => {
+        const knob = () => page.locator('#kidsToggle').evaluate((n) => {
+            const s = getComputedStyle(n.nextElementSibling, '::after');
+            return {right: s.right, move: s.translate};
+        });
+        await page.goto('/?lang=ar&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        expect(await knob()).toEqual({right: '2px', move: 'none'});
+        await page.locator('label', {has: page.locator('#kidsToggle')}).click();
+        await expect.poll(async () => (await knob()).move).toMatch(/^-100%/);
+        await page.locator('#bigCardBtn').click();
+        const title = page.locator('#bigCardTitle');
+        await expect(title).toBeVisible();
+        const [one, total] = await title.evaluate((n) => { // where the two numbers are drawn
+            const text = n.firstChild;
+            return [...text.data.matchAll(/\d+/g)].map((m) => {
+                const r = document.createRange();
+                r.setStart(text, m.index);
+                r.setEnd(text, m.index + m[0].length);
+                return r.getBoundingClientRect().left;
+            });
+        });
+        expect(one).toBeLessThan(total);
+    });
+
+    test('167. Top bar: a short language code opens the same list, and the title fits on a narrow phone', async ({page}) => {
+        await page.setViewportSize({width: 360, height: 640});
+        await page.goto('/?lang=en&category=morning');
+        await page.waitForSelector('.adhkar-card');
+        for (const [lang, code] of [['fr', 'FR'], ['id', 'ID'], ['ar', 'ع'], ['en', 'EN']]) {
+            await page.locator('#langSelect').selectOption(lang);
+            await expect(page.locator('#langCode')).toHaveText(code);
+        }
+        await page.evaluate(() => window.scrollTo(0, 600));
+        const title = page.locator('.nav-title').filter({hasText: 'Morning'});
+        await expect(title).toBeVisible();
+        expect(await title.evaluate((n) => n.scrollWidth <= n.clientWidth + 1)).toBe(true);
+        // A tap anywhere on the code lands on the list
+        expect(await page.locator('#langCode').evaluate((n) => {
+            const r = n.getBoundingClientRect();
+            return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).id;
+        })).toBe('langSelect');
+    });
+
+    test('168. Settings: four groups, every setting in one of them, nothing wider than its row', async ({page}) => {
+        await page.setViewportSize({width: 320, height: 640});
+        for (const lang of ['en', 'fr', 'es', 'it', 'id', 'tr', 'ar']) {
+            await page.goto(`/?lang=${lang}`);
+            await page.waitForSelector('.adhkar-card');
+            await page.locator('#settingsBtn').click();
+            await page.evaluate(() => document.getElementById('widgetsSection').classList.remove('hidden'));
+            const seen = await page.evaluate(() => ({
+                groups: [...document.querySelectorAll('.settings-group')].map((g) => [...g.querySelectorAll('[id$="Slider"], [id$="Toggle"], [role="radiogroup"], #widgetsSection, #streakValue, #exportBtn, #importBtn')].map((n) => n.id)),
+                wide: [...document.querySelectorAll('.settings-group *')].filter((n) => n.offsetParent && !n.closest('.widget-preview') && n.scrollWidth > n.clientWidth + 1 && n.clientWidth > 1 && getComputedStyle(n).display !== 'inline').map((n) => n.outerHTML.slice(0, 80)),
+                titles: [...document.querySelectorAll('.settings-group-title, #themePickerLabel, #settingsModal .settings-group [data-i18n$="_title"], [data-i18n="data_management"]')].map((n) => n.textContent.trim()),
+                translation: !!document.getElementById('transliterationToggle').closest('.settings-row').offsetParent,
+            }));
+            expect(seen.groups, lang).toEqual([
+                ['fontSizeSlider', 'transliterationToggle', 'voiceSpeedSlider', 'bigCardToggle', 'bigCardNextPicker', 'hapticToggle'],
+                ['themePicker', 'accentPicker', 'decorationsToggle'],
+                ['remindersToggle', 'widgetsSection'],
+                ['streakValue', 'exportBtn', 'importBtn'],
+            ]);
+            expect(seen.wide, lang).toEqual([]);
+            expect(new Set(seen.titles).size, lang).toBe(seen.titles.length); // no title twice
+            expect(seen.translation, lang).toBe(lang !== 'ar');
+        }
+    });
+
+    test('169. The small texts of a card can be read: 12px or more, and enough contrast in light and dark', async ({page}) => {
+        for (const theme of ['light', 'dark']) {
+            await page.goto('/?lang=en&category=morning');
+            await page.waitForSelector('.adhkar-card');
+            await page.evaluate((t) => document.body.classList.toggle('dark', t === 'dark'), theme);
+            await page.waitForTimeout(400); // colours fade in
+            const bad = await page.evaluate(() => {
+                const ctx = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+                const light = (color) => {
+                    ctx.fillStyle = color;
+                    ctx.fillRect(0, 0, 1, 1);
+                    const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+                    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                };
+                const card = [...document.querySelectorAll('.adhkar-card')].find((c) => c.querySelector('.translation-credit'));
+                const back = light(getComputedStyle(card).backgroundColor);
+                return ['.source-text', '.toggle-btn', '.translation-credit', '.details-content p'].filter((q) => {
+                    const s = getComputedStyle(card.querySelector(q));
+                    const [hi, lo] = [light(s.color), back].sort((a, b) => b - a);
+                    return parseFloat(s.fontSize) < 12 || (hi + 0.05) / (lo + 0.05) < 4.5;
+                });
+            });
+            expect(bad, theme).toEqual([]);
         }
     });
 });

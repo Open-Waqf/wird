@@ -98,8 +98,10 @@
                 <button id="themeToggle" aria-label="Toggle dark mode" data-i18n-aria="aria_toggle_theme"
                         class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">🌙
                 </button>
+                <!-- The code is what shows; the list itself lies invisible on top and takes the tap -->
+                <label class="lang-code"><span id="langCode" aria-hidden="true"></span>
                 <select id="langSelect" aria-label="Language" data-i18n-aria="aria_language"
-                        class="text-xs p-1 rounded border bg-white dark:bg-slate-800 dark:text-white dark:border-slate-600">
+                        class="text-xs bg-white dark:bg-slate-800 dark:text-white">
                     <option value="ar">العربية</option>
                     <option value="id">Bahasa Indonesia</option>
                     <option value="en">English</option>
@@ -108,6 +110,7 @@
                     <option value="it">Italiano</option>
                     <option value="tr">Türkçe</option>
                 </select>
+                </label>
             </div>
         </div>
     </div>
@@ -224,231 +227,241 @@
                 </button>
             </div>
 
-            <div class="space-y-6">
+            <div>
 
-                <div class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-xl border border-orange-100 dark:border-orange-800/30">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="font-bold text-orange-600 dark:text-orange-400 text-sm flex items-center gap-2">
-                            🔥 <span data-i18n="streak_label">Day Streak</span>
-                        </span>
-                        <span id="streakValue" class="text-2xl font-black text-orange-500">0</span>
-                    </div>
-                    <div id="habitVisualizer" class="flex justify-between gap-1 mt-2"></div>
-                    <p id="streakSub" class="text-[11px] font-medium text-orange-500/80 mt-2 text-center"></p>
-                </div>
-
-                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl">
-                    <div class="flex justify-between items-center mb-4">
-                        <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">
-                            <span class="text-xl">Aa</span> <span data-i18n="font_size">Font Size</span>
-                        </span>
-                        <span id="fontSizeLabel"
-                              class="text-xs text-emerald-600 font-bold bg-emerald-100 px-2 py-1 rounded">100%</span>
-                    </div>
-                    <input type="range" id="fontSizeSlider" min="0.8" max="2.0" step="0.1" value="1"
-                           class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-600 accent-emerald-500">
-                </div>
-
-                <div id="voiceSpeedRow" class="px-2 space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">
-                            <span class="text-xl">🗣️</span> <span data-i18n="voice_speed">Voice Speed</span>
-                        </span>
-                        <span id="voiceSpeedLabel"
-                              class="text-xs text-emerald-600 font-bold bg-emerald-100 px-2 py-1 rounded">0.85x</span>
-                    </div>
-                    <input type="range" id="voiceSpeedSlider" min="0.5" max="2.0" step="0.05" value="0.85"
-                           class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-600 accent-emerald-500">
-                </div>
-
-                <div class="flex justify-between items-center px-2">
-                    <span class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                        📳 <span data-i18n="haptic_feedback">Vibration</span>
-                    </span>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="hapticToggle" class="sr-only peer">
-                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                    </label>
-                </div>
-
-                <div class="px-2">
-                    <span id="themePickerLabel" class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                        🎨 <span data-i18n="appearance">Appearance</span>
-                    </span>
-                    <div id="themePicker" role="radiogroup" aria-labelledby="themePickerLabel"
-                         class="grid grid-cols-4 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
-                        <button type="button" role="radio" aria-checked="false" data-theme="system" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_system">Phone</button>
-                        <button type="button" role="radio" aria-checked="false" data-theme="light" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_light">Light</button>
-                        <button type="button" role="radio" aria-checked="false" data-theme="dark" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_dark">Dark</button>
-                        <button type="button" role="radio" aria-checked="false" data-theme="black" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_black">Black</button>
-                    </div>
-                </div>
-
-                <div class="px-2">
-                    <span id="accentPickerLabel" class="text-sm font-bold text-slate-600 dark:text-slate-300" data-i18n="main_colour">Main colour</span>
-                    <div id="accentPicker" role="radiogroup" aria-labelledby="accentPickerLabel"
-                         class="grid grid-cols-4 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
-                        <button type="button" role="radio" aria-checked="false" data-accent-choice="green" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#059669" aria-hidden="true"></span><span data-i18n="accent_green">Green</span></button>
-                        <button type="button" role="radio" aria-checked="false" data-accent-choice="blue" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#2563eb" aria-hidden="true"></span><span data-i18n="accent_blue">Blue</span></button>
-                        <button type="button" role="radio" aria-checked="false" data-accent-choice="violet" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#7c3aed" aria-hidden="true"></span><span data-i18n="accent_violet">Violet</span></button>
-                        <button type="button" role="radio" aria-checked="false" data-accent-choice="copper" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#c2410c" aria-hidden="true"></span><span data-i18n="accent_copper">Copper</span></button>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl">
-                    <div class="flex items-center justify-between gap-4">
-                        <div>
-                            <div id="bigCardLabel" class="text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="big_card">One big card</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="big_card_desc">Open every list full screen, one dhikr at a time.</div>
+                <h3 class="settings-group-title" data-i18n="settings_reading">Reading</h3>
+                <div class="settings-group">
+                    <div class="settings-row">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">
+                                <span id="fontSizeName" data-i18n="font_size">Arabic text size</span>
+                            </span>
+                            <span id="fontSizeLabel"
+                                  class="text-xs text-emerald-600 font-bold bg-emerald-100 px-2 py-1 rounded">100%</span>
                         </div>
+                        <input type="range" id="fontSizeSlider" aria-labelledby="fontSizeName" min="0.8" max="2.0" step="0.1" value="1"
+                               class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-600 accent-emerald-500">
+                    </div>
+
+                    <div class="settings-row flex justify-between items-center gap-4">
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-200" id="transliterationName" data-i18n="transliteration_mode">Show translation and transliteration</span>
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="bigCardToggle" class="sr-only peer" aria-labelledby="bigCardLabel">
+                            <input type="checkbox" id="transliterationToggle" aria-labelledby="transliterationName" class="sr-only peer">
                             <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                         </label>
                     </div>
-                    <div id="bigCardNextLabel" class="mt-4 text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_next">When the count is full</div>
-                    <div id="bigCardNextPicker" role="radiogroup" aria-labelledby="bigCardNextLabel"
-                         class="grid grid-cols-2 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
-                        <button type="button" role="radio" aria-checked="true" data-next="tap" class="theme-opt py-1.5 px-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_wait">Wait for my tap</button>
-                        <button type="button" role="radio" aria-checked="false" data-next="auto" class="theme-opt py-1.5 px-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_auto">Go on by itself</button>
+
+                    <div id="voiceSpeedRow" class="settings-row space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-700 dark:text-slate-200 text-sm">
+                                <span id="voiceSpeedName" data-i18n="voice_speed">Voice Speed</span>
+                            </span>
+                            <span id="voiceSpeedLabel"
+                                  class="text-xs text-emerald-600 font-bold bg-emerald-100 px-2 py-1 rounded">0.85x</span>
+                        </div>
+                        <input type="range" id="voiceSpeedSlider" aria-labelledby="voiceSpeedName" min="0.5" max="2.0" step="0.05" value="0.85"
+                               class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer dark:bg-slate-600 accent-emerald-500">
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <div id="bigCardLabel" class="text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="big_card">One big card</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="big_card_desc">Open every list full screen, one dhikr at a time.</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="bigCardToggle" class="sr-only peer" aria-labelledby="bigCardLabel">
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
+                        </div>
+                        <div id="bigCardNextLabel" class="mt-4 text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_next">When the count is full</div>
+                        <div id="bigCardNextPicker" role="radiogroup" aria-labelledby="bigCardNextLabel"
+                             class="grid grid-cols-2 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
+                            <button type="button" role="radio" aria-checked="true" data-next="tap" class="theme-opt py-1.5 px-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_wait">Wait for my tap</button>
+                            <button type="button" role="radio" aria-checked="false" data-next="auto" class="theme-opt py-1.5 px-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="big_card_auto">Go on by itself</button>
+                        </div>
+                    </div>
+
+                    <div class="settings-row flex justify-between items-center gap-4">
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <span id="hapticName" data-i18n="haptic_feedback">Vibration</span>
+                        </span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="hapticToggle" aria-labelledby="hapticName" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
                     </div>
                 </div>
 
-                <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-600">
-                    <h3 class="font-bold text-sm text-slate-500 uppercase tracking-wider" data-i18n="settings_visuals">
-                        Visuals</h3>
-
-                    <div class="flex justify-between items-center">
-                        <span class="text-sm font-bold text-slate-600 dark:text-slate-300" data-i18n="transliteration_mode">Transliteration</span>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="transliterationToggle" class="sr-only peer">
-                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                        </label>
+                <h3 class="settings-group-title" data-i18n="settings_look">Look</h3>
+                <div class="settings-group">
+                    <div class="settings-row">
+                        <span id="themePickerLabel" class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <span data-i18n="appearance">Appearance</span>
+                        </span>
+                        <div id="themePicker" role="radiogroup" aria-labelledby="themePickerLabel"
+                             class="grid grid-cols-4 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
+                            <button type="button" role="radio" aria-checked="false" data-theme="system" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_system">Phone</button>
+                            <button type="button" role="radio" aria-checked="false" data-theme="light" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_light">Light</button>
+                            <button type="button" role="radio" aria-checked="false" data-theme="dark" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_dark">Dark</button>
+                            <button type="button" role="radio" aria-checked="false" data-theme="black" class="theme-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300" data-i18n="theme_black">Black</button>
+                        </div>
                     </div>
 
-                    <div class="flex items-center justify-between">
+                    <div class="settings-row">
+                        <span id="accentPickerLabel" class="text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="main_colour">Main colour</span>
+                        <div id="accentPicker" role="radiogroup" aria-labelledby="accentPickerLabel"
+                             class="grid grid-cols-4 gap-1 mt-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-700">
+                            <button type="button" role="radio" aria-checked="false" data-accent-choice="green" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#059669" aria-hidden="true"></span><span data-i18n="accent_green">Green</span></button>
+                            <button type="button" role="radio" aria-checked="false" data-accent-choice="blue" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#2563eb" aria-hidden="true"></span><span data-i18n="accent_blue">Blue</span></button>
+                            <button type="button" role="radio" aria-checked="false" data-accent-choice="violet" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#7c3aed" aria-hidden="true"></span><span data-i18n="accent_violet">Violet</span></button>
+                            <button type="button" role="radio" aria-checked="false" data-accent-choice="copper" class="theme-opt accent-opt py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300"><span class="accent-dot" style="background:#c2410c" aria-hidden="true"></span><span data-i18n="accent_copper">Copper</span></button>
+                        </div>
+                    </div>
+
+                    <div class="settings-row flex justify-between items-center gap-4">
                         <div>
-                            <div class="font-bold text-slate-700 dark:text-slate-200" data-i18n="show_decorations">
+                            <div class="text-sm font-bold text-slate-700 dark:text-slate-200" id="decorationsName" data-i18n="show_decorations">
                                 Seasonal Decorations
                             </div>
-                            <div class="text-xs text-slate-500" data-i18n="show_decorations_desc">Show festive themes
+                            <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="show_decorations_desc">Show festive themes
                                 during Ramadan and Eid.
                             </div>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="decorationsToggle" class="sr-only peer" checked>
+                            <input type="checkbox" id="decorationsToggle" aria-labelledby="decorationsName" class="sr-only peer" checked>
                             <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                         </label>
                     </div>
                 </div>
 
-                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl space-y-4">
-                    <div class="flex justify-between items-center">
-                    <span class="font-bold text-slate-700 dark:text-slate-200 text-sm flex items-center gap-2">
-                        🔔 <span data-i18n="reminders_title">Daily Reminders</span>
-                    </span>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="remindersToggle" class="sr-only peer">
-                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                        </label>
-                    </div>
-
-                    <div id="remindersTimes"
-                         class="hidden flex-col gap-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-600">
+                <h3 class="settings-group-title" data-i18n="settings_reminders">Reminders and widgets</h3>
+                <div class="settings-group">
+                    <div class="settings-row space-y-4">
                         <div class="flex justify-between items-center">
-                            <span class="text-xs text-slate-600 dark:text-slate-300 font-medium"
-                                  data-i18n="morning_reminder">Morning</span>
-                            <input type="time" id="timeMorning"
-                                   class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-xs font-mono text-slate-700 dark:text-slate-200 focus:ring-emerald-500 focus:border-emerald-500">
+                        <span class="font-bold text-slate-700 dark:text-slate-200 text-sm flex items-center gap-2">
+                            <span id="remindersName" data-i18n="reminders_title">Daily Reminders</span>
+                        </span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="remindersToggle" aria-labelledby="remindersName" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
                         </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-xs text-slate-600 dark:text-slate-300 font-medium"
-                                  data-i18n="evening_reminder">Evening</span>
-                            <input type="time" id="timeEvening"
-                                   class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-xs font-mono text-slate-700 dark:text-slate-200 focus:ring-emerald-500 focus:border-emerald-500">
-                        </div>
-                    </div>
-                    <p id="remindersWebWarning" class="text-[10px] text-slate-400 leading-tight hidden"
-                       data-i18n="notification_web_warning">Reminders work best in the installed app.</p>
-                </div>
 
-                <!-- Home-screen widgets: shown only in the Android app (see src/js/widgets.js) -->
-                <div id="widgetsSection" class="hidden bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl">
-                    <span class="font-bold text-slate-700 dark:text-slate-200 text-sm flex items-center gap-2">
-                        📲 <span data-i18n="widgets_title">Home-screen widgets</span>
-                    </span>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 mb-3" data-i18n="widgets_desc">
-                        Count your tasbeeh and see your streak without opening the app.</p>
-                    <div class="flex gap-2.5">
-                        <div class="flex-1 flex flex-col">
-                            <div class="widget-preview" aria-hidden="true">
-                                <span class="widget-preview-ar" lang="ar" dir="rtl">سُبْحَانَ اللهِ</span>
-                                <span class="widget-preview-count">12 <span>/ 33</span></span>
-                                <i class="widget-preview-bar"></i>
+                        <div id="remindersTimes"
+                             class="hidden flex-col gap-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-600">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-600 dark:text-slate-300 font-medium"
+                                      data-i18n="morning_reminder">Morning</span>
+                                <input type="time" id="timeMorning"
+                                       class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-xs font-mono text-slate-700 dark:text-slate-200 focus:ring-emerald-500 focus:border-emerald-500">
                             </div>
-                            <button id="addTasbeehWidgetBtn" type="button" class="widget-add-btn">
-                                ＋ <span data-i18n="widget_add_tasbeeh">Tasbeeh</span>
-                            </button>
-                        </div>
-                        <div class="flex-1 flex flex-col">
-                            <div class="widget-preview" aria-hidden="true">
-                                <span class="widget-preview-streak">🔥 <span data-i18n="streak_label">Day Streak</span> <b>12</b></span>
-                                <span class="widget-preview-chip">‹ <span data-i18n="morning">Morning</span>: <span data-i18n="completed">Done</span> ›</span>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-600 dark:text-slate-300 font-medium"
+                                      data-i18n="evening_reminder">Evening</span>
+                                <input type="time" id="timeEvening"
+                                       class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded px-2 py-1 text-xs font-mono text-slate-700 dark:text-slate-200 focus:ring-emerald-500 focus:border-emerald-500">
                             </div>
-                            <button id="addStreakWidgetBtn" type="button" class="widget-add-btn">
-                                ＋ <span data-i18n="widget_add_streak">Streak</span>
-                            </button>
+                        </div>
+                        <p id="remindersWebWarning" class="text-xs text-slate-500 dark:text-slate-400 leading-tight hidden"
+                           data-i18n="notification_web_warning">Reminders work best in the installed app.</p>
+                    </div>
+
+                    <!-- Home-screen widgets: shown only in the Android app (see src/js/widgets.js) -->
+                    <div id="widgetsSection" class="settings-row hidden">
+                        <span class="font-bold text-slate-700 dark:text-slate-200 text-sm flex items-center gap-2">
+                            <span data-i18n="widgets_title">Home-screen widgets</span>
+                        </span>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 mb-3" data-i18n="widgets_desc">
+                            Count your tasbeeh and see your streak without opening the app.</p>
+                        <div class="flex gap-2.5">
+                            <div class="flex-1 flex flex-col">
+                                <div class="widget-preview" aria-hidden="true">
+                                    <span class="widget-preview-ar" lang="ar" dir="rtl">سُبْحَانَ اللهِ</span>
+                                    <span class="widget-preview-count">12 <span>/ 33</span></span>
+                                    <i class="widget-preview-bar"></i>
+                                </div>
+                                <button id="addTasbeehWidgetBtn" type="button" class="widget-add-btn">
+                                    ＋ <span data-i18n="widget_add_tasbeeh">Tasbeeh</span>
+                                </button>
+                            </div>
+                            <div class="flex-1 flex flex-col">
+                                <div class="widget-preview" aria-hidden="true">
+                                    <span class="widget-preview-streak">🔥 <span data-i18n="streak_label">Day Streak</span> <b>12</b></span>
+                                    <span class="widget-preview-chip">‹ <span data-i18n="morning">Morning</span>: <span data-i18n="completed">Done</span> ›</span>
+                                </div>
+                                <button id="addStreakWidgetBtn" type="button" class="widget-add-btn">
+                                    ＋ <span data-i18n="widget_add_streak">Streak</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <button id="installAppBtn"
-                        aria-label="Install app"
-                        data-i18n-aria="aria_install_app"
-                        class="hidden w-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    <span data-i18n="install_app">Install App</span>
-                </button>
+                <h3 class="settings-group-title" data-i18n="settings_data">Your data</h3>
+                <div class="settings-group">
+                    <div class="settings-row">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-bold text-orange-600 dark:text-orange-400 text-sm flex items-center gap-2">
+                                🔥 <span data-i18n="streak_label">Day Streak</span>
+                            </span>
+                            <span id="streakValue" class="text-2xl font-black text-orange-500">0</span>
+                        </div>
+                        <div id="habitVisualizer" class="flex justify-between mt-2"></div>
+                        <p id="streakSub" class="text-[11px] font-medium text-orange-500/80 mt-2 text-center"></p>
+                    </div>
 
-                <button id="shareAppBtn"
-                        class="w-full bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700/50 dark:text-slate-200 dark:hover:bg-slate-600 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95 mb-6">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="18" cy="5" r="3"/>
-                        <circle cx="6" cy="12" r="3"/>
-                        <circle cx="18" cy="19" r="3"/>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                    </svg>
-                    <span data-i18n="share_app">Share App</span>
-                </button>
-                <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl space-y-3">
-                    <span class="font-bold text-slate-700 dark:text-slate-200 text-sm block"
-                          data-i18n="data_management">Data Management</span>
-                    <div class="flex gap-2">
-                        <button id="exportBtn"
-                                class="flex-1 bg-blue-100 text-blue-700 hover:bg-blue-200 py-2 rounded-lg text-xs font-bold transition-colors">
-                            ⬇️ <span data-i18n="export_data">Export</span>
-                        </button>
-                        <button id="importBtn"
-                                class="flex-1 bg-emerald-100 text-emerald-700 hover:bg-emerald-200 py-2 rounded-lg text-xs font-bold transition-colors">
-                            ⬆️ <span data-i18n="import_data">Import</span>
-                        </button>
-                        <input type="file" id="importInput" class="hidden" accept=".json">
+                    <div class="settings-row space-y-3">
+                        <span class="font-bold text-slate-700 dark:text-slate-200 text-sm block"
+                              data-i18n="data_management">Backup</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="exportBtn"
+                                    class="backup-btn">
+                                <span data-i18n="export_data">Save a backup</span>
+                            </button>
+                            <button id="importBtn"
+                                    class="backup-btn">
+                                <span data-i18n="import_data">Restore a backup</span>
+                            </button>
+                            <input type="file" id="importInput" class="hidden" accept=".json">
+                        </div>
                     </div>
                 </div>
 
-                <a id="quranEncLink" href="https://quranenc.com" target="_blank" rel="noopener"
-                   class="hidden block bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl">
-                    <span class="block text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="quran_translation">Qur'an translation</span>
-                    <span class="block text-xs text-slate-500 dark:text-slate-400"><span id="quranEncBy"></span> · <span class="underline text-emerald-700 dark:text-emerald-400">QuranEnc.com ↗</span></span>
-                    <span class="block text-xs text-slate-500 dark:text-slate-400" data-i18n="quran_translation_desc">With the notes and verse numbers.</span>
-                </a>
+                <div class="space-y-4 mt-6">
+                    <button id="installAppBtn"
+                            aria-label="Install app"
+                            data-i18n-aria="aria_install_app"
+                            class="hidden w-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span data-i18n="install_app">Install App</span>
+                    </button>
+
+                    <button id="shareAppBtn"
+                            class="w-full bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-700/50 dark:text-slate-200 dark:hover:bg-slate-600 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-transform active:scale-95">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                        <span data-i18n="share_app">Share App</span>
+                    </button>
+
+                    <a id="quranEncLink" href="https://quranenc.com" target="_blank" rel="noopener"
+                       class="hidden block bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl">
+                        <span class="block text-sm font-bold text-slate-700 dark:text-slate-200" data-i18n="quran_translation">Qur'an translation</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400"><span id="quranEncBy"></span> · <span class="underline text-emerald-700 dark:text-emerald-400">QuranEnc.com ↗</span></span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400" data-i18n="quran_translation_desc">With the notes and verse numbers.</span>
+                    </a>
+                </div>
 
                 <div class="mt-8 text-center">
                     <p id="appVersion" class="mt-4 text-xs text-slate-300 dark:text-slate-600 font-mono select-all">
@@ -547,7 +560,7 @@
     </div>
 </footer>
 
-<div id="audioPlayerBar"
+<div id="audioPlayerBar" inert
      class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 p-4 transform translate-y-full transition-transform duration-300 z-[9000] safe-area-bottom">
     <div class="max-w-2xl mx-auto flex items-center gap-4">
         <button id="audioPlayPauseBtn"

@@ -501,6 +501,9 @@ export function createUI(getDeps) {
                 if (val) node.setAttribute("placeholder", val);
             });
 
+            const langCode = el("langCode");
+            if (langCode) langCode.textContent = isAr ? "ع" : App.currentLang.toUpperCase();
+
             // Hide transliteration setting for Arabic (cards don't show transliteration in Arabic)
             const transliterationRow = document.getElementById("transliterationToggle")?.closest(".flex.justify-between");
             if (transliterationRow) transliterationRow.style.display = isAr ? "none" : "";
@@ -1020,14 +1023,14 @@ export function createUI(getDeps) {
 
             const detailsHtml = !isAr ? `
                 <div class="details-content ${App.showDetails ? "open" : ""}">
-                  <p class="text-emerald-600 dark:text-emerald-400 text-sm italic mb-3">${displayTransliteration}</p>
+                  <p class="text-emerald-700 dark:text-emerald-400 text-sm italic mb-3">${displayTransliteration}</p>
                   <p class="translation-text text-slate-600 dark:text-slate-300 text-sm whitespace-pre-line ${displayCredit ? "mb-2" : "mb-5"}" dir="${isAr ? "rtl" : "ltr"}">${displayTranslation}</p>
-                  ${displayCredit ? `<p class="translation-credit text-[10px] tracking-wide text-slate-400 dark:text-slate-500 mb-5 select-none" dir="ltr">${escapeHTML(displayCredit)}</p>` : ""}
+                  ${displayCredit ? `<p class="translation-credit text-xs text-slate-500 dark:text-slate-400 mb-5 select-none" dir="ltr">${escapeHTML(displayCredit)}</p>` : ""}
                 </div>
             ` : "";
 
             const toggleBtnHtml = !isAr ? `
-                <button class="toggle-btn text-xs text-slate-400 underline p-2 -m-2 z-10 hover:text-emerald-600">
+                <button class="toggle-btn text-xs text-slate-500 dark:text-slate-400 underline p-2 -m-2 z-10 hover:text-emerald-600">
                   ${App.showDetails ? App.uiStrings[App.currentLang].hide_details : App.uiStrings[App.currentLang].show_details}
                 </button>
             ` : "";
@@ -1038,7 +1041,7 @@ export function createUI(getDeps) {
             const verifyHref = this.buildVerifyUrl(item);
 
             const counterHtml = isGuidance ? "" : `
-                  <div class="flex items-center gap-4 card-actions z-10">
+                  <div class="flex items-center gap-4 card-actions card-counter z-10">
                     <button class="reset-btn text-slate-300 hover:text-red-500 transition-colors p-2 -m-2" aria-label="Reset this item"
                         data-i18n-aria="aria_reset_card"
                         title="Reset this item"
@@ -1066,7 +1069,7 @@ export function createUI(getDeps) {
                 ${preTextHtml}
                 <p class="arabic-text${isGuidance ? " guidance-text" : ""}" dir="rtl" lang="ar">${escapeHTML(item.arabic)}</p>
                 <div class="mb-2 flex items-center gap-1 ${isAr ? "justify-end" : "justify-start"}">
-                  <span class="source-text text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 font-medium select-none" dir="${isAr ? "rtl" : "ltr"}">${escapeHTML(formatSource(item))}</span>
+                  <span class="source-text text-xs text-slate-500 dark:text-slate-400 font-medium select-none" dir="${isAr ? "rtl" : "ltr"}">${escapeHTML(formatSource(item))}</span>
                   <a href="${verifyHref}" target="_blank" rel="noopener"
                      class="verify-link inline-flex items-center text-emerald-500 hover:text-emerald-600 dark:text-emerald-600 dark:hover:text-emerald-400 z-10 p-2 rounded transition-colors"
                      aria-label="Verify source"
@@ -1075,7 +1078,7 @@ export function createUI(getDeps) {
                      data-i18n-title="title_verify">
                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   </a>
-                  ${sourceLink ? `<a href="${escapeHTML(sourceLink.url)}" target="_blank" rel="noopener" class="translation-link ${App.showDetails ? "" : "hidden"} text-[10px] tracking-wide text-emerald-700 dark:text-emerald-400 underline p-2">${escapeHTML(sourceLink.name)}</a>` : ""}
+                  ${sourceLink ? `<a href="${escapeHTML(sourceLink.url)}" target="_blank" rel="noopener" class="translation-link ${App.showDetails ? "" : "hidden"} text-xs text-emerald-700 dark:text-emerald-400 underline p-2">${escapeHTML(sourceLink.name)}</a>` : ""}
                 </div>
                 ${readLinksHtml}
                 ${detailsHtml}
@@ -1165,10 +1168,18 @@ export function createUI(getDeps) {
             const resetBtn = card.querySelector(".reset-btn");
             if (resetBtn) resetBtn.onclick = async (e) => {
                 e.stopPropagation();
-                await Storage.resetCardProgress(item.id);
+                const undo = await Storage.resetCardProgress(item.id);
+                if (!undo) return;
                 paint(0);
                 await this.checkCategoryCompletion(App.currentCategory);
                 syncNavEffects();
+                const strings = App.uiStrings[App.currentLang];
+                this.toastAction(strings?.toast_card_reset || "Count reset.", strings?.btn_undo || "Undo", async () => {
+                    await undo();
+                    this.updateCategoryUI();
+                    this.render(false);
+                    syncNavEffects();
+                });
             };
 
             const speakBtn = card.querySelector(".btn-speak");

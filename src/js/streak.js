@@ -80,7 +80,7 @@ export function createStreak(getDeps) {
                         <div class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold ${statusClass} ${todayRing}">
                             ${isDone ? "✓" : ""}
                         </div>
-                        <span class="text-[9px] font-bold text-slate-400 uppercase">${dayLabel}</span>
+                        <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase">${dayLabel}</span>
                     `;
                     visualizer.appendChild(dayCircle);
                 }

@@ -307,10 +307,31 @@ body.dark .details-content.open {
     z-index: 10;
 }
 
+/* Arabic: a switch goes on towards the left, like Android's own */
+html[dir="rtl"] input.peer ~ div::after {
+    left: auto;
+    right: 2px;
+}
+
+html[dir="rtl"] input.peer:checked ~ div::after {
+    translate: -100% 0;
+}
+
 .card-actions {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap; /* Prevents button cut-off */
+}
+
+/* The reset arrow stays beside the counter; the link next to them gives way instead */
+.card-counter {
+    flex: none;
+    flex-wrap: nowrap;
+}
+
+.toggle-btn {
+    min-width: 0;
+    text-align: start;
 }
 
 /* --- FLOATING ACTION CLUSTER (RESET + UP) --- */
@@ -460,6 +481,10 @@ body:not(.tts-ready) #voiceSpeedRow {
 
 #focusModal {
     z-index: 10001;
+}
+
+#closeFocusBtn {
+    top: calc(1.5rem + env(safe-area-inset-top)); /* below the phone's clock */
 }
 
 /* --- Focus mode: ring counter (deep green, Arabic only) --- */
@@ -1201,7 +1226,7 @@ body.theme-kids #scrollTopBtn {
 
 #defaultNavContent {
     display: grid;
-    grid-template-columns: minmax(1.5rem, 1fr) minmax(0, auto); /* large text: the language box shrinks */
+    grid-template-columns: minmax(1.5rem, 1fr) minmax(0, auto);
     align-items: center;
     gap: 0.75rem;
     width: 100%;
@@ -1248,13 +1273,101 @@ html[dir="rtl"] .nav-title {
     min-width: 0;
 }
 
-.nav-buttons-group button {
-    flex: none; /* only the language box gives way, so no button leaves the screen */
+.nav-buttons-group button,
+.lang-code {
+    flex: none;
+}
+
+.lang-code {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.25rem;
+    padding: 0 0.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
 }
 
 #langSelect {
-    min-width: 0;
-    text-overflow: ellipsis;
+    position: absolute;
+    inset: -0.25rem 0; /* a little taller than the box: easier to tap */
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.lang-code:has(:focus-visible) {
+    outline: 3px solid var(--accent-500);
+    outline-offset: 2px;
+}
+
+body.dark .lang-code {
+    border-color: #475569;
+    color: #cbd5e1;
+}
+
+/* --- SETTINGS: four groups, one style --- */
+.settings-group-title {
+    margin: 1.1rem 0.25rem 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-700);
+}
+
+.settings-group {
+    padding: 0.25rem 1rem;
+    border-radius: 1rem;
+    background: #f8fafc;
+}
+
+.settings-row {
+    padding: 0.85rem 0;
+}
+
+.settings-row + .settings-row {
+    border-top: 1px solid #e2e8f0;
+}
+
+.settings-row label {
+    flex: none;
+}
+
+/* Four choices in a row: a long word (Téléphone) takes room from the short ones */
+.settings-row .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(min-content, 1fr));
+}
+
+.backup-btn {
+    flex: 1 1 8.5rem; /* side by side when the words fit, else one under the other */
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border-radius: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+body.dark .settings-group-title {
+    color: var(--accent-400);
+}
+
+body.dark .settings-group {
+    background: rgba(51, 65, 85, 0.5);
+}
+
+body.dark .settings-row + .settings-row {
+    border-color: #475569;
+}
+
+body.dark .backup-btn {
+    background: #475569;
+    color: #f1f5f9;
 }
 
 /* --- SUBTLE NAV DECORATIONS --- */

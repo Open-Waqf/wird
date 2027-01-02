@@ -163,6 +163,7 @@ export function createAudioController(getDeps) {
 
         showPlayer() {
             this.bar?.classList.remove("translate-y-full");
+            if (this.bar) this.bar.inert = false;
             this.bar?.classList.add("flex"); // Ensure it's flex when shown
             // Add padding to container so footer/content isn't blocked
             const container = document.getElementById("adhkar-container");
@@ -171,6 +172,7 @@ export function createAudioController(getDeps) {
 
         hidePlayer() {
             this.bar?.classList.add("translate-y-full");
+            if (this.bar) this.bar.inert = true; // off the screen: not for a screen reader either
             const container = document.getElementById("adhkar-container");
             if (container) container.style.paddingBottom = "0px";
         },

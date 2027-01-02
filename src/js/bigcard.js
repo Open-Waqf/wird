@@ -89,6 +89,7 @@ export function createBigCard(getDeps) {
             const isAr = App.currentLang === "ar";
             const category = t(App.currentCategory, App.currentCategory);
             const done = items.filter(isFull).length;
+            const position = `${index + 1} / ${items.length}`;
             const item = items[index];
             const count = getDeps().UI.savedCount(item);
             const full = count >= item.repeat;
@@ -101,7 +102,7 @@ export function createBigCard(getDeps) {
             modal.classList.toggle("is-ended", ended);
             modal.classList.toggle("has-sunnah", ended && sunnah.length > 0);
             this.drawSunnah(!isAr && App.showDetails);
-            byId("bigCardTitle").textContent = ended ? category : `${category} · ${index + 1} / ${items.length}`;
+            byId("bigCardTitle").textContent = ended ? category : `${category} · ${isAr ? `\u2066${position}\u2069` : position}`; // left to right, like the counter
             byId("bigCardProgress").style.width = `${(done / items.length) * 100}%`;
             this.drawStars(App.isKidsMode && items.length <= MAX_STARS);
             byId("bigCardPrev").disabled = ended || index === 0;

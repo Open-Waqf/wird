@@ -116,14 +116,22 @@ export function createStorage(getDeps) {
             await this.saveState(state);
         },
 
+        // Gives back a function that undoes it, or null when there was nothing to reset.
         async resetCardProgress(cardId) {
-            const { App, UI } = getDeps();
+            const { App, UI, isCategoryCompleteDynamic } = getDeps();
             const state = this.getSavedState();
 
             // The list the card counts in (a search result may belong to another one)
             const item = App.adhkarData.find((x) => x.id === cardId);
             const category = item ? this.getProgressCategoryForItem(item) : App.currentCategory;
             const key = this.getStorageKeyForCategory(category, cardId);
+            const before = {
+                day: this.getTodayKey(),
+                count: state.cardCounts[key] || 0,
+                done: state.completedIds.includes(key),
+                categoryDone: Boolean(state.categoriesDone[category]),
+            };
+            if (!before.count && !before.done) return null;
             state.completedIds = state.completedIds.filter((id) => id !== key);
             if (state.cardCounts[key]) delete state.cardCounts[key];
 
@@ -133,12 +141,22 @@ export function createStorage(getDeps) {
             }
 
             await this.saveState(state);
+
+            return async () => {
+                if (this.getTodayKey() !== before.day) return; // never bring a count into a new day
+                const now = this.getSavedState();
+                if (before.count) now.cardCounts[key] = Math.max(before.count, now.cardCounts[key] || 0);
+                if (before.done && !now.completedIds.includes(key)) now.completedIds.push(key);
+                // Put back as it was: the list was already celebrated and counted in the streak
+                if (before.categoryDone && isCategoryCompleteDynamic(now, category)) now.categoriesDone[category] = true;
+                await this.saveState(now);
+            };
         },
 
         async resetCurrentCategory() {
             const { App, UI, syncNavEffects } = getDeps();
             const confirmMsg = App.uiStrings[App.currentLang]?.reset_confirm || "Reset this category?";
-            const ok = await UI.confirm(confirmMsg);
+            const ok = await UI.confirm(confirmMsg, {okText: App.uiStrings[App.currentLang]?.btn_reset || "Reset"});
             if (!ok) return;
 
             const state = this.getSavedState();
