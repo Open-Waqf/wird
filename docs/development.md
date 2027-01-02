@@ -82,11 +82,7 @@ npm run android:live
 If several devices are available, you are asked which one to use. To pick one
 directly: `npm run android:run -- --target <id>` (see `npx cap run android --list`).
 
-Set up your phone (once):
-
-1. **Settings ▸ About phone**: tap **Build number** 7 times to turn on Developer options.
-2. **Developer options**: turn on **USB debugging**.
-3. Plug in the cable and tap **Allow** on the phone.
+The phone needs USB debugging turned on.
 
 An emulator from Android Studio ▸ Device Manager also works.
 
@@ -96,8 +92,6 @@ an Android 10 emulator that was never updated (WebView 74).
 
 > After a live session, the installed app still loads from your computer. Run
 > `npm run android:run` once to install the normal build again.
-
-Tip: `scrcpy` mirrors the phone screen on your desktop.
 
 To regenerate the Android app icon and splash screen after changing `assets/logo.png`
 or `assets/splash.png` (rarely needed, so the tool is not installed with the project):
