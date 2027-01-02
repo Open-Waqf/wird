@@ -54,6 +54,21 @@ export function countsForCompletion(item) {
     return item?.type !== "guidance";
 }
 
+// Surahs a card asks you to read (for example As-Sajdah and Al-Mulk at night), on quran.com.
+export function readLinks(item) {
+    const t = (key) => App.uiStrings?.[App.currentLang]?.[key] || App.uiStrings?.en?.[key];
+    const surahs = Array.isArray(item?.read) ? item.read.filter((r) => Number.isInteger(r?.surah)) : [];
+    return surahs.map((r) => {
+        const name = t(`qname_${r.surah}`) || String(r.surah);
+        const label = r.ayah ? `${name} ${r.ayah}` : name;
+        return {
+            label,
+            href: `https://quran.com/${r.surah}${r.ayah ? `/${encodeURIComponent(r.ayah)}` : ""}`,
+            aria: (t("aria_read_quran") || "Read {name} on Quran.com").replace("{name}", label),
+        };
+    });
+}
+
 export function isCategoryCompleteDynamic(state, category) {
     if (category === "favorites") {
         const favs = (App.favorites || [])

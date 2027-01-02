@@ -1697,13 +1697,59 @@ body.oled .theme-opt[aria-checked="true"] {
     color: #92400e;
 }
 
-.big-card.is-ended .big-card-body {
+.big-card.is-ended:not(.has-sunnah) .big-card-body {
     display: none;
 }
 
-.big-card.is-ended .big-card-count {
+.big-card.is-ended:not(.has-sunnah) .big-card-count {
     flex: 1;
 }
+
+/* The end screen with Sunnah cards: the text scrolls, the title and the ✓ bar do not */
+.big-card.has-sunnah .big-card-body {
+    overscroll-behavior: contain;
+    cursor: default;
+}
+
+.big-card-sunnah-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #b45309;
+}
+
+#bigCardSunnah section {
+    padding: 1.1rem 0;
+}
+
+#bigCardSunnah section + section {
+    border-top: 1px solid #e2e8f0;
+}
+
+#bigCardSunnah .big-card-arabic {
+    font-size: calc(1.35rem * var(--arabic-scale));
+    line-height: 1.9;
+}
+
+.big-card-read {
+    display: inline-block;
+    min-height: 44px;
+    margin: 0.5rem 0.25rem 0;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--accent-500);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-700);
+}
+
+body.dark .big-card-sunnah-label {
+    color: #fbbf24;
+}
+
+body.dark #bigCardSunnah section + section {
+    border-color: #334155;
+}
+
 
 body.dark .big-card {
     background: #0f172a;
@@ -1726,6 +1772,7 @@ body.dark .big-card-progress {
 body.dark .big-card-pre,
 body.dark .big-card-translit,
 body.dark .big-card-source a,
+body.dark .big-card-read,
 body.dark .big-card-count {
     color: var(--accent-400);
 }

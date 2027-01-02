@@ -2099,7 +2099,7 @@ test.describe('Wird App E2E Tests', () => {
         await expect(page.locator('#bigCard')).toBeHidden();
     });
 
-    test('126. One big card finishes a category: check mark, streak and end screen, without the Sunnah cards', async ({page}) => {
+    test('126. One big card finishes a category: check mark, streak and end screen; the Sunnah cards are not counted', async ({page}) => {
         const {ids, last} = await page.evaluate(async () => {
             const data = await (await fetch('/data.json')).json();
             const list = data.filter((it) => [].concat(it.category).includes('sleep') && it.type !== 'guidance');
@@ -2118,7 +2118,8 @@ test.describe('Wird App E2E Tests', () => {
         await page.waitForTimeout(550);
         await tapBig(page);
         await expect(bigCount(page)).toHaveText('✓');
-        await tapBig(page);
+        await page.waitForTimeout(550);
+        await page.locator('#bigCardTap').click();
         await expect(page.locator('#bigCard')).toBeHidden();
         await expect(page.locator('#btn-sleep')).toContainText('✓');
         expect(await page.evaluate(() => sessionStorage.getItem('_cap_wird_streak'))).toBe('1');
@@ -2501,26 +2502,27 @@ test.describe('Wird App E2E Tests', () => {
     });
 
     test('144. The end screen of the big card closes by itself, and never closes a card opened after it', async ({page}) => {
-        const finishSleep = async () => {
+        const finishEvening = async () => {
             await page.evaluate(async () => {
                 const data = await (await fetch('/data.json')).json();
-                const ids = data.filter((it) => [].concat(it.category).includes('sleep') && it.type !== 'guidance').map((it) => it.id);
+                const ids = data.filter((it) => [].concat(it.category).includes('evening') && it.type !== 'guidance')
+                    .sort((a, b) => b.repeat - a.repeat).map((it) => it.id); // the one left needs one tap
                 const d = new Date();
                 d.setHours(d.getHours() - 3);
                 sessionStorage.setItem(`_cap_wird_data_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`,
-                    JSON.stringify({completedIds: ids.slice(0, -1).map((id) => `sleep_${id}`), categoriesDone: {}, cardCounts: {}}));
+                    JSON.stringify({completedIds: ids.slice(0, -1).map((id) => `evening_${id}`), categoriesDone: {}, cardCounts: {}}));
             });
-            await openBig(page, '/?lang=en&category=sleep');
+            await openBig(page, '/?lang=en&category=evening');
             await tapBig(page);
             await page.waitForTimeout(550);
             await tapBig(page);
             await expect(bigCount(page)).toHaveText('✓');
         };
-        await finishSleep();
+        await finishEvening();
         await expect(page.locator('#bigCard')).toBeHidden({timeout: 3000});
         await expect(page.locator('body')).not.toHaveClass(/modal-open/);
 
-        await finishSleep();
+        await finishEvening();
         await page.locator('#bigCardClose').click();
         await page.locator('#btn-morning').click();
         await page.locator('#bigCardBtn').click();
@@ -2781,6 +2783,60 @@ test.describe('Wird App E2E Tests', () => {
         for (const w of [320, 412]) {
             expect(sizes[`${w} 0.8`]).toBeLessThan(sizes[`${w} 1`]);
             expect(sizes[`${w} 1`]).toBeLessThan(sizes[`${w} 1.5`]);
+        }
+    });
+
+    // Jan 2027: the Sunnah cards have no counter, so full screen never showed them.
+    test('157. Big card: the end screen shows the Sunnah cards, only their text scrolls, only the bar closes it', async ({page}) => {
+        await page.setViewportSize({width: 360, height: 640});
+        for (const lang of ['en', 'ar']) {
+            await page.goto(`/?lang=${lang}&category=sleep`);
+            await page.waitForSelector('.adhkar-card');
+            await page.evaluate(async () => { // everything in Sleep is done, except the last dhikr
+                const data = await (await fetch('data.json')).json();
+                const ids = data.filter((x) => x.category.includes('sleep') && x.type !== 'guidance');
+                const state = {completedIds: [], categoriesDone: {}, cardCounts: {}};
+                ids.slice(0, -1).forEach((x) => {
+                    state.completedIds.push(`sleep_${x.id}`);
+                    state.cardCounts[`sleep_${x.id}`] = x.repeat;
+                });
+                sessionStorage.setItem('_cap_wird_data_2026-2-24', JSON.stringify(state));
+                sessionStorage.setItem('_cap_fontScale', '1.5');
+            });
+            await openBig(page, `/?lang=${lang}&category=sleep`);
+            await tapBig(page);
+            await page.waitForTimeout(600);
+            if (!await page.locator('#bigCard.is-ended').count()) await tapBig(page);
+            await expect(page.locator('#bigCard')).toHaveClass(/has-sunnah/);
+            await expect(page.locator('#bigCardSunnah section')).toHaveCount(2); // not the bad dream card
+            await expect(page.locator('#bigCardSunnah a')).toHaveCount(4);
+            await expect(page.locator('#bigCardSunnah a').first()).toHaveAttribute('href', 'https://quran.com/32');
+
+            const places = () => page.evaluate(() => ({
+                top: document.getElementById('bigCardTitle').getBoundingClientRect().top,
+                bar: document.getElementById('bigCardTap').getBoundingClientRect().top,
+                barEnd: document.getElementById('bigCardTap').getBoundingClientRect().bottom,
+                page: window.scrollY,
+                card: document.getElementById('bigCard').scrollTop,
+            }));
+            const before = await places();
+            expect(before.barEnd).toBeLessThanOrEqual(640);
+            await page.mouse.move(180, 300);
+            await page.mouse.wheel(0, 3000);
+            const body = page.locator('#bigCardBody');
+            await expect.poll(() => body.evaluate((n) => n.scrollTop)).toBeGreaterThan(50);
+            await page.mouse.wheel(0, 3000); // already at the end: the page behind must not move
+            await page.waitForTimeout(200);
+            expect(await places()).toEqual(before);
+            const last = await page.locator('#bigCardSunnah a').last().boundingBox();
+            expect(last.y + last.height).toBeLessThanOrEqual(before.bar); // the last button can be reached
+            expect(await body.evaluate((n) => n.scrollWidth - n.clientWidth)).toBe(0);
+
+            await page.waitForTimeout(2200); // it does not close by itself
+            await page.locator('#bigCardSunnah .big-card-arabic').last().click();
+            await expect(page.locator('#bigCard')).toBeVisible();
+            await page.locator('#bigCardTap').click();
+            await expect(page.locator('#bigCard')).toBeHidden();
         }
     });
 });

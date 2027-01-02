@@ -2,10 +2,10 @@
 // ONE BIG CARD: the open list full screen, one dhikr at a time.
 // A tap anywhere counts. When the count is full, the next tap opens the next unfinished
 // dhikr, or the app goes on by itself (Settings, "wird_big_card_next"). The end screen always
-// comes by itself.
+// comes by itself. It shows the Sunnah cards of the list that ask to read a surah, if any.
 // Counting goes through UI.countItem, the same code as a tap on a card in the list.
 // ==========================================
-import { countsForCompletion, formatSource, translationLink } from './utils.js';
+import { countsForCompletion, escapeHTML, formatSource, readLinks, translationLink } from './utils.js';
 
 const FULL_PAUSE_MS = 500; // taps right after the last count are ignored: fast counting must not skip
 const AUTO_NEXT_MS = 700;
@@ -20,6 +20,7 @@ const STAR = '<svg viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 2.5l
 export function createBigCard(getDeps) {
     const byId = (id) => document.getElementById(id);
     let items = [];
+    let sunnah = []; // cards without a counter, shown on the end screen
     let index = 0;
     let ended = false;
     let lockedUntil = 0;
@@ -45,6 +46,7 @@ export function createBigCard(getDeps) {
         open() {
             const modal = byId("bigCard");
             items = list();
+            sunnah = getDeps().UI.getFilteredData().filtered.filter((item) => !countsForCompletion(item) && readLinks(item).length);
             if (!modal || items.length === 0) return;
             this.wire(modal);
             const wasOpen = this.isOpen();
@@ -97,6 +99,8 @@ export function createBigCard(getDeps) {
 
             modal.classList.toggle("is-full", ended || full);
             modal.classList.toggle("is-ended", ended);
+            modal.classList.toggle("has-sunnah", ended && sunnah.length > 0);
+            this.drawSunnah(!isAr && App.showDetails);
             byId("bigCardTitle").textContent = ended ? category : `${category} · ${index + 1} / ${items.length}`;
             byId("bigCardProgress").style.width = `${(done / items.length) * 100}%`;
             this.drawStars(App.isKidsMode && items.length <= MAX_STARS);
@@ -136,6 +140,19 @@ export function createBigCard(getDeps) {
                 void content.offsetWidth; // restart the animation
                 content.classList.add("big-card-in");
             }
+        },
+
+        // Only this part scrolls: the title and the ✓ bar stay in place.
+        drawSunnah(details) {
+            const { App } = getDeps();
+            byId("bigCardSunnah").innerHTML = !ended || !sunnah.length ? "" : `
+                <p class="big-card-sunnah-label">${escapeHTML(t("label_guidance", "Sunnah"))}</p>
+                ${sunnah.map((item) => `<section>
+                    <p class="big-card-arabic" dir="rtl" lang="ar">${escapeHTML(item.arabic)}</p>
+                    ${details ? `<p class="big-card-translation">${escapeHTML(item.translation?.[App.currentLang] || item.translation?.en || "")}</p>` : ""}
+                    <p class="big-card-source">${escapeHTML(formatSource(item))}</p>
+                    ${readLinks(item).map(({label, href, aria}) => `<a class="big-card-read" href="${href}" target="_blank" rel="noopener" aria-label="${escapeHTML(aria)}"><span dir="auto">${escapeHTML(label)}</span> <span aria-hidden="true">↗</span></a>`).join("")}
+                </section>`).join("")}`;
         },
 
         // A short text grows into the empty card. A long one keeps the size chosen in Settings
@@ -206,6 +223,10 @@ export function createBigCard(getDeps) {
             }
             ended = true;
             this.draw(true);
+            if (sunnah.length) { // time to read: it stays open, and a fast extra tap does not close it
+                lockedUntil = performance.now() + FULL_PAUSE_MS;
+                return;
+            }
             autoTimer = setTimeout(() => {
                 if (this.isOpen() && ended) this.close();
             }, END_CLOSE_MS);
@@ -222,11 +243,16 @@ export function createBigCard(getDeps) {
         },
 
         async tap(e) {
-            if (ended) {
+            if (ended && !sunnah.length) {
                 this.close();
                 return;
             }
             if (performance.now() < lockedUntil) return;
+            if (ended) {
+                // A tap on the text, or next to a surah button, must not close it: only the ✓ bar
+                if (!e || e.target.closest("#bigCardTap")) this.close();
+                return;
+            }
             const item = items[index];
             if (isFull(item)) {
                 this.next();
@@ -254,12 +280,13 @@ export function createBigCard(getDeps) {
             byId("bigCardClose").onclick = () => this.close();
             byId("bigCardPrev").onclick = () => this.go(-1);
             byId("bigCardNext").onclick = () => this.go(1);
-            byId("bigCardTranslationLink").onclick = (e) => {
+            byId("bigCardContent").addEventListener("click", (e) => {
                 const { isNativeCapacitor, openExternal } = getDeps();
-                if (!isNativeCapacitor()) return;
+                const link = e.target.closest("a[href]");
+                if (!link || !isNativeCapacitor()) return;
                 e.preventDefault();
-                openExternal(e.currentTarget.href);
-            };
+                openExternal(link.href);
+            });
 
             modal.addEventListener("pointerdown", (e) => {
                 start = {x: e.clientX, y: e.clientY};
