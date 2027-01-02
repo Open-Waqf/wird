@@ -1,4 +1,4 @@
-const CACHE_NAME = "wird-v1.82";
+const CACHE_NAME = "wird-v1.83";
 const AUDIO_CACHE_NAME = "wird-audio-v1";
 
 const ASSETS = [

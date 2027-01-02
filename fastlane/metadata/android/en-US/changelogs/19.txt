@@ -1,0 +1,5 @@
+• Settings: four clear groups, and small texts are easier to read
+• Morning: if you read the Waking up adhkar, they now open first until you finish them
+• Full screen: the Sunnah cards are shown at the end of the list
+• Reset a card by mistake? Tap Undo to get your count back
+• Fixed: nothing is cut any more with large text or with the phone turned sideways
