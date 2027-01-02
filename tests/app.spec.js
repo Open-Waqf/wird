@@ -3147,4 +3147,17 @@ test.describe('Wird App E2E Tests', () => {
             expect(bad, theme).toEqual([]);
         }
     });
+
+    test('170. A language change also changes the day names and the last active date in Settings', async ({page}) => {
+        await page.addInitScript(() => sessionStorage.setItem('_cap_wird_last_active_date', new Date(2026, 1, 20).toDateString()));
+        await page.goto('/?lang=ar');
+        await page.waitForSelector('.adhkar-card');
+        const days = () => page.locator('#habitVisualizer').evaluate((n) => n.textContent.replace(/\s+/g, ' '));
+        expect(await days()).toMatch(/[\u0600-\u06ff]/);
+        await expect(page.locator('#streakSub')).toHaveText(/[\u0600-\u06ff]/);
+        await page.locator('#langSelect').selectOption('en');
+        await expect.poll(days).toMatch(/Mon/i);
+        expect(await days()).not.toMatch(/[\u0600-\u06ff]/);
+        expect(await page.locator('#streakSub').textContent()).not.toMatch(/[\u0600-\u06ff]/);
+    });
 });

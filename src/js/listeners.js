@@ -184,12 +184,13 @@ export function wireGlobalListeners(getDeps) {
     const langSelect = el("langSelect");
     if (langSelect) {
         langSelect.onchange = async (e) => {
-            const { Prefs } = getDeps();
+            const { Prefs, Streak } = getDeps();
             App.currentLang = e.target.value;
             await Prefs.set("userLang", App.currentLang);
             UI.applyUITranslations();
             UI.updateCategoryUI();
             UI.render();
+            Streak.refreshUI(); // day names and last active date
             if (Prefs.get("wird_reminders_enabled") === "true") {
                 await Reminders.scheduleAll();
             }
