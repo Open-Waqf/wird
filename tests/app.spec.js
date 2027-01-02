@@ -2899,4 +2899,90 @@ test.describe('Wird App E2E Tests', () => {
             await expect(page.locator('#bigCard')).toBeHidden();
         }
     });
+
+    // Jan 2027: found with the phone's text size set larger.
+    test('159. Large text: a long translation is never cut in the list', async ({page}) => {
+        await page.setViewportSize({width: 360, height: 640});
+        for (const category of ['morning', 'evening', 'sleep']) {
+            await page.goto(`/?lang=fr&category=${category}`);
+            await page.waitForSelector('.details-content.open');
+            await page.addStyleTag({content: '.details-content * { font-size: 30px !important; line-height: 1.6 !important; }'});
+            const cut = await page.locator('.details-content.open').evaluateAll((all) => all.filter((n) => n.scrollHeight > n.clientHeight + 1).length);
+            expect(cut, category).toBe(0);
+        }
+    });
+
+    test('160. Large text: the big card does not apply the phone\'s zoom twice', async ({page}) => {
+        // Android's WebView reports sizes with the phone's text zoom already in them.
+        await page.addInitScript(() => {
+            const real = window.getComputedStyle.bind(window);
+            window.getComputedStyle = (...args) => new Proxy(real(...args), {
+                get(style, key) {
+                    if (key === 'fontSize') return `${parseFloat(style.fontSize) * 2}px`;
+                    const value = style[key];
+                    return typeof value === 'function' ? value.bind(style) : value;
+                },
+            });
+            window.__realSize = (n) => parseFloat(real(n).fontSize);
+        });
+        await page.setViewportSize({width: 412, height: 892});
+        await openBig(page, '/?lang=ar&category=morning');
+        const total = Number((await page.locator('#bigCardTitle').innerText()).split('/')[1]);
+        for (let i = 0; i < total; i++) {
+            const px = await page.evaluate(() => window.__realSize(document.getElementById('bigCardArabic')));
+            expect(px).toBeLessThanOrEqual(30 * 1.35 + 0.1);
+            if (i < total - 1) await page.locator('#bigCardNext').click();
+        }
+    });
+
+    test('161. Phone held sideways: the whole tasbeeh text shows, nothing overlaps, the big card keeps room for the text', async ({page}) => {
+        const box = (sel) => page.locator(sel).boundingBox();
+        const apart = (a, b) => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
+        for (const [width, height] of [[915, 412], [640, 360], [412, 400]]) {
+            await page.setViewportSize({width, height});
+            for (const lang of ['en', 'ar']) {
+                await page.goto(`/?lang=${lang}&category=morning`);
+                await page.waitForSelector('.btn-focus');
+                await page.evaluate(() => { // the longest text that has a tasbeeh button
+                    const size = (b) => b.closest('.adhkar-card').querySelector('.arabic-text').textContent.length;
+                    [...document.querySelectorAll('.btn-focus')].sort((a, b) => size(b) - size(a))[0].click();
+                });
+                await expect(page.locator('#focusModal')).toBeVisible();
+                const where = `${width}x${height} ${lang}`;
+                expect(await page.locator('#focusText').evaluate((n) => n.scrollHeight - n.clientHeight), where).toBeLessThanOrEqual(1);
+                const parts = [await box('#focusText'), await box('.focus-ring'), await box('#closeFocusBtn'), await box('.focus-hint')];
+                for (const p of parts) {
+                    expect(p.y, where).toBeGreaterThanOrEqual(0);
+                    expect(p.y + p.height, where).toBeLessThanOrEqual(height);
+                }
+                for (let i = 0; i < parts.length; i++) {
+                    for (let j = i + 1; j < parts.length; j++) expect(apart(parts[i], parts[j]), `${where}: ${i} and ${j}`).toBe(true);
+                }
+                if (width === 412) continue;
+                await openBig(page, `/?lang=${lang}&category=morning`);
+                expect((await box('#bigCardBody')).height / height, where).toBeGreaterThan(0.8);
+                expect(apart(await box('#bigCardBody'), await box('#bigCardTap')), where).toBe(true);
+            }
+        }
+    });
+
+    test('162. Text at 200% on a narrow phone: every button of the top bar stays on the screen', async ({page}) => {
+        await page.setViewportSize({width: 360, height: 640});
+        for (const lang of ['en', 'ar', 'id']) {
+            await page.goto(`/?lang=${lang}&category=morning`);
+            await page.waitForSelector('.adhkar-card');
+            await page.evaluate(() => {
+                const sizes = [...document.querySelectorAll('nav *')].map((n) => [n, parseFloat(getComputedStyle(n).fontSize)]);
+                sizes.forEach(([n, px]) => n.style.setProperty('font-size', `${px * 2}px`, 'important'));
+            });
+            let end = 0;
+            for (const id of ['searchToggleBtn', 'settingsBtn', 'themeToggle', 'langSelect']) {
+                const b = await page.locator(`#${id}`).boundingBox();
+                expect(b.x, `${lang} ${id}`).toBeGreaterThanOrEqual(end);
+                expect(b.width, `${lang} ${id}`).toBeGreaterThan(30);
+                end = b.x + b.width;
+            }
+            expect(end, lang).toBeLessThanOrEqual(360);
+        }
+    });
 });

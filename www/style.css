@@ -281,11 +281,11 @@ body.dark .card-done {
 .details-content {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s ease-out;
 }
 
+/* No limit: with large text on the phone, a long translation was cut without a sign */
 .details-content.open {
-    max-height: 1000px;
+    max-height: none;
     padding-top: 1rem;
     border-top: 1px solid #f1f5f9;
 }
@@ -560,6 +560,7 @@ body:not(.tts-ready) #voiceSpeedRow {
     opacity: 0.7;
     font: 0.875rem ui-monospace, SFMono-Regular, Menlo, monospace;
     margin-top: 0.375rem;
+    direction: ltr; /* "/ 100", also in Arabic */
 }
 
 .focus-hint {
@@ -1200,16 +1201,12 @@ body.theme-kids #scrollTopBtn {
 
 #defaultNavContent {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(1.5rem, 1fr) minmax(0, auto); /* large text: the language box shrinks */
     align-items: center;
     gap: 0.75rem;
     width: 100%;
     padding: 0 1rem;
     min-height: 72px;
-}
-
-html[dir="rtl"] #defaultNavContent {
-    grid-template-columns: auto 1fr;
 }
 
 .nav-title-container {
@@ -1243,12 +1240,21 @@ html[dir="rtl"] .nav-title {
     align-items: center;
     gap: 0.5rem;
     flex-wrap: nowrap;
-    flex-shrink: 0;
+    min-width: 0;
     direction: ltr; /* IMPORTANT: keeps button order identical even in RTL */
 }
 
 .nav-buttons-group > * {
-    flex-shrink: 0; /* prevents select/button squish weirdness */
+    min-width: 0;
+}
+
+.nav-buttons-group button {
+    flex: none; /* only the language box gives way, so no button leaves the screen */
+}
+
+#langSelect {
+    min-width: 0;
+    text-overflow: ellipsis;
 }
 
 /* --- SUBTLE NAV DECORATIONS --- */
@@ -1500,7 +1506,7 @@ body.oled .theme-opt[aria-checked="true"] {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.5rem;
+    padding: calc(0.75rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.5rem max(1rem, env(safe-area-inset-left));
     font-weight: 700;
     font-size: 0.9rem;
     color: #475569;
@@ -1571,7 +1577,7 @@ body.oled .theme-opt[aria-checked="true"] {
 
 .big-card-arabic {
     font-family: 'Amiri', serif;
-    font-size: calc(1.875rem * var(--arabic-scale));
+    font-size: calc(1.875rem * var(--arabic-scale) * var(--grow, 1)); /* --grow: fitText in bigcard.js */
     line-height: 2;
     white-space: pre-line;
     text-wrap: balance; /* no last line of two words; older phones ignore it */
@@ -1896,4 +1902,103 @@ body .big-card .big-card-stars svg.is-now {
 .big-card.is-ended .big-card-stars svg {
     flex-basis: 2.1rem;
     height: 2.1rem;
+}
+
+/* --- A phone held sideways: text on one side, counter on the other --- */
+@media (orientation: landscape) and (max-height: 500px) {
+    .big-card {
+        display: grid;
+        grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+    }
+
+    .big-card-top,
+    .big-card-progress,
+    .big-card-stars {
+        grid-column: 1 / -1;
+    }
+
+    .big-card-top {
+        padding-top: calc(0.4rem + env(safe-area-inset-top));
+        padding-bottom: 0.3rem;
+    }
+
+    .big-card-body {
+        grid-area: 4 / 1;
+        padding-block: 0.75rem;
+    }
+
+    .big-card-count {
+        grid-area: 4 / 2;
+        width: calc(10rem + env(safe-area-inset-right));
+        padding: 0.5rem calc(0.5rem + env(safe-area-inset-right)) calc(0.5rem + env(safe-area-inset-bottom)) 0.5rem;
+        border-top: 0;
+        border-inline-start: 1px solid #e2e8f0;
+    }
+
+    html[dir="rtl"] .big-card-count {
+        width: calc(10rem + env(safe-area-inset-left));
+        padding-inline: 0.5rem calc(0.5rem + env(safe-area-inset-left));
+    }
+
+    .big-card-body {
+        padding-inline-start: max(1.5rem, env(safe-area-inset-left));
+    }
+
+    html[dir="rtl"] .big-card-body {
+        padding-inline-start: max(1.5rem, env(safe-area-inset-right));
+    }
+
+    .big-card.is-ended:not(.has-sunnah) .big-card-count {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    body.dark .big-card-count {
+        border-inline-start-color: #334155;
+    }
+
+    /* Tasbeeh. The close button stays at the top right, so that side keeps room for it. */
+    .focus-modal:not(.hidden) {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+        column-gap: 2rem;
+        align-items: center;
+        justify-items: center;
+        padding: calc(0.75rem + env(safe-area-inset-top)) calc(5.5rem + env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+    }
+
+    #closeFocusBtn {
+        right: calc(1.5rem + env(safe-area-inset-right));
+    }
+
+    .focus-text {
+        grid-area: 1 / 1 / -1 / 2;
+        max-height: 100%;
+    }
+
+    .focus-ring {
+        grid-area: 1 / 2;
+        width: min(62vh, 16rem);
+        margin: 0;
+    }
+
+    .focus-hint {
+        grid-area: 2 / 2;
+    }
+}
+
+/* A short split screen: a smaller ring, so the dhikr can be read */
+@media (orientation: portrait) and (max-height: 500px), (max-height: 500px) and (max-width: 500px) {
+    .focus-modal {
+        padding-top: calc(3.5rem + env(safe-area-inset-top));
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+
+    .focus-ring {
+        width: min(40vh, 16rem);
+    }
+
+    .focus-count {
+        font-size: 2.5rem;
+    }
 }

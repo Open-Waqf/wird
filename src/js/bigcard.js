@@ -161,23 +161,24 @@ export function createBigCard(getDeps) {
             const body = byId("bigCardBody");
             const content = byId("bigCardContent");
             const arabic = byId("bigCardArabic");
-            arabic.style.fontSize = "";
+            arabic.style.removeProperty("--grow");
             if (ended) return;
-            const base = parseFloat(getComputedStyle(arabic).fontSize);
             const room = (body.clientHeight - 2 * parseFloat(getComputedStyle(body).paddingTop)) * FILL;
-            const fits = (px) => {
-                arabic.style.fontSize = `${px}px`;
+            // A factor, never a size read from the page: with large text on the phone that size
+            // already holds the phone's zoom, and writing it back would apply the zoom twice.
+            const fits = (grow) => {
+                arabic.style.setProperty("--grow", grow);
                 return content.offsetHeight <= room;
             };
-            let low = base;
-            let high = base * Math.min(GROW, Math.max(1, body.clientWidth / GROW_FROM_PX));
+            let low = 1;
+            let high = Math.min(GROW, Math.max(1, body.clientWidth / GROW_FROM_PX));
             if (content.offsetHeight > room || fits(high)) return;
             for (let i = 0; i < 6; i++) {
                 const middle = (low + high) / 2;
                 if (fits(middle)) low = middle;
                 else high = middle;
             }
-            arabic.style.fontSize = `${low}px`;
+            fits(low);
         },
 
         // A count that can be seen with the finger on the number and vibration off: a wave from
