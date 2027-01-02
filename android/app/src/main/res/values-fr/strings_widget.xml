@@ -2,7 +2,7 @@
 <resources>
     <string name="widget_name">Wird Série</string>
     <string name="widget_description">Affiche votre série actuelle et l\'état de la catégorie.</string>
-    <string name="widget_title">🔥 Série du jour</string>
+    <string name="widget_title">🔥 Jours consécutifs</string>
     <string name="widget_status_done">Terminé</string>
     <string name="widget_status_pending">En attente</string>
     <string name="widget_category_morning">Matin</string>
