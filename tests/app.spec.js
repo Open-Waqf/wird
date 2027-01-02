@@ -1472,6 +1472,66 @@ test.describe('Wird App E2E Tests', () => {
         await expect(firstCounter).toHaveText('0');
     });
 
+    // Dec 2026: at Fajr the app opened Morning, never Waking.
+    test.describe('158. Waking comes first on the first opening of the day, for a user who reads it', () => {
+        const DAY = (d) => `_cap_wird_data_2026-2-${d}`;
+        const seed = (page, days) => page.evaluate((days) => {
+            for (const [key, state] of Object.entries(days)) sessionStorage.setItem(key, JSON.stringify(state));
+        }, days);
+        const state = (over = {}) => ({completedIds: [], categoriesDone: {}, cardCounts: {}, ...over});
+        const usedWaking = (d) => ({[DAY(d)]: state({categoriesDone: {waking: true}})});
+        const isOpen = (page, list) => expect(page.locator(`#btn-${list}`)).toHaveClass(/bg-emerald-700/);
+
+        for (const [name, time, days, list] of [
+            ['at Fajr', '05:30', usedWaking(23), 'waking'],
+            ['at 03:10', '03:10', usedWaking(23), 'waking'],
+            ['late, 12:50', '12:50', usedWaking(17), 'waking'],
+            ['after 13:00', '13:05', usedWaking(23), 'evening'],
+            ['before the day change', '02:30', usedWaking(22), 'sleep'],
+            ['never used', '05:30', {}, 'morning'],
+            ['used 8 days ago', '05:30', usedWaking(16), 'morning'],
+            ['an unreadable day', '05:30', {[DAY(23)]: 'broken', ...usedWaking(22)}, 'waking'],
+            ['Waking done today', '06:00', {...usedWaking(23), [DAY(24)]: state({categoriesDone: {waking: true}})}, 'morning'],
+            ['Morning started today', '06:00', {...usedWaking(23), [DAY(24)]: state({cardCounts: {'morning_dua-1': 1}})}, 'morning'],
+        ]) {
+            test(`${name}: ${list}`, async ({page}) => {
+                await seed(page, days);
+                await openWithMovableClock(page, `2026-02-24T${time}:00`);
+                await isOpen(page, list);
+            });
+        }
+
+        test('left without a count: not again today, but a started Waking comes back', async ({page}) => {
+            await seed(page, usedWaking(23));
+            await openWithMovableClock(page, '2026-02-24T05:30:00');
+            await isOpen(page, 'waking');
+            await page.reload();
+            await isOpen(page, 'morning');
+            await page.locator('#btn-waking').click();
+            await isOpen(page, 'waking');
+            await page.locator('.adhkar-card .counter-display').first().click();
+            await expect(page.locator('.adhkar-card .counter').first()).toHaveText('1');
+            await page.reload();
+            await isOpen(page, 'waking');
+        });
+
+        test('the app stayed open overnight: it comes back on Waking', async ({page}) => {
+            await seed(page, usedWaking(23));
+            await openWithMovableClock(page, '2026-02-24T23:30:00');
+            await isOpen(page, 'sleep');
+            await seed(page, usedWaking(24));
+            await page.evaluate(() => window.__setNow('2026-02-25T05:30:00'));
+            await comeBack(page);
+            await isOpen(page, 'waking');
+        });
+
+        test('a link or shortcut to a list still wins', async ({page}) => {
+            await seed(page, usedWaking(23));
+            await page.goto('/?category=morning');
+            await isOpen(page, 'morning');
+        });
+    });
+
     // ==========================================
     // FAVORITES IS ITS OWN LIST (86–87)
     // ==========================================

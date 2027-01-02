@@ -59,6 +59,29 @@ export function createStorage(getDeps) {
             return { ...defaultState, ...(saved || {}) };
         },
 
+        // Something was counted in this list today.
+        isStarted(category) {
+            const state = this.getSavedState();
+            const inList = (key) => key.startsWith(`${category}_`);
+            return Boolean(state.categoriesDone[category]) || state.completedIds.some(inList)
+                || Object.keys(state.cardCounts).some((key) => inList(key) && state.cardCounts[key] > 0);
+        },
+
+        // The list was finished on one of the 7 days before today (older days are compacted).
+        usedLately(category) {
+            const { Prefs } = getDeps();
+            for (let back = 1; back <= 7; back++) {
+                const day = new Date();
+                day.setDate(day.getDate() - back);
+                try {
+                    if (JSON.parse(Prefs.get(this.getDayKey(day)) || "null")?.categoriesDone?.[category]) return true;
+                } catch {
+                    // Unreadable day: look at the others.
+                }
+            }
+            return false;
+        },
+
         async saveState(state) {
             const { Prefs } = getDeps();
             await Prefs.set(this.getTodayKey(), JSON.stringify(state));

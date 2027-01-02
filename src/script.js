@@ -250,12 +250,29 @@ import { wireGlobalListeners } from './js/listeners.js';
         return "sleep";
     }
 
+    // The list to open when nothing else chose one. The clock alone cannot tell "just woke up"
+    // from "awake since Fajr", so what was done decides: Waking comes first on the first opening
+    // of the day, for a user who finished it in the last 7 days. Opened once and left without a
+    // count, it does not come back that day.
+    function categoryToOpen() {
+        const now = categoryForNow();
+        const hour = new Date().getHours();
+        if (hour < 3 || hour >= 13) return now;
+        if (Storage.getSavedState().categoriesDone.waking || Storage.isStarted("morning")) return now;
+        if (!Storage.isStarted("waking")) {
+            const today = Storage.getTodayKey();
+            if (Prefs.get("wird_waking_shown") === today || !Storage.usedLately("waking")) return now;
+            Prefs.set("wird_waking_shown", today).catch((e) => console.warn("Not saved", e)); // no wait at startup
+        }
+        return "waking";
+    }
+
     // Back to the front after the 3 AM day change (the app can stay in memory
     // overnight): show the new day instead of yesterday's ticks and counts.
     function showNewDayIfChanged() {
         if (document.visibilityState === "hidden") return;
         if (!App.renderedDayKey || Storage.getTodayKey() === App.renderedDayKey) return;
-        if (!App.searchQuery) App.currentCategory = categoryForNow();
+        if (!App.searchQuery) App.currentCategory = categoryToOpen();
         UI.updateCategoryUI();
         UI.render(false);
         BigCard.refresh();
@@ -420,7 +437,7 @@ import { wireGlobalListeners } from './js/listeners.js';
                 App.currentCategory = shortcutCat;
                 window.history.replaceState({}, document.title, window.location.pathname);
             } else {
-                App.currentCategory = sharedCat || categoryForNow();
+                App.currentCategory = sharedCat || categoryToOpen();
             }
 
             // --- 7. Setup External Links (Native vs Web) ---
