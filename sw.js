@@ -1,9 +1,10 @@
-const CACHE_NAME = "wird-v1.82";
+const CACHE_NAME = "wird-v1.83";
 const AUDIO_CACHE_NAME = "wird-audio-v1";
 
 const ASSETS = [
     "./",
     "./index.html",
+    "./webview-too-old.html",
     "./compiled.css",
     "./style.css",
     "./script.js",
